@@ -62,6 +62,28 @@ export const shortValue = (inv) => inv.lines.reduce((s, l) => s + (l.got == null
 /** মালের যোগফল ও ইনভয়েসের মোট মেলে কি না (হালালার গোলকরণ মেনে)। */
 export const totalsMatch = (inv) => Math.abs(linesTotal(inv) - inv.total) <= Math.max(0.05, inv.lines.length * 0.01);
 
+// ---- বারকোড ----
+/** বাংলা/আরবি অঙ্ক ইংরেজি করে, ফাঁক বাদ দেয়; ঠিক না হলে null */
+export function cleanCode(s) {
+  const c = String(s ?? "").replace(/[০-৯]/g, (d) => d.charCodeAt(0) - 0x09e6).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660).replace(/\s+/g, "");
+  return /^[A-Za-z0-9-]{4,32}$/.test(c) ? c : null;
+}
+/** ৮, ১২, ১৩ বা ১৪ অঙ্কের কোডের শেষ অঙ্ক হিসাবে না মিললে true */
+export function badCheck(c) {
+  if (!/^(\d{8}|\d{12,14})$/.test(c)) return false;
+  const d = [...c].reverse().map(Number);
+  return d.reduce((s, x, i) => s + x * (i % 2 ? 3 : 1), 0) % 10 !== 0;
+}
+/** 0628… আর 628… একই কোড */
+export const codeKey = (c) => (/^\d+$/.test(c) ? c.replace(/^0+/, "") : c.toUpperCase());
+export function findByCode(ix, code) {
+  const c = cleanCode(code), k = c && codeKey(c);
+  if (!k) return null;
+  for (const p of ix.products.values()) if (p.codes?.some((x) => codeKey(x) === k)) return p;
+  return null;
+}
+export const validCodes = (l) => Array.isArray(l) && l.length <= 10 && l.every((x) => typeof x === "string" && cleanCode(x) === x) && new Set(l.map(codeKey)).size === l.length;
+
 /** সব ইনভয়েস থেকে খোঁজা ও তুলনার সূচি বানায়। */
 export function buildIndex(data, currency) {
   const suppliers = new Map(data.suppliers.map((s) => [s.id, s]));
@@ -146,6 +168,8 @@ const alike = (a, b) => { const x = grams(a), y = grams(b); let k = 0; for (cons
 export function search(ix, query) {
   const q = normalize(query).split(" ").filter(Boolean);
   if (!q.length) return [];
+  const hit = /\d{4}/.test(q.join("")) && findByCode(ix, query);
+  if (hit) return [hit];
   const docs = [];
   for (const p of ix.products.values()) {
     const g = ix.groups.get(p.group);

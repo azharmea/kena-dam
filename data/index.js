@@ -1,5 +1,6 @@
 // নতুন ইনভয়েস যোগ: data/invoices/-এ একটি JSON ফাইল দিয়ে এখানে দুই লাইন যোগ করুন, তারপর npm test
 import { suppliers, groups, products } from "./catalog.js";
+import { barcodes } from "./barcodes.js";
 import i1 from "./invoices/2026-12-28-sunbulah.json" with { type: "json" };
 import i2 from "./invoices/2026-12-29-family-60414001.json" with { type: "json" };
 import i3 from "./invoices/2026-12-30-aljameel-901012048.json" with { type: "json" };
@@ -14,4 +15,4 @@ import i11 from "./invoices/2026-12-30-ali-toy.json" with { type: "json" };
 import i12 from "./invoices/2026-11-29-albatal.json" with { type: "json" };
 import i13 from "./invoices/2026-12-30-original.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13] };
+export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13] };
