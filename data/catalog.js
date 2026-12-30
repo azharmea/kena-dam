@@ -11,6 +11,7 @@ export const suppliers = [
   { id: "arla", name: n("আরলা", "Arla", "آرلا") },
   { id: "ali-toy", name: n("আলী টয় ফ্যাক্টরি", "Ali Toy Factory", "مصنع علي للألعاب") },
   { id: "nbcc", name: n("ন্যাশনাল বিস্কুট (আল বাতাল)", "National Biscuits (Al Batal)", "الوطنية للبسكويت (البطل)") },
+  { id: "original-drinks", name: n("অরিজিনাল জুস কোম্পানি", "Original Juice Company", "شركة عصير اورجنال") },
 ];
 
 export const groups = [
@@ -94,6 +95,8 @@ export const groups = [
   { id: "sunglasses", cat: "toys", name: n("সানগ্লাস", "Sunglasses", "نظارات شمسية") },
   { id: "ready-popcorn", cat: "snacks", name: n("তৈরি পপকর্ন", "Ready popcorn", "فشار جاهز") },
   { id: "corn-snack", cat: "snacks", name: n("ভুট্টার চিপস", "Corn snacks", "مقرمشات ذرة") },
+  { id: "ice-coffee", cat: "drinks", name: n("আইস কফি", "Iced coffee", "قهوة مثلجة") },
+  { id: "sport-drink", cat: "drinks", name: n("স্পোর্টস ড্রিংক", "Sports drink", "مشروب رياضي") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -279,6 +282,27 @@ export const products = [
   p("albatal-dino-ketchup-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল ডাইনো, কেচাপ", "Al Batal Dino Ketchup", "البطل داينو كاتشب"), "albatal batal chipse chips"),
   p("albatal-corn-curls-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল চিজ কর্ন কার্লস", "Al Batal Cheese Corn Curls", "البطل منفوشات الذرة بالجبنة"), "albatal batal chipse chips"),
   p("albatal-dubbi-tomato-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল দুব্বি, মিষ্টি টমেটো", "Al Batal Dubbi Sweet Tomato", "البطل دبي طماطم حلوة"), "albatal batal chipse chips"),
+  p("class-malt-pomegranate-250", "malt", "Class", 250, "ml", n("ক্লাস মল্ট, ডালিম", "Class Malt Pomegranate Can", "كلاس رومان شعير"), "klas barley anar"),
+  p("class-malt-apple-250", "malt", "Class", 250, "ml", n("ক্লাস মল্ট, আপেল", "Class Malt Apple Can", "كلاس تفاح شعير"), "klas barley apel"),
+  p("class-malt-strawberry-250", "malt", "Class", 250, "ml", n("ক্লাস মল্ট, স্ট্রবেরি", "Class Malt Strawberry Can", "كلاس فراولة شعير"), "klas barley"),
+  p("class-malt-plain-250", "malt", "Class", 250, "ml", n("ক্লাস মল্ট, সাদা", "Class Malt Plain Can", "كلاس شعير"), "klas barley sada"),
+  p("original-apple-glass-200", "juice", "Original", 200, "ml", n("অরিজিনাল আপেল, কাচের বোতল", "Original Apple Juice, glass", "اورجنال عصير تفاح زجاج"), "apel jus"),
+  p("original-orange-carrot-glass-200", "juice", "Original", 200, "ml", n("অরিজিনাল কমলা-গাজর, কাচের বোতল", "Original Orange Carrot Juice, glass", "اورجنال عصير برتقال جزر زجاج"), "komla gajor jus"),
+  p("original-mix-250", "juice", "Original", 250, "ml", n("অরিজিনাল মিক্স, প্যাকেট", "Original Mix, carton pack", "اورجنال مشكل"), "jus"),
+  p("original-apple-250", "juice", "Original", 250, "ml", n("অরিজিনাল আপেল, প্যাকেট", "Original Apple, carton pack", "اورجنال تفاح"), "apel jus"),
+  p("original-berry-250", "juice", "Original", 250, "ml", n("অরিজিনাল বেরি, প্যাকেট", "Original Berry, carton pack", "اورجنال توت"), "jus"),
+  p("captain-berry-sport-250", "sport-drink", "Captain", 250, "ml", n("ক্যাপ্টেন স্পোর্ট, বেরি", "Captain Berry Sport", "كابتن توت رياضي"), "kapten"),
+  p("original-mango-400", "juice", "Original", 400, "ml", n("অরিজিনাল আম, বোতল", "Original Mango, bottle", "اورجنال مانجو"), "mango aam jus"),
+  p("original-berry-400", "juice", "Original", 400, "ml", n("অরিজিনাল বেরি, বোতল", "Original Berry, bottle", "اورجنال توت"), "jus"),
+  p("original-pineapple-400", "juice", "Original", 400, "ml", n("অরিজিনাল আনারস, বোতল", "Original Pineapple, bottle", "اورجنال اناناس"), "anaros jus"),
+  p("original-apple-400", "juice", "Original", 400, "ml", n("অরিজিনাল আপেল, বোতল", "Original Apple, bottle", "اورجنال تفاح"), "apel jus"),
+  p("original-guava-1400", "juice", "Original", 1400, "ml", n("অরিজিনাল পেয়ারা, বড়", "Original Guava, large", "اورجنال جوافة"), "peyara jus"),
+  p("original-berry-1400", "juice", "Original", 1400, "ml", n("অরিজিনাল বেরি, বড়", "Original Berry, large", "اورجنال توت"), "jus"),
+  p("original-apple-1400", "juice", "Original", 1400, "ml", n("অরিজিনাল আপেল, বড়", "Original Apple, large", "اورجنال تفاح"), "apel jus"),
+  p("original-orange-carrot-1400", "juice", "Original", 1400, "ml", n("অরিজিনাল কমলা-গাজর, বড়", "Original Orange Carrot, large", "اورجنال برتقال وجزر"), "komla gajor jus"),
+  p("original-coffee-classic-240", "ice-coffee", "Original", 240, "ml", n("অরিজিনাল আইস কফি, ক্লাসিক", "Original Iced Coffee Classic", "اورجنال كلاسيك قهوة مثلجة"), "kofi"),
+  p("original-coffee-cappuccino-240", "ice-coffee", "Original", 240, "ml", n("অরিজিনাল আইস কফি, ক্যাপুচিনো", "Original Iced Coffee Cappuccino", "اورجنال كبتشينو قهوة مثلجة"), "kofi"),
+  p("original-coffee-caramel-240", "ice-coffee", "Original", 240, "ml", n("অরিজিনাল আইস কফি, ক্যারামেল", "Original Iced Coffee Caramel", "اورجنال كراميل قهوة مثلجة"), "kofi"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

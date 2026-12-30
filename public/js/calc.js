@@ -1,6 +1,6 @@
 // হিসাবের মূল নিয়ম। সার্ভার, অ্যাপ ও টেস্ট সবাই এই একই ফাইল ব্যবহার করে।
 
-export const FLAGS = ["date-from-photo", "number-missing", "number-blurry", "page-missing", "marks-unclear", "pack-assumed", "size-missing", "got-from-marks", "handwritten", "name-unclear", "date-blurry"];
+export const FLAGS = ["date-from-photo", "number-missing", "number-blurry", "page-missing", "marks-unclear", "pack-assumed", "size-missing", "supplier-unclear", "got-from-marks", "handwritten", "name-unclear", "date-blurry"];
 const ID = /^[a-z0-9][a-z0-9-]{1,79}$/;
 const num = (v, min = 0) => typeof v === "number" && Number.isFinite(v) && v >= min && v < 1e9;
 const optNum = (v) => v == null || num(v);

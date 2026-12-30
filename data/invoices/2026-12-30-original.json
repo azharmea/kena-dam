@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-30-original",
+  "supplier": "original-drinks",
+  "number": null,
+  "date": "2026-12-30",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": null,
+  "subtotal": 868.96,
+  "discount": 54.81,
+  "tax": 150.13,
+  "total": 964.28,
+  "flags": [
+    "supplier-unclear",
+    "date-from-photo",
+    "number-missing"
+  ],
+  "lines": [
+    {"product": "class-malt-pomegranate-250", "cartons": 1, "perCarton": 24, "units": 24, "total": 38},
+    {"product": "class-malt-apple-250", "cartons": 1, "perCarton": 24, "units": 24, "total": 38},
+    {"product": "class-malt-strawberry-250", "cartons": 1, "perCarton": 24, "units": 24, "total": 38},
+    {"product": "class-malt-plain-250", "cartons": 1, "perCarton": 24, "units": 24, "total": 38},
+    {"product": "original-apple-glass-200", "cartons": 1, "perCarton": 24, "units": 24, "total": 39.01},
+    {"product": "original-orange-carrot-glass-200", "cartons": 1, "perCarton": 24, "units": 24, "total": 39.01},
+    {"product": "original-mix-250", "cartons": 1, "perCarton": 27, "units": 27, "total": 27},
+    {"product": "original-apple-250", "cartons": 1, "perCarton": 27, "units": 27, "total": 27},
+    {"product": "original-berry-250", "cartons": 1, "perCarton": 27, "units": 27, "total": 27},
+    {"product": "captain-berry-sport-250", "cartons": 1, "perCarton": 24, "units": 24, "total": 29.8},
+    {"product": "original-mango-400", "cartons": 2, "perCarton": 30, "units": 60, "total": 98},
+    {"product": "original-berry-400", "cartons": 1, "perCarton": 30, "units": 30, "total": 49},
+    {"product": "original-pineapple-400", "cartons": 1, "perCarton": 30, "units": 30, "total": 49},
+    {"product": "original-apple-400", "cartons": 1, "perCarton": 30, "units": 30, "total": 49},
+    {"product": "original-guava-1400", "cartons": 1, "perCarton": 6, "units": 6, "total": 31.99},
+    {"product": "original-berry-1400", "cartons": 1, "perCarton": 6, "units": 6, "total": 31.99},
+    {"product": "original-apple-1400", "cartons": 1, "perCarton": 6, "units": 6, "total": 31.99},
+    {"product": "original-orange-carrot-1400", "cartons": 1, "perCarton": 6, "units": 6, "total": 31.99},
+    {"product": "original-coffee-classic-240", "cartons": 1, "perCarton": 24, "units": 24, "total": 83.5},
+    {"product": "original-coffee-cappuccino-240", "cartons": 1, "perCarton": 24, "units": 24, "total": 83.5},
+    {"product": "original-coffee-caramel-240", "cartons": 1, "perCarton": 24, "units": 24, "total": 83.5}
+  ]
+}
