@@ -116,4 +116,5 @@ export const barcodes = {
   "quaker-oats-white-500": ["8710100101218", "6290400030095"],
   "americana-strips-750": ["6281050114891"],
   "americana-burger-678": ["6281050114242"],
+  "alshifa-honey-500": ["6281073210181"],
 };

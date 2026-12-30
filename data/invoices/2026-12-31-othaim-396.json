@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-31-othaim-396",
+  "supplier": "othaim",
+  "number": "189-4491-104-396",
+  "date": "2026-12-31",
+  "currency": "SAR",
+  "payment": "card",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 105.78,
+  "discount": 0,
+  "tax": 15.87,
+  "total": 121.65,
+  "lines": [
+    {"product": "tomato-greenhouse", "units": 9.974, "total": 99.64},
+    {"product": "green-pepper", "units": 5.516, "total": 22.01}
+  ]
+}

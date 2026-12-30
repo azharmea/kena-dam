@@ -7,7 +7,7 @@ import { codeBlock, codeList, findDialog } from "./barcode.js";
 import { syncNames, posSearch, knownBy, clearNames } from "./names.js";
 import { sellBlock, sellList } from "./sell.js";
 
-const VERSION = "2.0";
+const VERSION = "2.1";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 

@@ -99,6 +99,9 @@ export const groups = [
   { id: "corn-snack", cat: "snacks", name: n("ভুট্টার চিপস", "Corn snacks", "مقرمشات ذرة") },
   { id: "ice-coffee", cat: "drinks", name: n("আইস কফি", "Iced coffee", "قهوة مثلجة") },
   { id: "sport-drink", cat: "drinks", name: n("স্পোর্টস ড্রিংক", "Sports drink", "مشروب رياضي") },
+  { id: "tea-biscuit", cat: "snacks", name: n("চায়ের বিস্কুট", "Tea biscuits", "بسكويت شاي") },
+  { id: "tomato", cat: "fresh", name: n("টমেটো", "Tomatoes", "طماطم") },
+  { id: "pepper", cat: "fresh", name: n("কাঁচা মরিচ ও ক্যাপসিকাম", "Fresh peppers", "فلفل طازج") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -309,6 +312,11 @@ export const products = [
   p("quaker-oats-white-500", "oats", "Quaker", 500, "g", n("কোয়েকার সাদা ওটস", "Quaker White Oats", "شوفان كويكر ابيض"), "ots koekar"),
   p("americana-strips-750", "strips", "Americana", 750, "g", n("আমেরিকানা চিকেন স্ট্রিপস, সাধারণ", "Americana Chicken Strips, regular", "ستربس دجاج امريكانا عادي"), "chiken murgi"),
   p("americana-burger-678", "burger", "Americana", 678, "g", n("আমেরিকানা চিকেন বার্গার, ব্রেডেড", "Americana Breaded Chicken Burger", "برجر امريكانا دجاج بقسماط"), "burgar barger chiken"),
+  p("almarai-honey-500", "honey", "Almarai", 500, "g", n("আল মারাই প্রাকৃতিক মধু", "Almarai Natural Honey", "عسل المراعي طبيعي"), "modhu asal marai"),
+  p("alshifa-honey-500", "honey", "Alshifa", 500, "g", n("আশ-শিফা মধু", "Alshifa Natural Honey", "عسل الشفاء طبيعي"), "modhu asal shifa"),
+  p("ulker-tea-biscuit-70", "tea-biscuit", "Ulker", 70, "g", n("উলকার চায়ের বিস্কুট", "Ulker Tea Biscuit", "بسكويت شاي اولكر"), "biskut cha ulkar"),
+  p("tomato-greenhouse", "tomato", "", 1000, "g", n("গ্রিনহাউস টমেটো, কেজি দরে", "Greenhouse Tomatoes, per kg", "طماطم محمي بالكيلو"), "tometo sobji"),
+  p("green-pepper", "pepper", "", 1000, "g", n("সবুজ মরিচ, কেজি দরে", "Green Pepper, per kg", "فلفل اخضر بالكيلو"), "morich kacha capsicum sobji"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
