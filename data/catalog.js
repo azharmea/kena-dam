@@ -13,6 +13,7 @@ export const suppliers = [
   { id: "nbcc", name: n("ন্যাশনাল বিস্কুট (আল বাতাল)", "National Biscuits (Al Batal)", "الوطنية للبسكويت (البطل)") },
   { id: "original-drinks", name: n("অরিজিনাল জুস কোম্পানি", "Original Juice Company", "شركة عصير اورجنال") },
   { id: "othaim", name: n("ওসাইম মার্কেট", "Othaim Markets", "أسواق العثيم") },
+  { id: "panda", name: n("পান্ডা", "Panda", "بنده") },
 ];
 
 export const groups = [

@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-31-panda",
+  "supplier": "panda",
+  "number": "0060-09-0856",
+  "date": "2026-12-31",
+  "currency": "SAR",
+  "payment": "card",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 250.33,
+  "discount": 0,
+  "tax": 37.55,
+  "total": 287.88,
+  "lines": [
+    {"product": "nadec-olive-oil-500", "units": 12, "total": 287.88}
+  ]
+}
