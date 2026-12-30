@@ -66,7 +66,8 @@ export const totalsMatch = (inv) => Math.abs(linesTotal(inv) - inv.total) <= Mat
 /** দশমিকের পরে ৩ ঘর পর্যন্ত; ০ বা অসম্ভব দাম হলে null */
 export const cleanPrice = (n) => (typeof n === "number" && n > 0 && n < 1e6 ? Math.round(n * 1000) / 1000 || null : null);
 /** সবশেষে যত দামে কেনা হয়েছে (ফ্রি মাল বাদ) */
-export const lastCost = (ix, id) => (ix.buys.get(id) || []).find((b) => b.comparable)?.unit ?? null;
+export const lastBuy = (ix, id) => (ix.buys.get(id) || []).find((b) => b.comparable) || null;
+export const lastCost = (ix, id) => lastBuy(ix, id)?.unit ?? null;
 /** এক পিসে লাভ ও কেনা দামের তুলনায় হার */
 export const margin = (cost, sell) => (cost > 0 && sell > 0 ? { gain: Math.round((sell - cost) * 1000) / 1000, rate: sell / cost - 1 } : null);
 

@@ -1,6 +1,6 @@
 // বিক্রি দাম: মালের পাতায়, আর এক পাতায় সব মালের জন্য। ইনভয়েস কখনো এই দাম বদলায় না।
 import { t, int, amount, lang, nameOf, sizeOf, curName } from "./i18n.js";
-import { lastCost, margin, search, cleanPrice } from "./calc.js";
+import { lastCost, lastBuy, margin, search, cleanPrice } from "./calc.js";
 import { call } from "./api.js";
 import { esc, icon, title, toast, errText } from "./ui.js";
 import { parseNum } from "./add.js";
@@ -78,12 +78,12 @@ export function sellList(root, cur, head) {
     } catch (x) { st.innerHTML = `<span class="low">${errText(x)}</span>`; }
   };
   root.querySelector("#sx").onclick = () => {
-    const priced = all().filter((p) => p.sell != null), ok = priced.filter((p) => p.codes?.length);
+    const list = all(), ok = list.filter((p) => p.codes?.length);
     if (!ok.length) return toast(t("sellFileNone"));
     const cur0 = cur();
-    const rows = [["Barcode", "Name", "NameAr", "Size", "SellPrice", "BuyPrice", "OtherBarcodes", "Currency"], ...ok.map((p) => [p.codes[0], p.name.en || nameOf(p), p.name.ar || "", sizeOf(p.size), p.sell, lastCost(cur0, p.id) == null ? "" : Math.round(lastCost(cur0, p.id) * 1000) / 1000, p.codes.slice(1).join(" "), cur0.currency])];
-    const a = document.createElement("a"); a.href = URL.createObjectURL(xlsx(rows)); a.download = `sell-prices-${new Date().toISOString().slice(0, 10).split("-").reverse().join("-")}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    toast(t("sellFileOk", { a: int(ok.length), b: int(priced.length - ok.length) }));
+    const rows = [["Barcode", "Name", "NameAr", "Size", "SellPrice", "BuyPrice", "BuyDate", "OtherBarcodes", "Currency"], ...ok.map((p) => [p.codes[0], p.name.en || nameOf(p), p.name.ar || "", sizeOf(p.size), p.sell ?? "", lastCost(cur0, p.id) == null ? "" : Math.round(lastCost(cur0, p.id) * 1000) / 1000, lastBuy(cur0, p.id)?.date.split("-").reverse().join("/") ?? "", p.codes.slice(1).join(" "), cur0.currency])];
+    const a = document.createElement("a"); a.href = URL.createObjectURL(xlsx(rows)); a.download = `prices-${new Date().toISOString().slice(0, 10).split("-").reverse().join("-")}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast(t("sellFileOk", { a: int(ok.length), b: int(list.length - ok.length) }));
   };
   paint();
 }
