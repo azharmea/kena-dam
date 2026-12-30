@@ -112,4 +112,8 @@ export const barcodes = {
   "albatal-chips-cheese-12": ["6281016502847"],
   "albatal-chips-salt-12": ["6281016407944"],
   "albatal-dino-ketchup-15": ["6281016800813"],
+  "kelloggs-corn-flakes-750": ["4003994112427"],
+  "quaker-oats-white-500": ["6290400030095"],
+  "americana-strips-750": ["6281050114891"],
+  "americana-burger-678": ["6281050114242"],
 };

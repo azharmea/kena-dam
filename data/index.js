@@ -14,5 +14,7 @@ import i10 from "./invoices/2026-12-27-family-s67470.json" with { type: "json" }
 import i11 from "./invoices/2026-12-30-ali-toy.json" with { type: "json" };
 import i12 from "./invoices/2026-11-29-albatal.json" with { type: "json" };
 import i13 from "./invoices/2026-12-30-original.json" with { type: "json" };
+import i14 from "./invoices/2026-12-30-othaim-1.json" with { type: "json" };
+import i15 from "./invoices/2026-12-30-othaim-2.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13] };
+export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15] };

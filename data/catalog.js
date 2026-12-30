@@ -12,6 +12,7 @@ export const suppliers = [
   { id: "ali-toy", name: n("আলী টয় ফ্যাক্টরি", "Ali Toy Factory", "مصنع علي للألعاب") },
   { id: "nbcc", name: n("ন্যাশনাল বিস্কুট (আল বাতাল)", "National Biscuits (Al Batal)", "الوطنية للبسكويت (البطل)") },
   { id: "original-drinks", name: n("অরিজিনাল জুস কোম্পানি", "Original Juice Company", "شركة عصير اورجنال") },
+  { id: "othaim", name: n("ওসাইম মার্কেট", "Othaim Markets", "أسواق العثيم") },
 ];
 
 export const groups = [
@@ -303,6 +304,10 @@ export const products = [
   p("original-coffee-classic-240", "ice-coffee", "Original", 240, "ml", n("অরিজিনাল আইস কফি, ক্লাসিক", "Original Iced Coffee Classic", "اورجنال كلاسيك قهوة مثلجة"), "kofi"),
   p("original-coffee-cappuccino-240", "ice-coffee", "Original", 240, "ml", n("অরিজিনাল আইস কফি, ক্যাপুচিনো", "Original Iced Coffee Cappuccino", "اورجنال كبتشينو قهوة مثلجة"), "kofi"),
   p("original-coffee-caramel-240", "ice-coffee", "Original", 240, "ml", n("অরিজিনাল আইস কফি, ক্যারামেল", "Original Iced Coffee Caramel", "اورجنال كراميل قهوة مثلجة"), "kofi"),
+  p("kelloggs-corn-flakes-750", "corn-flakes", "Kellogg's", 750, "g", n("কেলগস কর্ন ফ্লেক্স", "Kellogg's Corn Flakes", "كورن فليكس كلوقز ابو ديك"), "kelogs cornflakes"),
+  p("quaker-oats-white-500", "oats", "Quaker", 500, "g", n("কোয়েকার সাদা ওটস", "Quaker White Oats", "شوفان كويكر ابيض"), "ots koekar"),
+  p("americana-strips-750", "strips", "Americana", 750, "g", n("আমেরিকানা চিকেন স্ট্রিপস, সাধারণ", "Americana Chicken Strips, regular", "ستربس دجاج امريكانا عادي"), "chiken murgi"),
+  p("americana-burger-678", "burger", "Americana", 678, "g", n("আমেরিকানা চিকেন বার্গার, ব্রেডেড", "Americana Breaded Chicken Burger", "برجر امريكانا دجاج بقسماط"), "burgar barger chiken"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

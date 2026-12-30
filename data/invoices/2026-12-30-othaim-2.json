@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-30-othaim-2",
+  "supplier": "othaim",
+  "number": "189-4491-105-2",
+  "date": "2026-12-30",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 187.72,
+  "discount": 0,
+  "tax": 28.16,
+  "total": 215.88,
+  "lines": [
+    {"product": "americana-strips-750", "units": 4, "total": 79.96},
+    {"product": "americana-burger-678", "units": 8, "total": 135.92}
+  ]
+}
