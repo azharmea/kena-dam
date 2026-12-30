@@ -1,0 +1,37 @@
+{
+  "id": "2026-11-29-albatal",
+  "supplier": "nbcc",
+  "number": null,
+  "date": "2026-11-29",
+  "currency": "SAR",
+  "payment": "credit",
+  "due": "2026-12-28",
+  "taxRate": 15,
+  "subtotal": 1042,
+  "discount": 0,
+  "tax": 156.3,
+  "total": 1198.3,
+  "flags": [
+    "date-blurry",
+    "number-missing"
+  ],
+  "lines": [
+    {"product": "albatal-popcorn-chilli-90", "cartons": 1, "perCarton": 15, "units": 15, "total": 75.9},
+    {"product": "albatal-chips-salt-110", "cartons": 1, "perCarton": 20, "units": 20, "total": 67.85},
+    {"product": "albatal-chips-cheese-110", "cartons": 1, "perCarton": 20, "units": 20, "total": 67.85},
+    {"product": "albatal-chips-sv-110", "cartons": 1, "perCarton": 20, "units": 20, "total": 67.85},
+    {"product": "albatal-ridges-cumin-65", "cartons": 1, "perCarton": 16, "units": 16, "total": 31.05},
+    {"product": "albatal-ridges-cumin-155", "cartons": 1, "perCarton": 20, "units": 20, "total": 87.4},
+    {"product": "albatal-chips-yogurt-mint-110", "cartons": 1, "perCarton": 20, "units": 20, "total": 67.85},
+    {"product": "albatal-tikita-blue-65", "cartons": 4, "perCarton": 16, "units": 64, "total": 147.2},
+    {"product": "albatal-tikita-155", "cartons": 1, "perCarton": 16, "units": 16, "total": 75.9},
+    {"product": "albatal-popcorn-cheese-23", "cartons": 2, "perCarton": 50, "units": 100, "total": 89.7},
+    {"product": "albatal-popcorn-butter-23", "cartons": 2, "perCarton": 50, "units": 100, "total": 89.7},
+    {"product": "albatal-chips-chilli-12", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-chips-cheese-12", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-chips-salt-12", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-dino-ketchup-15", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-corn-curls-15", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-dubbi-tomato-15", "cartons": 2, "perCarton": 100, "units": 200, "total": 94.3}
+  ]
+}

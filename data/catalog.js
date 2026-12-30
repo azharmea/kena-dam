@@ -10,6 +10,7 @@ export const suppliers = [
   { id: "alraed", name: n("আল রায়েদ ফ্যাক্টরি", "Saudi Al Raed Factory", "المصنع السعودي الرائد") },
   { id: "arla", name: n("আরলা", "Arla", "آرلا") },
   { id: "ali-toy", name: n("আলী টয় ফ্যাক্টরি", "Ali Toy Factory", "مصنع علي للألعاب") },
+  { id: "nbcc", name: n("ন্যাশনাল বিস্কুট (আল বাতাল)", "National Biscuits (Al Batal)", "الوطنية للبسكويت (البطل)") },
 ];
 
 export const groups = [
@@ -91,6 +92,8 @@ export const groups = [
   { id: "spinner", cat: "toys", name: n("স্পিনার", "Spinner", "سبينر") },
   { id: "small-toys", cat: "toys", name: n("ছোট খেলনা", "Small toys", "ألعاب صغيرة") },
   { id: "sunglasses", cat: "toys", name: n("সানগ্লাস", "Sunglasses", "نظارات شمسية") },
+  { id: "ready-popcorn", cat: "snacks", name: n("তৈরি পপকর্ন", "Ready popcorn", "فشار جاهز") },
+  { id: "corn-snack", cat: "snacks", name: n("ভুট্টার চিপস", "Corn snacks", "مقرمشات ذرة") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -259,4 +262,21 @@ export const products = [
   p("toy-rainbow-ring", "small-toys", null, 1, "pc", n("রেইনবো রিং", "Rainbow Ring", "حلقة قوس قزح"), "rimbo khelna"),
   p("toy-item-7", "small-toys", null, 1, "pc", n("খেলনা, ৭ নম্বর মাল", "Toy, item 7", "لعبة، الصنف 7"), "battery batty khelna"),
   p("toy-sunglasses", "sunglasses", null, 1, "pc", n("সানগ্লাস", "Sunglasses", "نظارة شمسية"), "chosma khelna"),
+  p("albatal-popcorn-chilli-90", "ready-popcorn", "Al Batal", 90, "g", n("আল বাতাল পপকর্ন, ঝাল", "Al Batal Popcorn Chilli", "البطل فشار فلفل حار"), "albatal batal chipse chips"),
+  p("albatal-chips-salt-110", "chips", "Al Batal", 110, "g", n("আল বাতাল চিপস, লবণ", "Al Batal Chips Salt", "البطل بطاطس ملح"), "albatal batal chipse chips"),
+  p("albatal-chips-cheese-110", "chips", "Al Batal", 110, "g", n("আল বাতাল চিপস, চিজ", "Al Batal Chips Cheese", "البطل بطاطس جبنة"), "albatal batal chipse chips"),
+  p("albatal-chips-sv-110", "chips", "Al Batal", 110, "g", n("আল বাতাল চিপস, লবণ ও ভিনেগার", "Al Batal Chips Salt & Vinegar", "البطل بطاطس ملح وخل"), "albatal batal chipse chips"),
+  p("albatal-ridges-cumin-65", "chips", "Al Batal", 65, "g", n("আল বাতাল রিজেস চিপস, জিরা লেমন", "Al Batal Ridges Chips Cumin Lemon", "البطل بطاطس ردجز كمون ليمون"), "albatal batal chipse chips"),
+  p("albatal-ridges-cumin-155", "chips", "Al Batal", 155, "g", n("আল বাতাল রিজেস চিপস, জিরা লেমন", "Al Batal Ridges Chips Cumin Lemon", "البطل بطاطس ردجز كمون ليمون"), "albatal batal chipse chips"),
+  p("albatal-chips-yogurt-mint-110", "chips", "Al Batal", 110, "g", n("আল বাতাল চিপস, দই ও পুদিনা", "Al Batal Chips Yogurt & Mint", "البطل بطاطس زبادي نعناع"), "albatal batal chipse chips"),
+  p("albatal-tikita-blue-65", "corn-snack", "Al Batal", 65, "g", n("আল বাতাল টিকিটা ব্লু, চিলি লাইম", "Al Batal Tikita Chilli Lime Blue", "البطل تيكيتا أزرق فلفل ليمون"), "albatal batal chipse chips"),
+  p("albatal-tikita-155", "corn-snack", "Al Batal", 155, "g", n("আল বাতাল টিকিটা চিপস, চিলি লাইম", "Al Batal Chips Tikita Chilli Lime", "البطل تيكيتا فلفل ليمون"), "albatal batal chipse chips"),
+  p("albatal-popcorn-cheese-23", "ready-popcorn", "Al Batal", 23, "g", n("আল বাতাল পপকর্ন, চিজ", "Al Batal Popcorn Cheese", "البطل فشار جبنة"), "albatal batal chipse chips"),
+  p("albatal-popcorn-butter-23", "ready-popcorn", "Al Batal", 23, "g", n("আল বাতাল পপকর্ন, বাটার", "Al Batal Popcorn Butter", "البطل فشار زبدة"), "albatal batal chipse chips"),
+  p("albatal-chips-chilli-12", "chips", "Al Batal", 12, "g", n("আল বাতাল চিপস, ঝাল", "Al Batal Chips Chilli", "البطل بطاطس فلفل حار"), "albatal batal chipse chips"),
+  p("albatal-chips-cheese-12", "chips", "Al Batal", 12, "g", n("আল বাতাল চিপস, চিজ", "Al Batal Chips Cheese", "البطل بطاطس جبنة"), "albatal batal chipse chips"),
+  p("albatal-chips-salt-12", "chips", "Al Batal", 12, "g", n("আল বাতাল চিপস, লবণ", "Al Batal Chips Salt", "البطل بطاطس ملح"), "albatal batal chipse chips"),
+  p("albatal-dino-ketchup-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল ডাইনো, কেচাপ", "Al Batal Dino Ketchup", "البطل داينو كاتشب"), "albatal batal chipse chips"),
+  p("albatal-corn-curls-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল চিজ কর্ন কার্লস", "Al Batal Cheese Corn Curls", "البطل منفوشات الذرة بالجبنة"), "albatal batal chipse chips"),
+  p("albatal-dubbi-tomato-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল দুব্বি, মিষ্টি টমেটো", "Al Batal Dubbi Sweet Tomato", "البطل دبي طماطم حلوة"), "albatal batal chipse chips"),
 ];
