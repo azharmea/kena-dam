@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { seed } from "../data/index.js";
-import { validateInvoice, validateNamed, validCodes, codeKey, cleanPrice } from "../public/js/calc.js";
+import { validateInvoice, validateNamed, validCodes, codeKey, cleanCode, cleanPrice } from "../public/js/calc.js";
 import { cleanScan, PAGES_MAX } from "../public/js/scan.js";
 import { readInvoice, ReadError } from "./reader.js";
 
@@ -99,7 +99,7 @@ export class Vault extends DurableObject {
   /** বারকোড আলাদা জমা থাকে, তাই মালের নাম বদলালেও বারকোড হারায় না */
   products() {
     const own = new Map(this.docs("barcode").map((x) => [x.id, x.codes])), sell = new Map(this.docs("price").map((x) => [x.id, x.price]));
-    return merge(seed.products, this.docs("product")).map((p) => { const codes = own.get(p.id) ?? seed.barcodes[p.id]; return { ...p, ...(codes?.length && { codes }), ...(sell.get(p.id) != null && { sell: sell.get(p.id) }) }; });
+    return merge(seed.products, this.docs("product")).map((p) => { const codes = [...new Set((own.get(p.id) ?? seed.barcodes[p.id] ?? []).map((x) => cleanCode(x) || x))]; return { ...p, ...(codes?.length && { codes }), ...(sell.get(p.id) != null && { sell: sell.get(p.id) }) }; });
   }
   /** শুধু মালিকের লেখা দাম; ইনভয়েস বা মালের নাম বদলালে এটা বদলায় না */
   savePrice(id, price) {

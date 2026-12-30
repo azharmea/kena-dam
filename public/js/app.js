@@ -6,7 +6,7 @@ import { addView, itemView } from "./add.js";
 import { codeBlock, codeList, findDialog } from "./barcode.js";
 import { sellBlock, sellList } from "./sell.js";
 
-const VERSION = "1.8";
+const VERSION = "1.9";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 

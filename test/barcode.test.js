@@ -25,3 +25,10 @@ test("ফাইলে বসানো বারকোড ঠিক, এক ক�
     for (const x of codes) { const k = c.codeKey(x); assert.ok(!seen.has(k), `${x}: ${id}, ${seen.get(k)}`); seen.set(k, id); }
   }
 });
+test("৬২৮ কোড সবসময় ১৩ অঙ্ক", () => {
+  assert.equal(c.cleanCode("628703410001"), "6287034100010");
+  assert.equal(c.cleanCode("6287034100010"), "6287034100010");
+  assert.equal(c.cleanCode("012000057342"), "012000057342");
+  assert.ok(!c.validCodes(["628703410001"]));
+  for (const x of Object.values(seed.barcodes).flat()) { assert.ok(!c.badCheck(x), x); if (x.startsWith("628")) assert.equal(x.length, 13); }
+});

@@ -72,10 +72,12 @@ export const lastCost = (ix, id) => lastBuy(ix, id)?.unit ?? null;
 export const margin = (cost, sell) => (cost > 0 && sell > 0 ? { gain: Math.round((sell - cost) * 1000) / 1000, rate: sell / cost - 1 } : null);
 
 // ---- বারকোড ----
+/** সৌদি কোড (628…) সবসময় ১৩ অঙ্কের; POS-এর মতো শেষ অঙ্ক বাদ থাকলে হিসাব করে বসায় */
+const full628 = (c) => (/^628\d{9}$/.test(c) ? c + ((10 - ([...c].reduce((s, x, i) => s + x * (i % 2 ? 3 : 1), 0) % 10)) % 10) : c);
 /** বাংলা/আরবি অঙ্ক ইংরেজি করে, ফাঁক বাদ দেয়; ঠিক না হলে null */
 export function cleanCode(s) {
   const c = String(s ?? "").replace(/[০-৯]/g, (d) => d.charCodeAt(0) - 0x09e6).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660).replace(/\s+/g, "");
-  return /^[A-Za-z0-9-]{4,32}$/.test(c) ? c : null;
+  return /^[A-Za-z0-9-]{4,32}$/.test(c) ? full628(c) : null;
 }
 /** ৮, ১২, ১৩ বা ১৪ অঙ্কের কোডের শেষ অঙ্ক হিসাবে না মিললে true */
 export function badCheck(c) {
