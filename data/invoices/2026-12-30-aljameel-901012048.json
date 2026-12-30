@@ -12,8 +12,7 @@
   "tax": 222.18,
   "total": 1703.43,
   "flags": [
-    "number-blurry",
-    "page-missing"
+    "number-blurry"
   ],
   "lines": [
     {"product": "kinza-pomegranate-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 39.96},
