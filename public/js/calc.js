@@ -62,6 +62,14 @@ export const shortValue = (inv) => inv.lines.reduce((s, l) => s + (l.got == null
 /** মালের যোগফল ও ইনভয়েসের মোট মেলে কি না (হালালার গোলকরণ মেনে)। */
 export const totalsMatch = (inv) => Math.abs(linesTotal(inv) - inv.total) <= Math.max(0.05, inv.lines.length * 0.01);
 
+// ---- বিক্রি দাম ----
+/** দশমিকের পরে ৩ ঘর পর্যন্ত; ০ বা অসম্ভব দাম হলে null */
+export const cleanPrice = (n) => (typeof n === "number" && n > 0 && n < 1e6 ? Math.round(n * 1000) / 1000 || null : null);
+/** সবশেষে যত দামে কেনা হয়েছে (ফ্রি মাল বাদ) */
+export const lastCost = (ix, id) => (ix.buys.get(id) || []).find((b) => b.comparable)?.unit ?? null;
+/** এক পিসে লাভ ও কেনা দামের তুলনায় হার */
+export const margin = (cost, sell) => (cost > 0 && sell > 0 ? { gain: Math.round((sell - cost) * 1000) / 1000, rate: sell / cost - 1 } : null);
+
 // ---- বারকোড ----
 /** বাংলা/আরবি অঙ্ক ইংরেজি করে, ফাঁক বাদ দেয়; ঠিক না হলে null */
 export function cleanCode(s) {

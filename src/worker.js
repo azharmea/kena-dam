@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { seed } from "../data/index.js";
-import { validateInvoice, validateNamed, validCodes, codeKey } from "../public/js/calc.js";
+import { validateInvoice, validateNamed, validCodes, codeKey, cleanPrice } from "../public/js/calc.js";
 import { cleanScan, PAGES_MAX } from "../public/js/scan.js";
 import { readInvoice, ReadError } from "./reader.js";
 
@@ -98,8 +98,14 @@ export class Vault extends DurableObject {
   docs(kind) { return this.sql.exec("SELECT doc FROM docs WHERE kind=?", kind).toArray().map((r) => JSON.parse(r.doc)); }
   /** বারকোড আলাদা জমা থাকে, তাই মালের নাম বদলালেও বারকোড হারায় না */
   products() {
-    const own = new Map(this.docs("barcode").map((x) => [x.id, x.codes]));
-    return merge(seed.products, this.docs("product")).map((p) => { const codes = own.get(p.id) ?? seed.barcodes[p.id]; return codes?.length ? { ...p, codes } : p; });
+    const own = new Map(this.docs("barcode").map((x) => [x.id, x.codes])), sell = new Map(this.docs("price").map((x) => [x.id, x.price]));
+    return merge(seed.products, this.docs("product")).map((p) => { const codes = own.get(p.id) ?? seed.barcodes[p.id]; return { ...p, ...(codes?.length && { codes }), ...(sell.get(p.id) != null && { sell: sell.get(p.id) }) }; });
+  }
+  /** শুধু মালিকের লেখা দাম; ইনভয়েস বা মালের নাম বদলালে এটা বদলায় না */
+  savePrice(id, price) {
+    if (!seedIds.product.has(id) && !this.has("product", id)) return { error: "not_found", status: 404 };
+    this.put("price", { id, price, at: Date.now() });
+    return { ok: true };
   }
   saveCodes(id, codes) {
     const all = this.products();
@@ -155,7 +161,7 @@ export class Vault extends DurableObject {
   put(kind, d) { this.sql.exec("INSERT INTO docs VALUES(?,?,?) ON CONFLICT(kind,id) DO UPDATE SET doc=excluded.doc", kind, d.id, JSON.stringify(d)); }
   saveProduct(d) {
     if (!seedIds.product.has(d.id) && !this.has("product", d.id)) return { error: "not_found", status: 404 };
-    const { codes, ...rest } = d;
+    const { codes, sell, ...rest } = d;
     this.put("product", rest);
     return { ok: true };
   }
@@ -165,7 +171,7 @@ export class Vault extends DurableObject {
     for (const l of b.invoice.lines) if (!known("product", [...seed.products, ...b.products], l.product)) return { error: "line-product", status: 400 };
     this.ctx.storage.transactionSync(() => {
       b.suppliers.forEach((d) => this.put("supplier", d));
-      b.products.forEach(({ codes, ...d }) => this.put("product", d));
+      b.products.forEach(({ codes, sell, ...d }) => this.put("product", d));
       this.put("invoice", b.invoice);
     });
     return { ok: true };
@@ -224,6 +230,11 @@ async function api(req, env, url) {
   }
   if (m === "GET" && path === "data") return json({ user, ...(await vault.data()) });
   if (m === "GET" && path.startsWith("scan/")) { const r = await vault.scanResult(path.slice(5)); return json(r, r.status || 200); }
+  if (m === "PUT" && path === "prices") {
+    if (typeof b.id !== "string" || !(b.price === null || (b.price && cleanPrice(b.price) === b.price))) return json({ error: "price" }, 400);
+    const r = await vault.savePrice(b.id, b.price);
+    return r.error ? json({ error: r.error }, r.status) : json(r);
+  }
   if (m === "PUT" && path === "barcodes") {
     if (typeof b.id !== "string" || !validCodes(b.codes)) return json({ error: "invalid" }, 400);
     const r = await vault.saveCodes(b.id, b.codes);

@@ -12,6 +12,7 @@ const P = {
   print: '<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',
   camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/>', photos: '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.4"/>',
   barcode: '<path d="M4 6v12M7.5 6v12M10 6v12M13.5 6v12M16.5 6v12M20 6v12"/>',
+  tag: '<path d="M4 4h8l8.5 8.5-8 8L4 12z"/><circle cx="8.5" cy="8.5" r="1.4"/>',
   prev: '<path d="M15 5l-7 7 7 7"/>',
   c_frozen: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
   c_honey: '<path d="M7 4h10v3H7zM6 7h12l1 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-8zM5 12.5h14"/>',

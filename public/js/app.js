@@ -4,8 +4,9 @@ import { call, loadData, cached, deriveKey, forget } from "./api.js";
 import { esc, icon, catIcon, supMark, supColor, shelfTag, prices, priceStack, priceCells, supName, title, per, qty, historyChart, toast, errText } from "./ui.js";
 import { addView, itemView } from "./add.js";
 import { codeBlock, codeList, findDialog } from "./barcode.js";
+import { sellBlock, sellList } from "./sell.js";
 
-const VERSION = "1.6";
+const VERSION = "1.7";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -60,11 +61,12 @@ function overview(el) {
   };
 }
 function home(root, wide) {
-  root.innerHTML = `<div class="page"><h1 class="shop">${esc(raw.shop)}</h1><div class="searchbar">${icon("search")}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("searchPh"))}" value="${esc(query)}"><button class="icon-btn" id="clr" aria-label="${t("clear")}" ${query ? "" : "hidden"}>${icon("x")}</button><button class="icon-btn" id="scan" aria-label="${t("scanFind")}" title="${t("scanFind")}">${icon("barcode")}</button></div>${wide ? "" : `<div id="ov"></div>`}<div id="body">${catalogBody()}</div></div>`;
+  root.innerHTML = `<div class="page"><h1 class="shop">${esc(raw.shop)}</h1><div class="searchbar">${icon("search")}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("searchPh"))}" value="${esc(query)}"><button class="icon-btn" id="clr" aria-label="${t("clear")}" ${query ? "" : "hidden"}>${icon("x")}</button><button class="icon-btn" id="scan" aria-label="${t("scanFind")}" title="${t("scanFind")}">${icon("barcode")}</button></div><nav class="quick"><a href="#/prices">${icon("tag")}${t("sellPrice")}</a><a href="#/barcodes">${icon("barcode")}${t("barcode")}</a></nav>${wide ? "" : `<div id="ov"></div>`}<div id="body">${catalogBody()}</div></div>`;
   const q = root.querySelector("#q"), body = root.querySelector("#body"), clr = root.querySelector("#clr"), ov = root.querySelector("#ov");
   if (ov) { overview(ov); ov.hidden = !!query.trim(); }
+  const qk = root.querySelector(".quick"); qk.hidden = !!query.trim();
   const paint = () => { body.innerHTML = catalogBody(); select(); };
-  const upd = () => { query = q.value; shown = 60; clr.hidden = !query; if (ov) ov.hidden = !!query.trim(); paint(); };
+  const upd = () => { query = q.value; shown = 60; clr.hidden = !query; qk.hidden = !!query.trim(); if (ov) ov.hidden = !!query.trim(); paint(); };
   root.querySelector("#scan").onclick = () => findDialog(ix, (p) => { location.hash = "#/p/" + p.id; });
   q.oninput = upd; clr.onclick = () => { q.value = ""; upd(); q.focus(); };
   body.onclick = (e) => {
@@ -87,12 +89,14 @@ function product(root, id) {
   const latest = c.latestBySupplier(ix, id), group = c.compareGroup(ix, p.group), en = p.name.en;
   root.innerHTML = `<div class="page doc">${head(title(p), lang !== "en" && en && en !== nameOf(p) ? `<span dir="ltr">${esc(en)}</span>` : "", "#/", catIcon(catOf(p)))}
     ${latest.length ? shelfTag(ix, latest[0], t(latest.length > 1 ? "best" : "onlyOne")) : `<p class="note">${t("freeOnly")}</p>`}
+    <section class="block" id="sellb"></section>
     <div class="actions"><button class="btn ghost" id="share">${icon("share")}${t("share")}</button><button class="btn ghost" id="print">${icon("print")}${t("print")}</button><a class="btn ghost" href="#/item/${p.id}">${t("edit")}</a></div>
     ${latest.length > 1 ? `<section class="block"><h2>${t("bySupplier")}</h2>${rankRows(latest, "piece", (b) => ({ href: "#/i/" + b.inv.id, main: esc(supName(ix, b.supplier)), sub: date(b.date) }))}</section>` : latest.length ? `<p class="hint">${t("oneSource", { s: esc(supName(ix, latest[0].supplier)) })}</p>` : ""}
     ${group.length > 1 ? `<section class="block"><h2>${t("similar", { u: per(group[0].product.size) })}</h2>${rankRows(group, "base", (b) => ({ href: "#/p/" + b.product.id, main: title(b.product), sub: `${esc(supName(ix, b.supplier))} · ${date(b.date)}` }), id)}<p class="hint">${t("cheaperNote")}</p></section>` : ""}
     <section class="block" id="codes"></section>
     ${historyChart(ix, buys)}
     <section class="block"><h2>${t("log")}</h2><div class="log">${buys.map((b) => `<a href="#/i/${b.inv.id}">${supMark(ix, b.supplier)}<span class="grow"><strong>${date(b.date)}</strong><span class="sub">${esc(supName(ix, b.supplier))} · ${qty(b.line)}</span>${b.unit == null ? "" : `<span class="sub">${t("total")} ${money(b.line.total, b.inv.currency)}</span>`}</span>${b.unit == null ? `<b>${t("free")}</b>` : priceStack(ix, b)}</a>`).join("")}</div></section></div>`;
+  sellBlock(root.querySelector("#sellb"), () => ix, id);
   codeBlock(root.querySelector("#codes"), ix, p, async () => { const y = scrollY; await refresh(false); product(root, id); scrollTo(0, y); });
   root.querySelector("#print").onclick = () => print();
   root.querySelector("#share").onclick = async () => {
@@ -153,10 +157,10 @@ const curSelect = (v) => `<select id="cur">${[...new Set([v, ...CURRENCIES])].ma
 function download(name, type, body) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 function csv() {
   const q = (v) => { if (v?.code != null) return v.code ? `"=""${v.code}"""` : ""; let s = String(v ?? ""); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-  const rows = [[t("date"), t("supplier"), t("invNo"), t("item"), t("barcode"), t("size"), t("qty"), t("total"), t("perPiece"), t("per_kg") + " / " + t("per_l"), t("currency")]];
+  const rows = [[t("date"), t("supplier"), t("invNo"), t("item"), t("barcode"), t("size"), t("qty"), t("total"), t("perPiece"), t("per_kg") + " / " + t("per_l"), t("currency"), t("sellPrice")]];
   for (const i of ix.invoices) for (const l of i.lines) {
     const p = ix.products.get(l.product), u = c.unitPrice(l), b = c.basePrice(u, p?.size);
-    rows.push([i.date.split("-").reverse().join("/"), supName(ix, i.supplier), i.number, nameOf(p), { code: (p?.codes || []).join(" ") }, sizeOf(p?.size), l.units, l.total, u?.toFixed(3), b != null && p.size.u !== "pc" ? b.toFixed(3) : "", i.currency]);
+    rows.push([i.date.split("-").reverse().join("/"), supName(ix, i.supplier), i.number, nameOf(p), { code: (p?.codes || []).join(" ") }, sizeOf(p?.size), l.units, l.total, u?.toFixed(3), b != null && p.size.u !== "pc" ? b.toFixed(3) : "", i.currency, p?.sell]);
   }
   return "\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n");
 }
@@ -262,6 +266,7 @@ function render(fresh) {
   else if (page === "suppliers") suppliers(d);
   else if (page === "s") supplier(d, arg);
   else if (page === "settings") settings(d);
+  else if (page === "prices") sellList(d, () => ix, head(t("sellPrice"), t("perPiece")));
   else if (page === "barcodes") { const draw = () => codeList(d, ix, head(t("codeTodo"), "", "#/settings"), async () => { await refresh(false); draw(); }); draw(); }
   else if (page === "add" || page === "edit") {
     const inv = page === "edit" ? ix.invoices.find((x) => x.id === arg) : null;
@@ -273,14 +278,14 @@ function render(fresh) {
 const scrolls = {};
 let current = location.hash;
 addEventListener("hashchange", () => { scrolls[current] = scrollY; current = location.hash; depth++; render(); scrollTo(0, scrolls[current] && /^#?\/?(invoices|suppliers)?$/.test(current) ? scrolls[current] : 0); });
-wideQ.addEventListener("change", () => { if (!/^#\/(add|edit|item|settings|barcodes)/.test(location.hash)) render(true); });
+wideQ.addEventListener("change", () => { if (!/^#\/(add|edit|item|settings|barcodes|prices)/.test(location.hash)) render(true); });
 
 const use = (r) => { raw = r.data; offline = r.offline; ix = c.buildIndex(raw, raw.currency); };
 async function refresh(draw = true) {
   const r = await loadData();
   const same = raw && JSON.stringify(raw) === JSON.stringify(r.data) && offline === r.offline;
   use(r); keep("kd-in", "1");
-  if (draw === true || (draw === "quiet" && !same && !/^#\/(add|edit|item|settings|barcodes)/.test(location.hash))) render(true);
+  if (draw === true || (draw === "quiet" && !same && !/^#\/(add|edit|item|settings|barcodes|prices)/.test(location.hash))) render(true);
   else if (app.querySelector(".offline")) app.querySelector(".offline").hidden = !offline;
 }
 const skeleton = () => { app.className = "shell"; app.innerHTML = `<main><div class="page sk" aria-busy="true"><i></i><i class="t"></i><i class="b"></i>${"<i></i>".repeat(6)}</div></main>`; };
