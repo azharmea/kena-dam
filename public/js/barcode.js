@@ -1,6 +1,6 @@
 // বারকোড: ক্যামেরায় পড়া, হাতে লেখা বা USB স্ক্যানার, তিনটাই এক জানালায়
-import { t, int, nameOf } from "./i18n.js";
-import { cleanCode, badCheck, findByCode } from "./calc.js";
+import { t, int, lang, nameOf } from "./i18n.js";
+import { cleanCode, badCheck, findByCode, search } from "./calc.js";
 import { call } from "./api.js";
 import { esc, icon, title, toast, errText } from "./ui.js";
 
@@ -97,10 +97,24 @@ export function codeBlock(el, ix, p, done) {
     try { await save(p, codes.filter((_, i) => i !== +b.dataset.rm)); toast(t("codeGone")); await done(); } catch (x) { toast(errText(x)); b.disabled = false; }
   };
 }
-/** যেসব মালে এখনো বারকোড নেই: চাপ দিলেই স্ক্যান */
+/** যেসব মালে এখনো বারকোড নেই: চাপ দিলেই স্ক্যান। খুঁজলে বারকোড থাকা মালও দেখায়। */
+let find = "";
 export function codeList(root, ix, head, done) {
   const all = [...ix.products.values()].filter((p) => ix.buys.has(p.id)), left = all.filter((p) => !p.codes?.length);
-  root.innerHTML = `<div class="page narrow">${head}<p class="hint">${t("codeCount", { a: int(all.length - left.length), b: int(all.length) })}</p>
-    ${left.length ? `<div class="items">${left.map((p) => `<button class="item" data-p="${p.id}"><span class="item-main"><strong>${title(p)}</strong></span>${icon("barcode")}</button>`).join("")}</div>` : `<div class="empty">${icon("barcode")}<h2>${t("codeAll")}</h2></div>`}</div>`;
-  root.onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) assign(ix, ix.products.get(b.dataset.p), done); };
+  const other = (p) => ["bn", "en", "ar"].filter((l) => l !== lang && p.name[l] && p.name[l] !== nameOf(p)).map((l) => `<bdi lang="${l}">${esc(p.name[l])}</bdi>`).join(" · ");
+  const row = (p) => {
+    const main = `<span class="item-main"><strong>${title(p)}</strong><span class="sub">${other(p)}</span>`;
+    return p.codes?.length ? `<a class="item" href="#/p/${p.id}">${main}<span class="sub has-code" dir="ltr">${esc(p.codes[0])}</span></span></a>` : `<button class="item" data-p="${p.id}">${main}</span>${icon("barcode")}</button>`;
+  };
+  root.innerHTML = `<div class="page narrow">${head}<div class="searchbar">${icon("search")}<input id="cq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t("search3"))}" aria-label="${esc(t("search3"))}" value="${esc(find)}"><button class="icon-btn" id="cclr" aria-label="${t("clear")}">${icon("x")}</button></div>
+    <p class="hint code-n">${t("codeCount", { a: int(all.length - left.length), b: int(all.length) })}</p><div id="cl"></div></div>`;
+  const q = root.querySelector("#cq"), clr = root.querySelector("#cclr"), box = root.querySelector("#cl");
+  const paint = () => {
+    find = q.value; clr.hidden = !find;
+    const l = find.trim() ? search(ix, find).filter((p) => ix.buys.has(p.id)) : left;
+    box.innerHTML = l.length ? `<div class="items">${l.map(row).join("")}</div>` : find.trim() ? `<div class="empty">${icon("search")}<h2>${t("noHit", { q: esc(find.trim()) })}</h2></div>` : `<div class="empty">${icon("barcode")}<h2>${t("codeAll")}</h2></div>`;
+  };
+  q.oninput = paint; clr.onclick = () => { q.value = ""; paint(); q.focus(); };
+  box.onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) assign(ix, ix.products.get(b.dataset.p), done); };
+  paint();
 }

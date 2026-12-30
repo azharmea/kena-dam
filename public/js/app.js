@@ -5,7 +5,7 @@ import { esc, icon, catIcon, supMark, supColor, shelfTag, prices, priceStack, pr
 import { addView, itemView } from "./add.js";
 import { codeBlock, codeList, findDialog } from "./barcode.js";
 
-const VERSION = "1.5";
+const VERSION = "1.6";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
