@@ -8,6 +8,7 @@ export const suppliers = [
   { id: "family", name: n("ফ্যামিলি ট্রেডিং", "Family Trading", "العائلة الأولى") },
   { id: "aljameel", name: n("আল জামিল", "Al Jameel", "الجميل") },
   { id: "alraed", name: n("আল রায়েদ ফ্যাক্টরি", "Saudi Al Raed Factory", "المصنع السعودي الرائد") },
+  { id: "arla", name: n("আরলা", "Arla", "آرلا") },
 ];
 
 export const groups = [
@@ -33,9 +34,15 @@ export const groups = [
   { id: "glass-cleaner", cat: "cleaning", name: n("গ্লাস ক্লিনার", "Glass cleaner", "منظف زجاج") },
   { id: "disinfectant", cat: "cleaning", name: n("জীবাণুনাশক", "Disinfectant", "مطهر ومعقم") },
   { id: "floor-cleaner", cat: "cleaning", name: n("ফ্লোর ক্লিনার", "Floor disinfectant", "مطهر أرضيات") },
+  { id: "labneh", cat: "dairy", name: n("লাবনে", "Labneh", "لبنة") },
+  { id: "cream-cheese", cat: "dairy", name: n("ক্রিম চিজ", "Cream cheese", "جبنة كريم") },
+  { id: "cheese-spread", cat: "dairy", name: n("চেডার চিজ স্প্রেড", "Cheddar cheese spread", "جبنة شيدر قابلة للدهن") },
+  { id: "grill-cheese", cat: "dairy", name: n("গ্রিল চিজ", "Grill cheese", "جبن للشوي") },
+  { id: "mozzarella", cat: "dairy", name: n("মোজারেলা চিজ", "Mozzarella", "موزاريلا") },
+  { id: "cooking-cream", cat: "dairy", name: n("কুকিং ক্রিম", "Cooking cream", "كريمة طبخ") },
 ];
 
-const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: { v, u }, name, tags });
+const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
 
 export const products = [
   p("sunbulah-kunafa-500", "kunafa", "Sunbulah", 500, "g", n("সাম্বলা কুনাফার খামির", "Sunbulah Konafah Dough", "السنبلة عجينة الكنافة"), "konafa kunafa knafeh"),
@@ -79,4 +86,17 @@ export const products = [
   p("ajeeb-disinfectant-500", "disinfectant", "Al Ajeeb", 500, "ml", n("আল আজিব জীবাণুনাশক", "Al Ajeeb Disinfectant", "مطهر ومعقم العجيب"), "dettol detol jibanu ajib"),
   p("ajeeb-floor-bakhoor-3000", "floor-cleaner", "Al Ajeeb", 3000, "ml", n("আল আজিব ফ্লোর ক্লিনার, বাখুর", "Al Ajeeb Floor Disinfectant, Bakhoor", "مطهر أرضيات العجيب بخور"), "flor clorox ajib"),
   p("ajeeb-floor-jasmine-3000", "floor-cleaner", "Al Ajeeb", 3000, "ml", n("আল আজিব ফ্লোর ক্লিনার, জেসমিন", "Al Ajeeb Floor Disinfectant, Jasmine", "مطهر أرضيات العجيب ياسمين"), "flor clorox ajib"),
+  p("puck-labneh-zaatar-180", "labneh", "Puck", 180, "g", n("পাক লাবনে, জাতার", "Puck Labneh Zaatar", "بوك لبنة بالزعتر"), "lebneh labna labne zatar pak arla"),
+  p("puck-labneh-lebanese-180", "labneh", "Puck", 180, "g", n("পাক লাবনে, লেবানিজ রেসিপি", "Puck Labneh Lebanese Recipe", "بوك لبنة وصفة لبنانية"), "lebneh labna labne pak arla"),
+  // এটার ওজন ইনভয়েসে কাটা পড়েছে (বারকোড 5711953202018); জানা গেলে null-এর জায়গায় বসবে
+  p("puck-labneh-lebanese-large", "labneh", "Puck", null, "g", n("পাক লাবনে, লেবানিজ রেসিপি (বড়)", "Puck Labneh Lebanese Recipe (large)", "بوك لبنة وصفة لبنانية (كبير)"), "lebneh labna labne pak arla"),
+  p("puck-labneh-plain-180", "labneh", "Puck", 180, "g", n("পাক লাবনে, সাধারণ", "Puck Labneh Plain", "بوك لبنة سادة"), "lebneh labna labne pak arla"),
+  p("puck-cream-garlic-200", "cream-cheese", "Puck", 200, "g", n("পাক ক্রিম চিজ, রসুন ও হার্ব", "Puck Cream Cheese Garlic & Herbs", "بوك جبنة كريم ثوم وأعشاب"), "chees ponir pak arla"),
+  p("puck-cream-light-200", "cream-cheese", "Puck", 200, "g", n("পাক ক্রিম চিজ, লাইট", "Puck Cream Cheese Lighter", "بوك جبنة كريم خفيفة"), "chees ponir pak arla"),
+  p("puck-cream-olive-200", "cream-cheese", "Puck", 200, "g", n("পাক ক্রিম চিজ, জলপাই", "Puck Cream Cheese Olive", "بوك جبنة كريم زيتون"), "chees ponir pak arla"),
+  p("three-cows-grill-200", "grill-cheese", "Three Cows", 200, "g", n("থ্রি কাউস গ্রিল চিজ", "Three Cows Grill Cheese", "البقرات الثلاث جبن للشوي"), "chees ponir halloumi arla"),
+  p("puck-cooking-cream-500", "cooking-cream", "Puck", 500, "ml", n("পাক কুকিং ক্রিম", "Puck Cooking Cream", "بوك كريمة طبخ"), "krim pak arla"),
+  p("puck-mozzarella-180", "mozzarella", "Puck", 180, "g", n("পাক মোজারেলা, কুচি", "Puck Shredded Mozzarella", "بوك موزاريلا مبشورة"), "chees ponir mozarella pizza pak arla"),
+  p("kraft-spread-870", "cheese-spread", "Kraft", 870, "g", n("ক্রাফট চেডার চিজ স্প্রেড", "Kraft Cheddar Cheese Spread", "كرافت جبنة شيدر قابلة للدهن"), "chees ponir craft jar"),
+  p("kraft-squeeze-440", "cheese-spread", "Kraft", 440, "g", n("ক্রাফট চিজ স্কুইজ, অরিজিনাল", "Kraft Cheese Squeeze Original", "كرافت سكويز"), "chees ponir craft"),
 ];

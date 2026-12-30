@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-17-arla-103811005541",
+  "supplier": "arla",
+  "number": "103811005541",
+  "date": "2026-12-17",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 1254.88,
+  "discount": 217.44,
+  "tax": 155.63,
+  "total": 1193.07,
+  "flags": [
+    "size-missing"
+  ],
+  "lines": [
+    {"product": "puck-labneh-zaatar-180", "units": 10, "total": 69.12},
+    {"product": "puck-cream-garlic-200", "units": 6, "total": 64.93},
+    {"product": "puck-cream-light-200", "units": 6, "total": 64.93},
+    {"product": "puck-cream-olive-200", "units": 6, "total": 64.93},
+    {"product": "puck-labneh-lebanese-large", "units": 5, "total": 50.72},
+    {"product": "puck-labneh-lebanese-180", "units": 10, "total": 57.27},
+    {"product": "puck-labneh-plain-180", "cartons": 1, "perCarton": 20, "units": 20, "total": 104.08},
+    {"product": "three-cows-grill-200", "units": 10, "total": 115},
+    {"product": "puck-cooking-cream-500", "cartons": 1, "perCarton": 18, "units": 18, "total": 249.65},
+    {"product": "puck-mozzarella-180", "cartons": 2, "perCarton": 12, "units": 24, "total": 186.76},
+    {"product": "kraft-spread-870", "cartons": 1, "perCarton": 6, "units": 6, "total": 148.35},
+    {"product": "kraft-squeeze-440", "units": 1, "total": 17.33}
+  ]
+}
