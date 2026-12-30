@@ -1,6 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
 import { seed } from "../data/index.js";
 import { validateInvoice, validateNamed } from "../public/js/calc.js";
+import { cleanScan, PAGES_MAX } from "../public/js/scan.js";
+import { readInvoice, ReadError } from "./reader.js";
 
 const COOKIE = "__Host-kd";
 const DAY = 86400000;
@@ -8,6 +10,9 @@ const SESSION_DAYS = 90;
 const enc = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 const randomHex = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
+const seedIds = { invoice: new Set(seed.invoices.map((x) => x.id)), product: new Set(seed.products.map((x) => x.id)) };
+/** অ্যাপে বদলানো জিনিস আগের ফাইলের ওপরে বসে; মোছা জিনিস বাদ যায়। */
+const merge = (base, own) => { const m = new Map(base.map((x) => [x.id, x])); own.forEach((x) => m.set(x.id, x)); return [...m.values()].filter((x) => !x.deleted); };
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
 
 async function same(a, b) { // সময় দেখে অনুমান ঠেকাতে হ্যাশ করে তুলনা
@@ -33,6 +38,7 @@ export class Vault extends DurableObject {
       CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, username TEXT NOT NULL, expires INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS attempts(who TEXT NOT NULL, at INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS docs(kind TEXT NOT NULL, id TEXT NOT NULL, doc TEXT NOT NULL, PRIMARY KEY(kind, id));
+      CREATE TABLE IF NOT EXISTS scans(id TEXT PRIMARY KEY, at INTEGER NOT NULL, pages INTEGER NOT NULL, status TEXT NOT NULL, result TEXT);
     `);
   }
   meta(k) { return this.sql.exec("SELECT v FROM meta WHERE k=?", k).toArray()[0]?.v; }
@@ -92,24 +98,69 @@ export class Vault extends DurableObject {
   docs(kind) { return this.sql.exec("SELECT doc FROM docs WHERE kind=?", kind).toArray().map((r) => JSON.parse(r.doc)); }
   data() {
     return {
-      shop: this.meta("shop"), currency: this.meta("currency"),
-      suppliers: this.docs("supplier"), products: this.docs("product"), invoices: this.docs("invoice"),
+      shop: this.meta("shop"), currency: this.meta("currency"), groups: seed.groups,
+      suppliers: merge(seed.suppliers, this.docs("supplier")), products: merge(seed.products, this.docs("product")), invoices: merge(seed.invoices, this.docs("invoice")),
+      scan: { on: !!this.env.ANTHROPIC_API_KEY, used: this.pagesToday(), limit: this.dailyLimit() },
     };
   }
+
+  // ---- ছবি পড়া ----
+  dailyLimit() { return Number(this.env.SCAN_DAILY) || 60; }
+  pagesToday() { return this.sql.exec("SELECT COALESCE(SUM(pages),0) n FROM scans WHERE at>?", Date.now() - DAY).one().n; }
+  /** শুধু POST /api/scan আসে এখানে; বড় ছবি বলে Worker না ছুঁয়ে সোজা পাঠায়। */
+  async fetch(req) {
+    if (!(await this.who(readCookie(req)))) return json({ error: "login" }, 401);
+    if (!this.env.ANTHROPIC_API_KEY) return json({ error: "ai_off" }, 503);
+    if (Number(req.headers.get("content-length")) > 14e6) return json({ error: "too_big" }, 413);
+    let images;
+    try { images = (await req.json()).images; } catch { return json({ error: "invalid" }, 400); }
+    if (!Array.isArray(images) || !images.length || images.length > PAGES_MAX || !images.every((x) => typeof x === "string" && x.length > 100 && x.length < 4e6 && x.startsWith("/9j/"))) return json({ error: "invalid" }, 400);
+    if (this.pagesToday() + images.length > this.dailyLimit()) return json({ error: "ai_limit" }, 429);
+    const id = randomHex(16);
+    this.sql.exec("DELETE FROM scans WHERE at<?", Date.now() - 30 * DAY);
+    this.sql.exec("INSERT INTO scans VALUES(?,?,?,'running',NULL)", id, Date.now(), images.length);
+    this.ctx.waitUntil(this.runScan(id, images));
+    return json({ id });
+  }
+  async runScan(id, images) {
+    let status = "failed", result = "ai_failed";
+    try {
+      const d = this.data(), ids = (l) => new Set(l.map((x) => x.id));
+      const clean = cleanScan(await readInvoice(this.env, images, d, d.currency, new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10)), { products: ids(d.products), suppliers: ids(d.suppliers), groups: ids(d.groups) });
+      if (clean) { status = "done"; result = JSON.stringify(clean); } else result = "ai_unreadable";
+    } catch (e) { if (e instanceof ReadError) result = e.message; else console.error(e); }
+    this.sql.exec("UPDATE scans SET status=?, result=? WHERE id=?", status, result, id);
+  }
+  scanResult(id) {
+    const r = this.sql.exec("SELECT * FROM scans WHERE id=?", id).toArray()[0];
+    if (!r) return { error: "not_found", status: 404 };
+    if (r.status === "running") return Date.now() - r.at > 6 * 60000 ? { state: "failed", error: "ai_failed", status: 502 } : { state: "running" };
+    return r.status === "done" ? { state: "done", data: JSON.parse(r.result) } : { error: r.result, status: 502 };
+  }
   settings(shop, currency) { this.setMeta("shop", shop); this.setMeta("currency", currency); return { ok: true }; }
+  has(kind, id) { return this.sql.exec("SELECT 1 FROM docs WHERE kind=? AND id=?", kind, id).toArray().length > 0; }
+  put(kind, d) { this.sql.exec("INSERT INTO docs VALUES(?,?,?) ON CONFLICT(kind,id) DO UPDATE SET doc=excluded.doc", kind, d.id, JSON.stringify(d)); }
+  saveProduct(d) {
+    if (!seedIds.product.has(d.id) && !this.has("product", d.id)) return { error: "not_found", status: 404 };
+    this.put("product", d);
+    return { ok: true };
+  }
   save(b) {
-    const known = (kind, list, id) => list.some((x) => x.id === id) || this.sql.exec("SELECT 1 FROM docs WHERE kind=? AND id=?", kind, id).toArray().length > 0;
+    const known = (kind, list, id) => list.some((x) => x.id === id) || this.has(kind, id);
     if (!known("supplier", [...seed.suppliers, ...b.suppliers], b.invoice.supplier)) return { error: "supplier", status: 400 };
     for (const l of b.invoice.lines) if (!known("product", [...seed.products, ...b.products], l.product)) return { error: "line-product", status: 400 };
     this.ctx.storage.transactionSync(() => {
-      const put = (kind, d) => this.sql.exec("INSERT INTO docs VALUES(?,?,?) ON CONFLICT(kind,id) DO UPDATE SET doc=excluded.doc", kind, d.id, JSON.stringify(d));
-      b.suppliers.forEach((d) => put("supplier", d));
-      b.products.forEach((d) => put("product", d));
-      put("invoice", b.invoice);
+      b.suppliers.forEach((d) => this.put("supplier", d));
+      b.products.forEach((d) => this.put("product", d));
+      this.put("invoice", b.invoice);
     });
     return { ok: true };
   }
-  remove(id) { this.sql.exec("DELETE FROM docs WHERE kind='invoice' AND id=?", id); return { ok: true }; }
+  remove(id) {
+    if (seedIds.invoice.has(id)) { this.put("invoice", { id, deleted: true }); return { ok: true }; }
+    this.sql.exec("DELETE FROM docs WHERE kind='invoice' AND id=?", id);
+    return { ok: true };
+  }
 }
 
 const json = (body, status = 200, headers = {}) =>
@@ -130,6 +181,7 @@ async function api(req, env, url) {
   let b = {};
   if (m !== "GET") {
     if (req.headers.get("origin") !== url.origin) return json({ error: "origin" }, 403);
+    if (m === "POST" && path === "scan") return vault.fetch(req);
     const raw = await req.text();
     if (raw.length > 1_000_000) return json({ error: "too_big" }, 413);
     try { b = raw ? JSON.parse(raw) : {}; } catch { return json({ error: "invalid" }, 400); }
@@ -156,12 +208,12 @@ async function api(req, env, url) {
     if (!isKey(b.oldKey) || !isKey(b.newKey)) return json({ error: "invalid" }, 400);
     return finish(await vault.password(user, b.oldKey, b.newKey, ip));
   }
-  if (m === "GET" && path === "data") {
-    const d = await vault.data();
-    return json({
-      user, shop: d.shop, currency: d.currency, groups: seed.groups,
-      suppliers: [...seed.suppliers, ...d.suppliers], products: [...seed.products, ...d.products], invoices: [...seed.invoices, ...d.invoices],
-    });
+  if (m === "GET" && path === "data") return json({ user, ...(await vault.data()) });
+  if (m === "GET" && path.startsWith("scan/")) { const r = await vault.scanResult(path.slice(5)); return json(r, r.status || 200); }
+  if (m === "PUT" && path === "product") {
+    if (!validateNamed(b.product, true)) return json({ error: "invalid" }, 400);
+    const r = await vault.saveProduct(b.product);
+    return json(r, r.status || 200);
   }
   if (m === "PUT" && path === "settings") {
     if (!isShop(b.shop) || !isCur(b.currency)) return json({ error: "invalid" }, 400);
@@ -170,7 +222,7 @@ async function api(req, env, url) {
   if (m === "PUT" && path === "invoice") {
     const suppliers = b.suppliers || [], products = b.products || [];
     if (!Array.isArray(suppliers) || !Array.isArray(products) || suppliers.length > 1 || products.length > 500) return json({ error: "invalid" }, 400);
-    if (!mine(b.invoice) || !suppliers.every((s) => mine(s) && validateNamed(s)) || !products.every((p) => mine(p) && validateNamed(p, true))) return json({ error: "invalid" }, 400);
+    if (!(mine(b.invoice) || seedIds.invoice.has(b.invoice?.id)) || !suppliers.every((s) => mine(s) && validateNamed(s)) || !products.every((p) => mine(p) && validateNamed(p, true))) return json({ error: "invalid" }, 400);
     const bad = validateInvoice(b.invoice);
     if (bad) return json({ error: bad }, 400);
     const r = await vault.save({ invoice: b.invoice, suppliers, products });

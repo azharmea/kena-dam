@@ -11,5 +11,6 @@
   },
   "durable_objects": { "bindings": [{ "name": "VAULT", "class_name": "Vault" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vault"] }],
+  "vars": { "SCAN_MODEL": "claude-sonnet-5-6", "SCAN_DAILY": "60" },
   "observability": { "enabled": true }
 }

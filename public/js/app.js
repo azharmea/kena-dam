@@ -2,9 +2,9 @@ import { LANGS, CURRENCIES, lang, setLang, applyLang, t, int, amount, money, dat
 import * as c from "./calc.js";
 import { call, loadData, cached, deriveKey, forget } from "./api.js";
 import { esc, icon, catIcon, supMark, supColor, shelfTag, prices, priceStack, priceCells, supName, title, per, qty, historyChart, toast, errText } from "./ui.js";
-import { addView } from "./add.js";
+import { addView, itemView } from "./add.js";
 
-const VERSION = "1.3";
+const VERSION = "1.4";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -85,7 +85,7 @@ function product(root, id) {
   const latest = c.latestBySupplier(ix, id), group = c.compareGroup(ix, p.group), en = p.name.en;
   root.innerHTML = `<div class="page doc">${head(title(p), lang !== "en" && en && en !== nameOf(p) ? `<span dir="ltr">${esc(en)}</span>` : "", "#/", catIcon(catOf(p)))}
     ${latest.length ? shelfTag(ix, latest[0], t(latest.length > 1 ? "best" : "onlyOne")) : `<p class="note">${t("freeOnly")}</p>`}
-    <div class="actions"><button class="btn ghost" id="share">${icon("share")}${t("share")}</button><button class="btn ghost" id="print">${icon("print")}${t("print")}</button></div>
+    <div class="actions"><button class="btn ghost" id="share">${icon("share")}${t("share")}</button><button class="btn ghost" id="print">${icon("print")}${t("print")}</button><a class="btn ghost" href="#/item/${p.id}">${t("edit")}</a></div>
     ${latest.length > 1 ? `<section class="block"><h2>${t("bySupplier")}</h2>${rankRows(latest, "piece", (b) => ({ href: "#/i/" + b.inv.id, main: esc(supName(ix, b.supplier)), sub: date(b.date) }))}</section>` : latest.length ? `<p class="hint">${t("oneSource", { s: esc(supName(ix, latest[0].supplier)) })}</p>` : ""}
     ${group.length > 1 ? `<section class="block"><h2>${t("similar", { u: per(group[0].product.size) })}</h2>${rankRows(group, "base", (b) => ({ href: "#/p/" + b.product.id, main: title(b.product), sub: `${esc(supName(ix, b.supplier))} · ${date(b.date)}` }), id)}<p class="hint">${t("cheaperNote")}</p></section>` : ""}
     ${historyChart(ix, buys)}
@@ -113,7 +113,7 @@ function invoices(root) {
 function invoice(root, id) {
   const i = ix.invoices.find((x) => x.id === id);
   if (!i) return missing(root);
-  const own = i.id.startsWith("u-"), row = (k, v) => (v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`), m = (v) => (v == null ? null : amount(v, i.currency));
+  const row = (k, v) => (v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`), m = (v) => (v == null ? null : amount(v, i.currency));
   const short = c.shortValue(i);
   const flags = [...(i.flags || []).map((f) => t("f_" + f)), ...(c.totalsMatch(i) ? [] : [t("mismatch", { a: money(c.linesTotal(i), i.currency) })])];
   root.innerHTML = `<div class="page doc">${head(esc(supName(ix, i.supplier)), date(i.date), "#/invoices", supMark(ix, i.supplier, "lg"))}
@@ -122,9 +122,9 @@ function invoice(root, id) {
     ${i.lines.map((l, n) => { const p = ix.products.get(l.product), u = c.unitPrice(l), k = p && c.cartonOf(ix, { product: p, line: l, unit: u }), kp = k ? (k.exact ? "" : "≈") + amount(k.price, i.currency) : ""; return `<a class="bl" href="#/p/${l.product}"><span class="no">${int(n + 1)}</span><span class="nm"><strong>${p ? title(p) : "?"}</strong><span class="sub q1">${qty(l)}</span></span><span class="q sub">${qty(l)}</span><span class="u"><b>${u == null ? t("free") : amount(u, i.currency)}</b>${u == null ? "" : `<small> ${t("u_piece")}</small>`}</span><span class="ct">${kp ? `<bdi dir="ltr">${kp}</bdi><small> ${t("u_carton")}</small>` : ""}</span><span class="tt">${u == null ? "" : `<small>${t("total")} </small>${amount(l.total, i.currency)}`}</span></a>`; }).join("")}
     <dl class="totals">${row(t("subtotal"), m(i.subtotal))}${row(t("discount"), i.discount ? m(i.discount) : null)}${row(t("tax") + (i.taxRate ? ` ${int(i.taxRate)}%` : ""), m(i.tax))}<div class="grand"><dt>${t("grand")}</dt><dd>${money(i.total, i.currency)}</dd></div>${short > 0 ? `<div class="warn"><dt>${t("shortVal")}</dt><dd>${amount(short, i.currency)}</dd></div>` : ""}</dl></article>
     ${flags.length ? `<div class="note"><strong>${t("verify")}</strong><ul>${flags.map((f) => `<li>${f}</li>`).join("")}</ul></div>` : ""}
-    <div class="actions"><button class="btn ghost" id="print">${icon("print")}${t("print")}</button>${own ? `<a class="btn ghost" href="#/edit/${i.id}">${t("edit")}</a><button class="btn danger" id="del">${t("del")}</button>` : ""}</div></div>`;
+    <div class="actions"><button class="btn ghost" id="print">${icon("print")}${t("print")}</button><a class="btn ghost" href="#/edit/${i.id}">${t("edit")}</a><button class="btn danger" id="del">${t("del")}</button></div></div>`;
   root.querySelector("#print").onclick = () => print();
-  if (own) root.querySelector("#del").onclick = async () => {
+  root.querySelector("#del").onclick = async () => {
     if (!confirm(t("delAsk"))) return;
     try { await call("DELETE", "invoice/" + encodeURIComponent(i.id)); toast(t("deleted")); await refresh(false); location.hash === "#/invoices" ? render(true) : (location.hash = "#/invoices"); } catch (e) { toast(errText(e)); }
   };
@@ -162,6 +162,7 @@ function settings(root) {
     <section class="block"><h2>${t("language")}</h2>${langPick()}</section>
     <section class="block"><h2>${t("theme")}</h2><div class="seg" role="group">${[["", "auto"], ["light", "light"], ["dark", "dark"]].map(([k, l]) => `<button data-theme-set="${k}" aria-pressed="${th === k}">${t(l)}</button>`).join("")}</div></section>
     <form class="block" id="fs"><h2>${t("shop")}</h2>${field("shop", t("shop"), `<input id="shop" maxlength="80" value="${esc(raw.shop)}" required>`)}${field("cur", t("currency"), curSelect(raw.currency))}<p class="err" role="alert"></p><button class="btn main">${t("saveSet")}</button></form>
+    <section class="block"><h2>${t("scanSet")}</h2><p>${raw.scan?.on ? t("scanOn", { a: int(raw.scan.used), b: int(raw.scan.limit) }) : t("scanOff")}</p></section>
     <section class="block"><h2>${t("backup")}</h2><div class="actions"><button class="btn ghost" id="csv">${t("csv")}</button><button class="btn ghost" id="json">${t("jsonB")}</button></div></section>
     <form class="block" id="fp"><h2>${t("password")}</h2><input type="text" autocomplete="username" value="${esc(raw.user)}" hidden>${field("p1", t("oldPass"), `<input id="p1" type="password" autocomplete="current-password" required>`)}${field("p2", t("newPass"), `<input id="p2" type="password" autocomplete="new-password" minlength="10" required>`, t("passHelp"))}<p class="err" role="alert"></p><button class="btn ghost">${t("password")}</button></form>
     <div class="actions"><button class="btn danger" id="out">${t("logout")}</button><span class="sub">${t("version")} ${VERSION} · ${esc(raw.user)}</span></div></div>`;
@@ -176,7 +177,7 @@ function settings(root) {
   });
   $("#csv").onclick = () => download(`kena-dam-${stamp()}.csv`, "text/csv;charset=utf-8", csv());
   $("#json").onclick = () => download(`kena-dam-${stamp()}.json`, "application/json", JSON.stringify(raw, null, 1));
-  $("#out").onclick = async () => { try { await call("POST", "logout"); await forget(); keep("kd-draft", null); keep("kd-in", null); raw = ix = null; query = ""; history.replaceState(null, "", "#/"); gate({ ready: true }); } catch (e) { toast(errText(e)); } };
+  $("#out").onclick = async () => { try { await call("POST", "logout"); await forget(); keep("kd-draft", null); keep("kd-scan", null); keep("kd-in", null); raw = ix = null; query = ""; history.replaceState(null, "", "#/"); gate({ ready: true }); } catch (e) { toast(errText(e)); } };
 }
 const missing = (root) => { root.innerHTML = `<div class="page">${head(t("notFound"))}</div>`; };
 
@@ -257,22 +258,23 @@ function render(fresh) {
   else if (page === "s") supplier(d, arg);
   else if (page === "settings") settings(d);
   else if (page === "add" || page === "edit") {
-    const inv = page === "edit" ? ix.invoices.find((x) => x.id === arg && x.id.startsWith("u-")) : null;
+    const inv = page === "edit" ? ix.invoices.find((x) => x.id === arg) : null;
     if (page === "edit" && !inv) return missing(d);
-    addView(d, ix, inv, async (nid) => { await refresh(false); delete view.dataset.sec; location.hash = "#/i/" + nid; });
-  } else missing(d);
+    addView(d, ix, inv, async (nid) => { await refresh(false); delete view.dataset.sec; location.hash = "#/i/" + nid; }, raw.scan);
+  } else if (page === "item" && ix.products.get(arg)) itemView(d, ix, ix.products.get(arg), async () => { await refresh(false); delete view.dataset.sec; location.hash = "#/p/" + arg; });
+  else missing(d);
 }
 const scrolls = {};
 let current = location.hash;
 addEventListener("hashchange", () => { scrolls[current] = scrollY; current = location.hash; depth++; render(); scrollTo(0, scrolls[current] && /^#?\/?(invoices|suppliers)?$/.test(current) ? scrolls[current] : 0); });
-wideQ.addEventListener("change", () => { if (!/^#\/(add|edit|settings)/.test(location.hash)) render(true); });
+wideQ.addEventListener("change", () => { if (!/^#\/(add|edit|item|settings)/.test(location.hash)) render(true); });
 
 const use = (r) => { raw = r.data; offline = r.offline; ix = c.buildIndex(raw, raw.currency); };
 async function refresh(draw = true) {
   const r = await loadData();
   const same = raw && JSON.stringify(raw) === JSON.stringify(r.data) && offline === r.offline;
   use(r); keep("kd-in", "1");
-  if (draw === true || (draw === "quiet" && !same && !/^#\/(add|edit|settings)/.test(location.hash))) render(true);
+  if (draw === true || (draw === "quiet" && !same && !/^#\/(add|edit|item|settings)/.test(location.hash))) render(true);
   else if (app.querySelector(".offline")) app.querySelector(".offline").hidden = !offline;
 }
 const skeleton = () => { app.className = "shell"; app.innerHTML = `<main><div class="page sk" aria-busy="true"><i></i><i class="t"></i><i class="b"></i>${"<i></i>".repeat(6)}</div></main>`; };

@@ -52,6 +52,7 @@ export function validateNamed(d, withSize) {
   if (!names.length || names.length > 12 || !names.every((x) => text(x, 120))) return false;
   if (!withSize) return true;
   if (d.group != null && !ID.test(d.group)) return false;
+  if (d.pack != null && !num(d.pack, 1)) return false;
   return d.size == null || (num(d.size.v, 0.001) && ["g", "ml", "pc"].includes(d.size.u));
 }
 
