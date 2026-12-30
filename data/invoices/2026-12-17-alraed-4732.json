@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-17-alraed-4732",
+  "supplier": "alraed",
+  "number": "00004732",
+  "date": "2026-12-17",
+  "currency": "SAR",
+  "payment": "credit",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 365,
+  "discount": 0,
+  "tax": 54.75,
+  "total": 419.75,
+  "flags": [],
+  "lines": [
+    {"product": "ajeeb-abaya-shampoo-1000", "cartons": 1, "perCarton": 12, "units": 12, "total": 69},
+    {"product": "ajeeb-abaya-shampoo-2000", "cartons": 1, "perCarton": 8, "units": 8, "total": 86.25},
+    {"product": "sunrosa-handwash-jasmine-300", "cartons": 1, "perCarton": 24, "units": 24, "total": 80.5},
+    {"product": "ajeeb-glass-650", "cartons": 1, "perCarton": 12, "units": 12, "total": 40.25},
+    {"product": "ajeeb-disinfectant-500", "cartons": 1, "perCarton": 12, "units": 12, "total": 63.25},
+    {"product": "ajeeb-floor-bakhoor-3000", "cartons": 1, "perCarton": 4, "units": 4, "total": 40.25},
+    {"product": "ajeeb-floor-jasmine-3000", "cartons": 1, "perCarton": 4, "units": 4, "total": 40.25}
+  ]
+}

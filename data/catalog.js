@@ -7,6 +7,7 @@ export const suppliers = [
   { id: "sunbulah", name: n("সাম্বলা", "Sunbulah", "السنبلة") },
   { id: "family", name: n("ফ্যামিলি ট্রেডিং", "Family Trading", "العائلة الأولى") },
   { id: "aljameel", name: n("আল জামিল", "Al Jameel", "الجميل") },
+  { id: "alraed", name: n("আল রায়েদ ফ্যাক্টরি", "Saudi Al Raed Factory", "المصنع السعودي الرائد") },
 ];
 
 export const groups = [
@@ -27,6 +28,11 @@ export const groups = [
   { id: "lemon-zero", cat: "drinks", name: n("লেমন জিরো", "Lemon zero", "ليمون زيرو") },
   { id: "pomegranate", cat: "drinks", name: n("ডালিম ড্রিংকস", "Pomegranate drink", "مشروب رمان") },
   { id: "cranberry", cat: "drinks", name: n("ক্র্যানবেরি ড্রিংকস", "Cranberry drink", "مشروب توت بري") },
+  { id: "abaya-shampoo", cat: "cleaning", name: n("আবায়া শ্যাম্পু", "Abaya shampoo", "شامبو عباية") },
+  { id: "hand-wash", cat: "cleaning", name: n("হাত ধোয়ার লিকুইড", "Hand wash", "سائل أيدي") },
+  { id: "glass-cleaner", cat: "cleaning", name: n("গ্লাস ক্লিনার", "Glass cleaner", "منظف زجاج") },
+  { id: "disinfectant", cat: "cleaning", name: n("জীবাণুনাশক", "Disinfectant", "مطهر ومعقم") },
+  { id: "floor-cleaner", cat: "cleaning", name: n("ফ্লোর ক্লিনার", "Floor disinfectant", "مطهر أرضيات") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: { v, u }, name, tags });
@@ -66,4 +72,11 @@ export const products = [
   p("kinza-citrus-250", "citrus", "Kinza", 250, "ml", n("কিনজা সাইট্রাস", "Kinza Citrus", "كينزا حمضيات"), "kenza"),
   p("kinza-diet-cola-250", "diet-cola", "Kinza", 250, "ml", n("কিনজা ডায়েট কোলা", "Kinza Diet Cola", "كينزا دايت كولا"), "kenza"),
   p("kinza-lemon-zero-250", "lemon-zero", "Kinza", 250, "ml", n("কিনজা লেমন জিরো", "Kinza Lemon Zero", "كينزا ليمون زيرو"), "kenza lebu"),
+  p("ajeeb-abaya-shampoo-1000", "abaya-shampoo", "Al Ajeeb", 1000, "ml", n("আল আজিব আবায়া শ্যাম্পু", "Al Ajeeb Abaya Shampoo", "شامبو عباية العجيب"), "abaya borka burka shampu ajib"),
+  p("ajeeb-abaya-shampoo-2000", "abaya-shampoo", "Al Ajeeb", 2000, "ml", n("আল আজিব আবায়া শ্যাম্পু", "Al Ajeeb Abaya Shampoo", "شامبو عباية العجيب"), "abaya borka burka shampu ajib"),
+  p("sunrosa-handwash-jasmine-300", "hand-wash", "Sunrosa", 300, "g", n("সানরোজা হ্যান্ডওয়াশ, জেসমিন", "Sunrosa Hand Wash Jasmine", "سائل أيدي صنروزا ياسمين"), "handwash hat dhoya soap saban"),
+  p("ajeeb-glass-650", "glass-cleaner", "Al Ajeeb", 650, "ml", n("আল আজিব গ্লাস ক্লিনার", "Al Ajeeb Glass Cleaner", "منظف زجاج العجيب"), "glas kach clean ajib"),
+  p("ajeeb-disinfectant-500", "disinfectant", "Al Ajeeb", 500, "ml", n("আল আজিব জীবাণুনাশক", "Al Ajeeb Disinfectant", "مطهر ومعقم العجيب"), "dettol detol jibanu ajib"),
+  p("ajeeb-floor-bakhoor-3000", "floor-cleaner", "Al Ajeeb", 3000, "ml", n("আল আজিব ফ্লোর ক্লিনার, বাখুর", "Al Ajeeb Floor Disinfectant, Bakhoor", "مطهر أرضيات العجيب بخور"), "flor clorox ajib"),
+  p("ajeeb-floor-jasmine-3000", "floor-cleaner", "Al Ajeeb", 3000, "ml", n("আল আজিব ফ্লোর ক্লিনার, জেসমিন", "Al Ajeeb Floor Disinfectant, Jasmine", "مطهر أرضيات العجيب ياسمين"), "flor clorox ajib"),
 ];

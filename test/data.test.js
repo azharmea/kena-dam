@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { seed } from "../data/index.js";
+import { dictionaries as T } from "../public/js/i18n.js";
 import * as c from "../public/js/calc.js";
 
 const ix = c.buildIndex(seed, "SAR");
@@ -20,6 +21,7 @@ test("প্রতিটি ইনভয়েস সঠিক ও যোগফ�
     for (const l of i.lines) assert.ok(ix.products.has(l.product), l.product);
     if (i.subtotal != null) assert.ok(Math.abs(i.subtotal - i.discount + i.tax - i.total) < 0.03, i.id + " ট্যাক্স/ছাড়");
   }
+  for (const g of seed.groups) assert.ok(T.bn["cat_" + g.cat], g.cat);
   for (const p of seed.products) { assert.ok(ix.groups.has(p.group), p.id); assert.ok(c.validateNamed(p, true), p.id); }
 });
 test("আগে হাতে করা দামের সঙ্গে মেলে", () => {

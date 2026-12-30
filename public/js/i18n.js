@@ -5,7 +5,7 @@ const T = {
   bn: {
     app: "কেনা দাম", home: "খোঁজ", invoices: "ইনভয়েস", add: "নতুন", suppliers: "কোম্পানি", settings: "সেটিংস",
     searchPh: "মালের নাম লিখুন", clear: "মুছুন", cheaper: "কোথায় কম দাম", cheaperNote: "ব্র্যান্ড আলাদা হলে মানও আলাদা হতে পারে।", less: "{n}% কম", allItems: "সব মাল", all: "সব", noHit: "“{q}” নামে কিছু পাওয়া যায়নি", noHitHelp: "ছোট করে লিখে দেখুন, যেমন: ফ্রাই, মধু, কোলা।",
-    results: "{n}টি মাল", cat_frozen: "ফ্রোজেন", cat_honey: "মধু", cat_drinks: "ড্রিংকস", cat_snacks: "চিপস ও চকলেট", cat_dairy: "দুধ", cat_other: "অন্যান্য",
+    results: "{n}টি মাল", cat_frozen: "ফ্রোজেন", cat_honey: "মধু", cat_drinks: "ড্রিংকস", cat_snacks: "চিপস ও চকলেট", cat_dairy: "দুধ", cat_cleaning: "পরিষ্কারের মাল", cat_other: "অন্যান্য",
     best: "এখন সবচেয়ে কম দাম", onlyOne: "সর্বশেষ কেনা দাম", perPiece: "প্রতি পিস", per_kg: "প্রতি কেজি", per_l: "প্রতি লিটার", per_pc: "প্রতিটি", perCarton: "প্রতি কার্টন", vatIn: "ছাড় বাদে, ভ্যাটসহ",
     bySupplier: "কোম্পানি অনুযায়ী সর্বশেষ দাম", similar: "একই ধরনের মাল, {u} দামে", history: "দামের ওঠানামা", log: "সব কেনার হিসাব", oneSource: "এই মাল এখন পর্যন্ত শুধু {s} থেকে কেনা। অন্য কোম্পানির ইনভয়েস এলে তুলনা দেখা যাবে।", more: "+{n}%", cheapest: "সবচেয়ে কম", old: "{n} দিন আগের দাম", free: "ফ্রি", freeOnly: "এই মাল শুধু ফ্রি পাওয়া গেছে, কেনা দাম নেই।", thisItem: "এই মাল",
     print: "প্রিন্ট / PDF", share: "শেয়ার", copied: "কপি হয়েছে", back: "ফিরে যান", date: "তারিখ", supplier: "কোম্পানি", qty: "পরিমাণ", total: "মোট", pieces: "{n} পিস", cartons: "{n} কার্টন", 
@@ -22,7 +22,7 @@ const T = {
   en: {
     app: "Kena Dam", home: "Search", invoices: "Invoices", add: "Add", suppliers: "Suppliers", settings: "Settings",
     searchPh: "Type a product name", clear: "Clear", cheaper: "Where it costs less", cheaperNote: "Different brands may differ in quality.", less: "{n}% less", allItems: "All products", all: "All", noHit: "Nothing found for “{q}”", noHitHelp: "Try a shorter word, such as fries, honey or cola.",
-    results: "{n} products", cat_frozen: "Frozen", cat_honey: "Honey", cat_drinks: "Drinks", cat_snacks: "Snacks", cat_dairy: "Dairy", cat_other: "Other",
+    results: "{n} products", cat_frozen: "Frozen", cat_honey: "Honey", cat_drinks: "Drinks", cat_snacks: "Snacks", cat_dairy: "Dairy", cat_cleaning: "Cleaning", cat_other: "Other",
     best: "Lowest price now", onlyOne: "Last price paid", perPiece: "per piece", per_kg: "per kg", per_l: "per litre", per_pc: "each", perCarton: "per carton", vatIn: "After discount, VAT included",
     bySupplier: "Latest price by supplier", similar: "Similar products, price {u}", history: "Price history", log: "Every purchase", oneSource: "Bought only from {s} so far. A comparison appears once another supplier’s invoice is added.", more: "+{n}%", cheapest: "Lowest", old: "Price is {n} days old", free: "Free", freeOnly: "Only received free so far, so there is no purchase price.", thisItem: "This product",
     print: "Print / PDF", share: "Share", copied: "Copied", back: "Back", date: "Date", supplier: "Supplier", qty: "Quantity", total: "Total", pieces: "{n} pcs", cartons: "{n} ctn",
@@ -39,7 +39,7 @@ const T = {
   ar: {
     app: "سعر الشراء", home: "بحث", invoices: "الفواتير", add: "إضافة", suppliers: "الموردون", settings: "الإعدادات",
     searchPh: "اكتب اسم الصنف", clear: "مسح", cheaper: "أين السعر أقل", cheaperNote: "قد تختلف الجودة باختلاف العلامة التجارية.", less: "أقل بنسبة {n}%", allItems: "كل الأصناف", all: "الكل", noHit: "لا توجد نتائج لـ «{q}»", noHitHelp: "جرّب كلمة أقصر مثل: بطاطس، عسل، كولا.",
-    results: "الأصناف: {n}", cat_frozen: "مجمدات", cat_honey: "عسل", cat_drinks: "مشروبات", cat_snacks: "تسالي", cat_dairy: "ألبان", cat_other: "أخرى",
+    results: "الأصناف: {n}", cat_frozen: "مجمدات", cat_honey: "عسل", cat_drinks: "مشروبات", cat_snacks: "تسالي", cat_dairy: "ألبان", cat_cleaning: "منظفات", cat_other: "أخرى",
     best: "أقل سعر حاليًا", onlyOne: "آخر سعر شراء", perPiece: "للحبة", per_kg: "للكيلو", per_l: "للتر", per_pc: "للواحدة", perCarton: "للكرتون", vatIn: "بعد الخصم وشامل الضريبة",
     bySupplier: "آخر سعر لدى كل مورد", similar: "أصناف مشابهة، السعر {u}", history: "تغيّر السعر", log: "كل عمليات الشراء", oneSource: "تم الشراء من {s} فقط حتى الآن. ستظهر المقارنة عند إضافة فاتورة من مورد آخر.", more: "+{n}%", cheapest: "الأقل", old: "السعر قبل {n} يومًا", free: "مجاني", freeOnly: "وصل هذا الصنف مجانًا فقط، ولا يوجد له سعر شراء.", thisItem: "هذا الصنف",
     print: "طباعة / PDF", share: "مشاركة", copied: "تم النسخ", back: "رجوع", date: "التاريخ", supplier: "المورد", qty: "الكمية", total: "الإجمالي", pieces: "{n} حبة", cartons: "{n} كرتون",
