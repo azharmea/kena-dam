@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-28-sunbulah",
+  "supplier": "sunbulah",
+  "number": null,
+  "date": "2026-12-28",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 2162.08,
+  "discount": 90,
+  "tax": 310.81,
+  "total": 2382.89,
+  "flags": [
+    "date-from-photo",
+    "number-missing",
+    "marks-unclear"
+  ],
+  "lines": [
+    {"product": "sunbulah-kunafa-500", "cartons": 1, "perCarton": 12, "units": 12, "total": 77.05},
+    {"product": "sunbulah-burger-448", "cartons": 1, "perCarton": 12, "units": 12, "total": 154.1},
+    {"product": "sunbulah-fries-2500", "cartons": 1, "perCarton": 4, "units": 4, "total": 63.25},
+    {"product": "solo-samosa-360", "cartons": 1, "perCarton": 24, "units": 24, "total": 300.73},
+    {"product": "sunbulah-puff-400", "cartons": 1, "perCarton": 18, "units": 18, "total": 105.8},
+    {"product": "sun-strips-750", "cartons": 2, "perCarton": 10, "units": 20, "total": 414},
+    {"product": "sary-honey-70", "cartons": 1, "perCarton": 24, "units": 24, "total": 42.55},
+    {"product": "sary-honey-250", "cartons": 2, "perCarton": 12, "units": 24, "total": 184},
+    {"product": "sary-honey-125", "cartons": 1, "perCarton": 24, "units": 24, "total": 93.15},
+    {"product": "sary-honey-500", "units": 6, "total": 91.43},
+    {"product": "sary-honey-400", "units": 5, "total": 76.19},
+    {"product": "alshifa-honey-250", "units": 6, "total": 108.1},
+    {"product": "alshifa-honey-400", "cartons": 1, "perCarton": 12, "units": 12, "total": 276},
+    {"product": "alshifa-forest-125", "units": 6, "total": 87.98},
+    {"product": "alshifa-forest-250", "units": 6, "total": 182.28},
+    {"product": "xl-cheese-chips-120", "units": 10, "total": 41.2},
+    {"product": "xl-stix-salt-35", "cartons": 1, "perCarton": 48, "units": 48, "total": 85.1}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-30-aljameel-901012048",
+  "supplier": "aljameel",
+  "number": "901012048",
+  "date": "2026-12-30",
+  "currency": "SAR",
+  "payment": "credit",
+  "due": "2027-01-14",
+  "taxRate": 15,
+  "subtotal": 1500,
+  "discount": 18.75,
+  "tax": 222.18,
+  "total": 1703.43,
+  "flags": [
+    "number-blurry",
+    "page-missing"
+  ],
+  "lines": [
+    {"product": "kinza-pomegranate-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 39.96},
+    {"product": "kinza-cranberry-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 39.96},
+    {"product": "kinza-citrus-320", "cartons": 5, "perCarton": 24, "units": 120, "total": 199.81},
+    {"product": "kinza-cola-320", "cartons": 7, "perCarton": 24, "units": 168, "total": 279.74},
+    {"product": "kinza-lemon-zero-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 39.96},
+    {"product": "kinza-pomegranate-250", "cartons": 2, "perCarton": 30, "units": 60, "total": 73.6},
+    {"product": "kinza-cranberry-250", "cartons": 2, "perCarton": 30, "units": 60, "total": 73.6},
+    {"product": "kinza-cola-250", "cartons": 13, "perCarton": 30, "units": 390, "total": 478.4},
+    {"product": "kinza-citrus-250", "cartons": 13, "perCarton": 30, "units": 390, "total": 478.4},
+    {"product": "kinza-diet-cola-250", "units": 18, "total": 0, "free": true},
+    {"product": "kinza-lemon-zero-250", "units": 18, "total": 0, "free": true}
+  ]
+}
