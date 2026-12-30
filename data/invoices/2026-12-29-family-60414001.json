@@ -19,7 +19,7 @@
     {"product": "mostaf-samosa-crispy-500", "cartons": 1, "perCarton": 8, "units": 8, "total": 79.35},
     {"product": "kinder-joy-boys-20", "cartons": 2, "perCarton": 16, "units": 32, "total": 94.3},
     {"product": "mk-fries-1000", "cartons": 2, "perCarton": 10, "units": 20, "total": 134},
-    {"product": "herfy-burger-672", "cartons": 0.5, "perCarton": 18, "units": 9, "total": 178.83},
+    {"product": "herfy-burger-672", "cartons": 0.5, "perCarton": 18, "units": 9, "total": 178.83, "guess": true},
     {"product": "luna-milk-400", "cartons": 1, "perCarton": 48, "units": 48, "total": 132.25}
   ]
 }

@@ -1,6 +1,6 @@
 // হিসাবের মূল নিয়ম। সার্ভার, অ্যাপ ও টেস্ট সবাই এই একই ফাইল ব্যবহার করে।
 
-export const FLAGS = ["date-from-photo", "number-missing", "number-blurry", "page-missing", "marks-unclear", "pack-assumed", "size-missing"];
+export const FLAGS = ["date-from-photo", "number-missing", "number-blurry", "page-missing", "marks-unclear", "pack-assumed", "size-missing", "got-from-marks"];
 const ID = /^[a-z0-9][a-z0-9-]{1,79}$/;
 const num = (v, min = 0) => typeof v === "number" && Number.isFinite(v) && v >= min && v < 1e9;
 const optNum = (v) => v == null || num(v);
@@ -38,6 +38,7 @@ export function validateInvoice(d) {
     if (!l || !ID.test(l.product || "")) return "line-product";
     if (!num(l.units, 0.001)) return "line-units";
     if (!num(l.total) || (!l.free && l.total === 0)) return "line-total";
+    if (l.got != null && !(num(l.got) && l.got <= l.units)) return "line-got";
     if (l.cartons != null) {
       if (!num(l.cartons, 0.001) || !num(l.perCarton, 1)) return "line-carton";
       if (Math.abs(l.cartons * l.perCarton - l.units) > 0.01) return "line-carton";
@@ -55,6 +56,8 @@ export function validateNamed(d, withSize) {
 }
 
 export const linesTotal = (inv) => inv.lines.reduce((s, l) => s + l.total, 0);
+/** হাতে লেখা চিহ্ন অনুযায়ী যে মাল আসেনি, তার দাম (got = যত পিস এসেছে)। */
+export const shortValue = (inv) => inv.lines.reduce((s, l) => s + (l.got == null ? 0 : (l.total * (l.units - l.got)) / l.units), 0);
 /** মালের যোগফল ও ইনভয়েসের মোট মেলে কি না (হালালার গোলকরণ মেনে)। */
 export const totalsMatch = (inv) => Math.abs(linesTotal(inv) - inv.total) <= Math.max(0.05, inv.lines.length * 0.01);
 
@@ -106,16 +109,19 @@ export function compareGroup(ix, groupId) {
   return Object.values(kinds).sort((a, b) => b.length - a.length)[0].sort((a, b) => a.base - b.base);
 }
 
-/** যেসব ধরনের মাল একাধিক কোম্পানি থেকে কেনা হয়েছে। */
+/** একাধিক কোম্পানির দাম: আগে হুবহু একই মাল, তারপর কাছাকাছি সাইজের একই ধরনের মাল (বড় বোতল বনাম ছোট ক্যান নয়)। */
 export function crossSupplier(ix) {
   const out = [];
   for (const g of ix.groups.values()) {
-    const rows = compareGroup(ix, g.id);
-    const first = rows[0];
-    const other = first && rows.find((r) => r.supplier !== first.supplier);
-    if (other) out.push({ group: g, first, other, save: 1 - first.base / other.base });
+    const rows = [];
+    for (const p of ix.products.values()) if (p.group === g.id) rows.push(...latestBySupplier(ix, p.id).filter((b) => b.base != null));
+    rows.sort((a, b) => a.base - b.base);
+    const pair = (ok) => { for (const [i, first] of rows.entries()) { const other = rows.slice(i + 1).find((r) => r.supplier !== first.supplier && r.product.size.u === first.product.size.u && ok(first.product, r.product)); if (other) return { first, other }; } };
+    const near = (a, b) => Math.max(a.size.v, b.size.v) / Math.min(a.size.v, b.size.v) <= 2.5;
+    const same = pair((a, b) => a.id === b.id), found = same || pair(near);
+    if (found) out.push({ group: g, ...found, same: !!same, save: 1 - found.first.base / found.other.base });
   }
-  return out.sort((a, b) => b.save - a.save);
+  return out.sort((a, b) => b.same - a.same || b.save - a.save);
 }
 
 // ---- খোঁজা ----

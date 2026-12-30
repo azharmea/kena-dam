@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-19-family-s66863",
+  "supplier": "family",
+  "number": "S-66863",
+  "date": "2026-12-19",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 1072.46,
+  "discount": 0,
+  "tax": 160.87,
+  "total": 1233.33,
+  "flags": [
+    "got-from-marks",
+    "size-missing"
+  ],
+  "lines": [
+    {"product": "herfy-popcorn-400", "cartons": 0.5, "perCarton": 18, "units": 9, "total": 135.13},
+    {"product": "lays-forno-160", "cartons": 1, "perCarton": 20, "units": 20, "total": 135.7},
+    {"product": "noor-oil-1500", "cartons": 2, "perCarton": 6, "units": 12, "total": 200.1},
+    {"product": "no1-oil-750", "cartons": 1, "perCarton": 12, "units": 12, "total": 85.1},
+    {"product": "hayat-oil-1500", "cartons": 1, "perCarton": 6, "units": 6, "total": 73.03},
+    {"product": "nadec-olive-oil-500", "cartons": 0.5, "perCarton": 12, "units": 6, "total": 155.25, "got": 5},
+    {"product": "kiri-100", "cartons": 0.5, "perCarton": 60, "units": 30, "total": 163.88},
+    {"product": "codered-250", "cartons": 1, "perCarton": 30, "units": 30, "total": 127.65},
+    {"product": "codered-185", "cartons": 1, "perCarton": 30, "units": 30, "total": 90},
+    {"product": "bison-185", "cartons": 1, "perCarton": 24, "units": 24, "total": 67.51}
+  ]
+}

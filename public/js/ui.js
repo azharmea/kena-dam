@@ -37,7 +37,8 @@ export function shelfTag(ix, b, label) {
 
 export function qty(l) {
   const u = t("pieces", { n: int(l.units) });
-  return l.cartons ? `${t("cartons", { n: int(l.cartons) })} · ${u}` : u;
+  const got = l.got == null || l.got >= l.units ? "" : ` · <em class="warn">${l.got ? t("came", { n: int(l.got) }) : t("notCame")}</em>`;
+  return (l.cartons ? `${t("cartons", { n: int(l.cartons) })} · ${u}` : u) + got + (l.guess ? ` · <em class="warn">${t("checkCount")}</em>` : "");
 }
 
 export function historyChart(ix, buys) {

@@ -37,6 +37,15 @@ test("ভিন্ন সাইজে কেজির দামে তুলন�
   assert.equal(f.first.base.toFixed(2), "6.33");
   assert.equal(f.other.base.toFixed(2), "6.70");
 });
+test("একই মাল দুই কোম্পানিতে থাকলে আগে, বোতল বনাম ক্যান নয়", () => {
+  const x = c.crossSupplier(ix);
+  assert.equal(x[0].group.id, "kunafa"); assert.equal(x[0].first.supplier, "sunbulah");
+  for (const d of x) assert.ok(d.same || Math.max(d.first.product.size.v, d.other.product.size.v) / Math.min(d.first.product.size.v, d.other.product.size.v) <= 2.5);
+});
+test("না আসা মালের দাম", () => {
+  assert.equal(c.shortValue(seed.invoices.find((i) => i.number === "S-67470")).toFixed(2), "103.50");
+  assert.equal(c.validateInvoice({ ...seed.invoices[1], lines: [{ product: "x1", units: 5, got: 6, total: 5 }] }), "line-got");
+});
 test("কোম্পানির সর্বশেষ দাম ধরা হয়, পুরোনো সস্তা দাম নয়", () => {
   const mk = (id, date, supplier, total, currency = "SAR") => ({ id, supplier, date, currency, total, lines: [{ product: "mk-fries-1000", units: 10, total }] });
   const x = c.buildIndex({ ...seed, invoices: [mk("a1", "2026-01-01", "family", 50), mk("a2", "2026-06-01", "family", 80), mk("a3", "2026-05-01", "sunbulah", 70), mk("a4", "2026-07-01", "aljameel", 1, "BDT")] }, "SAR");

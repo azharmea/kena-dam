@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-24-family-s67248",
+  "supplier": "family",
+  "number": "S-67248",
+  "date": "2026-12-24",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 2989.86,
+  "discount": 0,
+  "tax": 448.48,
+  "total": 3438.34,
+  "flags": [
+    "got-from-marks",
+    "size-missing"
+  ],
+  "lines": [
+    {"product": "mirinda-citrus-2000", "cartons": 7, "perCarton": 6, "units": 42, "total": 293.99},
+    {"product": "dew-2250", "cartons": 2, "perCarton": 6, "units": 12, "total": 84, "got": 6},
+    {"product": "pepsi-2250", "cartons": 2, "perCarton": 6, "units": 12, "total": 84},
+    {"product": "rabie-orange-250", "cartons": 10, "perCarton": 30, "units": 300, "total": 490.02},
+    {"product": "saudia-milk-200", "cartons": 6, "perCarton": 24, "units": 144, "total": 228.05},
+    {"product": "saudia-choco-200", "cartons": 6, "perCarton": 18, "units": 108, "total": 180.02, "got": 0},
+    {"product": "saudia-vanilla-200", "cartons": 2, "perCarton": 18, "units": 36, "total": 60.01},
+    {"product": "saudia-strawberry-200", "cartons": 2, "perCarton": 18, "units": 36, "total": 60.01},
+    {"product": "saudia-banana-200", "cartons": 2, "perCarton": 18, "units": 36, "total": 60.01},
+    {"product": "saudia-milk-1000", "cartons": 3, "perCarton": 12, "units": 36, "total": 204},
+    {"product": "zoi-berry-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 69, "got": 0},
+    {"product": "zoi-kiwi-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 69},
+    {"product": "mirinda-citrus-320", "cartons": 5, "perCarton": 24, "units": 120, "total": 255.88},
+    {"product": "dew-320", "cartons": 3, "perCarton": 24, "units": 72, "total": 153.53},
+    {"product": "almarai-butter-100", "cartons": 1, "perCarton": 40, "units": 40, "total": 189.75},
+    {"product": "mk-fries-1000", "cartons": 2, "perCarton": 10, "units": 20, "total": 134},
+    {"product": "shani-250", "cartons": 1, "perCarton": 30, "units": 30, "total": 51.46},
+    {"product": "perfetto-spaghetti-500", "cartons": 1, "perCarton": 24, "units": 24, "total": 117.3},
+    {"product": "foul-syria-sada-450", "cartons": 2, "perCarton": 12, "units": 24, "total": 78.2},
+    {"product": "goody-peanut-butter-340", "cartons": 2, "perCarton": 12, "units": 24, "total": 264.5},
+    {"product": "indomie-cup-veg-60", "cartons": 1, "perCarton": 24, "units": 24, "total": 46},
+    {"product": "babyjoy-5", "cartons": 2, "perCarton": 8, "units": 16, "total": 177.1},
+    {"product": "babyjoy-6", "cartons": 1, "perCarton": 8, "units": 8, "total": 88.55}
+  ]
+}

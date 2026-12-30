@@ -4,7 +4,7 @@ import { call, loadData, deriveKey, forget } from "./api.js";
 import { esc, icon, shelfTag, supName, title, per, qty, historyChart, toast, errText } from "./ui.js";
 import { addView } from "./add.js";
 
-const VERSION = "1.0";
+const VERSION = "1.1";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "";
 
@@ -31,7 +31,7 @@ function homeBody() {
     .sort((a, b) => b.paid - a.paid || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).map((x) => x.p);
   return `${cross.length ? `<section class="block"><h2>${t("cheaper")}</h2><div class="duels">${cross.map(({ group, first, other, save }) => `
       <a class="duel" href="#/p/${first.product.id}"><span class="duel-h"><strong>${esc(nameOf(group))}</strong><em>${t("less", { n: pct(save) })}</em></span>
-      ${[first, other].map((b, i) => `<span class="duel-r ${i ? "" : "win"}"><span>${esc(supName(ix, b.supplier))}</span><i style="--w:${Math.round((b.base / other.base) * 100)}%"></i><b>${amount(b.base, ix.currency)}</b></span>`).join("")}
+      ${[first, other].map((b, i) => `<span class="duel-r ${i ? "" : "win"}"><span>${esc(supName(ix, b.supplier))}<small>${esc(b.product.brand || nameOf(b.product))} ${esc(sizeOf(b.product.size))}</small></span><i style="--w:${Math.round((b.base / other.base) * 100)}%"></i><b>${amount(b.base, ix.currency)}</b></span>`).join("")}
       <span class="sub">${per(first.product.size)}</span></a>`).join("")}</div><p class="hint">${t("cheaperNote")}</p></section>` : ""}
     <section class="block"><h2>${t("allItems")}</h2><div class="chips" role="group">${["", ...cats].map((k) => `<button data-cat="${k}" aria-pressed="${cat === k}">${k ? t("cat_" + k) : t("all")}</button>`).join("")}</div>
     <div class="items">${shown.slice(0, 200).map(itemRow).join("")}</div></section>`;
@@ -78,12 +78,13 @@ function invoice(root, id) {
   const i = ix.invoices.find((x) => x.id === id);
   if (!i) return missing(root);
   const own = i.id.startsWith("u-"), row = (k, v) => (v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`), m = (v) => (v == null ? null : amount(v, i.currency));
+  const short = c.shortValue(i);
   const flags = [...(i.flags || []).map((f) => t("f_" + f)), ...(c.totalsMatch(i) ? [] : [t("mismatch", { a: money(c.linesTotal(i), i.currency) })])];
   root.innerHTML = `<div class="page doc">${head(esc(supName(ix, i.supplier)), date(i.date), "#/invoices")}
     <dl class="facts">${row(t("invNo"), i.number ? `<span dir="ltr">${esc(i.number)}</span>` : t("noNumber"))}${row(t("pay"), i.payment ? t(i.payment) : null)}${row(t("due"), i.due ? date(i.due) : null)}</dl>
     ${flags.length ? `<div class="note"><strong>${t("verify")}</strong><ul>${flags.map((f) => `<li>${f}</li>`).join("")}</ul></div>` : ""}
     <div class="log lines">${i.lines.map((l) => { const p = ix.products.get(l.product), u = c.unitPrice(l); return `<a href="#/p/${l.product}"><span><strong>${p ? title(p) : "?"}</strong><span class="sub">${qty(l)}</span></span><span class="end"><b>${u == null ? t("free") : amount(u, i.currency)}</b>${u == null ? "" : `<span class="sub">${t("total")} ${amount(l.total, i.currency)}</span>`}</span></a>`; }).join("")}</div>
-    <dl class="totals">${row(t("subtotal"), m(i.subtotal))}${row(t("discount"), m(i.discount))}${row(t("tax") + (i.taxRate ? ` ${int(i.taxRate)}%` : ""), m(i.tax))}<div class="grand"><dt>${t("grand")}</dt><dd>${money(i.total, i.currency)}</dd></div></dl>
+    <dl class="totals">${row(t("subtotal"), m(i.subtotal))}${row(t("discount"), m(i.discount))}${row(t("tax") + (i.taxRate ? ` ${int(i.taxRate)}%` : ""), m(i.tax))}<div class="grand"><dt>${t("grand")}</dt><dd>${money(i.total, i.currency)}</dd></div>${short > 0 ? `<div class="warn"><dt>${t("shortVal")}</dt><dd>${amount(short, i.currency)}</dd></div>` : ""}</dl>
     <div class="actions"><button class="btn ghost" id="print">${icon("print")}${t("print")}</button>${own ? `<a class="btn ghost" href="#/edit/${i.id}">${t("edit")}</a><button class="btn danger" id="del">${t("del")}</button>` : ""}</div></div>`;
   root.querySelector("#print").onclick = () => print();
   if (own) root.querySelector("#del").onclick = async () => {

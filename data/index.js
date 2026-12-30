@@ -5,5 +5,10 @@ import i2 from "./invoices/2026-12-29-family-60414001.json" with { type: "json" 
 import i3 from "./invoices/2026-12-30-aljameel-901012048.json" with { type: "json" };
 import i4 from "./invoices/2026-12-17-alraed-4732.json" with { type: "json" };
 import i5 from "./invoices/2026-12-17-arla-103811005541.json" with { type: "json" };
+import i6 from "./invoices/2026-12-17-family-s66781.json" with { type: "json" };
+import i7 from "./invoices/2026-12-19-family-s66863.json" with { type: "json" };
+import i8 from "./invoices/2026-12-21-family-s67023.json" with { type: "json" };
+import i9 from "./invoices/2026-12-24-family-s67248.json" with { type: "json" };
+import i10 from "./invoices/2026-12-27-family-s67470.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, invoices: [i1, i2, i3, i4, i5] };
+export const seed = { suppliers, groups, products, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10] };
