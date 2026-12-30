@@ -156,6 +156,8 @@ form .field+.field,form.block .btn{margin-block-start:14px}.err{color:var(--bad)
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block-start:14px}.quick[hidden]{display:none}.quick a{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;background:var(--card);border-radius:14px;font-weight:600}
 .sell .btn{flex:none;margin:0!important}.sell-info{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--mut);margin-block-start:8px}.gain{color:var(--good);font-weight:600}.low{color:var(--bad);font-weight:600}
 .sell-in{flex:none;width:122px;display:flex;flex-direction:column;gap:3px}.sell-in input{height:48px!important;font-weight:600;text-align:end}.sell-in .st{font-size:.875rem;line-height:1.3;text-align:end;min-height:1.3em}.sell-row{align-items:flex-start}
+.sc-pos{margin-block-start:12px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:1.0625rem;line-height:1.4;overflow-wrap:anywhere}.scanner .err.info{color:var(--ink);font-weight:450}.sc-pos[hidden]{display:none}
+.ctn{flex:none;font-style:normal;font-size:.875rem;font-weight:600;background:var(--label);color:var(--on-label);border-radius:6px;padding:2px 8px}.pos .item-main strong{overflow-wrap:anywhere;font-weight:550}.hits .from-pos small{color:var(--mut)}
 .code-n{margin-block:14px 12px}.has-code{color:var(--good);font-weight:600}
 button.item{width:100%;border-width:0 0 1px;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
 @media print{

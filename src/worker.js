@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { seed } from "../data/index.js";
+import pos from "../data/pos.json" with { type: "json" };
 import { validateInvoice, validateNamed, validCodes, codeKey, cleanCode, cleanPrice } from "../public/js/calc.js";
 import { cleanScan, PAGES_MAX } from "../public/js/scan.js";
 import { readInvoice, ReadError } from "./reader.js";
@@ -228,7 +229,8 @@ async function api(req, env, url) {
     if (!isKey(b.oldKey) || !isKey(b.newKey)) return json({ error: "invalid" }, 400);
     return finish(await vault.password(user, b.oldKey, b.newKey, ip));
   }
-  if (m === "GET" && path === "data") return json({ user, ...(await vault.data()) });
+  if (m === "GET" && path === "data") return json({ user, names: pos.v, ...(await vault.data()) });
+  if (m === "GET" && path === "names") return json(pos);
   if (m === "GET" && path.startsWith("scan/")) { const r = await vault.scanResult(path.slice(5)); return json(r, r.status || 200); }
   if (m === "PUT" && path === "prices") {
     if (typeof b.id !== "string" || !(b.price === null || (b.price && cleanPrice(b.price) === b.price))) return json({ error: "price" }, 400);

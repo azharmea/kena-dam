@@ -4,9 +4,10 @@ import { call, loadData, cached, deriveKey, forget } from "./api.js";
 import { esc, icon, catIcon, supMark, supColor, shelfTag, prices, priceStack, priceCells, supName, title, per, qty, historyChart, toast, errText } from "./ui.js";
 import { addView, itemView } from "./add.js";
 import { codeBlock, codeList, findDialog } from "./barcode.js";
+import { syncNames, posSearch, knownBy, clearNames } from "./names.js";
 import { sellBlock, sellList } from "./sell.js";
 
-const VERSION = "1.9";
+const VERSION = "2.0";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -22,12 +23,17 @@ function itemRow(p) {
 }
 const bought = () => [...ix.products.values()].filter((p) => ix.buys.has(p.id));
 const more = (n) => (n > 0 ? `<button class="more" data-more>${t("moreN", { n: int(n) })}</button>` : "");
+/** POS-এ আছে কিন্তু এখনো কোনো ইনভয়েসে আসেনি */
+function posRows(q) {
+  const { hits, n } = posSearch(q, knownBy(ix));
+  return n ? `<section class="block pos"><h2>${t("noInvItems")} <span class="count">${int(n)}</span></h2><div class="items">${hits.map((x) => `<div class="item"><span class="item-main"><strong dir="auto">${esc(x.name)}</strong><span class="sub"><bdi dir="ltr">${esc(x.raw)}</bdi></span></span>${x.carton ? `<em class="ctn">${t("carton")}</em>` : ""}</div>`).join("")}</div>${n > hits.length ? `<p class="hint">${t("posMore", { n: int(n - hits.length) })}</p>` : ""}</section>` : "";
+}
 function catalogBody() {
   const all = bought();
   if (query.trim()) {
-    const r = c.search(ix, query).filter((p) => ix.buys.has(p.id));
-    return r.length ? `<section class="block"><h2>${t("results", { n: int(r.length) })}</h2><div class="items">${r.slice(0, shown).map(itemRow).join("")}</div>${more(r.length - shown)}</section>`
-      : `<div class="empty">${icon("search")}<h2>${t("noHit", { q: esc(query.trim()) })}</h2><p>${t("noHitHelp")}</p></div>`;
+    const pos = posRows(query), r = c.search(ix, query).filter((p) => ix.buys.has(p.id));
+    return (r.length ? `<section class="block"><h2>${t("results", { n: int(r.length) })}</h2><div class="items">${r.slice(0, shown).map(itemRow).join("")}</div>${more(r.length - shown)}</section>`
+      : pos ? "" : `<div class="empty">${icon("search")}<h2>${t("noHit", { q: esc(query.trim()) })}</h2><p>${t("noHitHelp")}</p></div>`) + pos;
   }
   if (!all.length) return `<div class="empty">${icon("invoice")}<h2>${t("noInv")}</h2><p>${t("noInvHelp")}</p><a class="btn main" href="#/add">${t("newInv")}</a></div>`;
   const cats = [...new Set(all.map(catOf))];
@@ -186,7 +192,7 @@ function settings(root) {
   });
   $("#csv").onclick = () => download(`kena-dam-${stamp()}.csv`, "text/csv;charset=utf-8", csv());
   $("#json").onclick = () => download(`kena-dam-${stamp()}.json`, "application/json", JSON.stringify(raw, null, 1));
-  $("#out").onclick = async () => { try { await call("POST", "logout"); await forget(); keep("kd-draft", null); keep("kd-scan", null); keep("kd-in", null); raw = ix = null; query = ""; history.replaceState(null, "", "#/"); gate({ ready: true }); } catch (e) { toast(errText(e)); } };
+  $("#out").onclick = async () => { try { await call("POST", "logout"); await forget(); clearNames(); keep("kd-draft", null); keep("kd-scan", null); keep("kd-in", null); raw = ix = null; query = ""; history.replaceState(null, "", "#/"); gate({ ready: true }); } catch (e) { toast(errText(e)); } };
 }
 const missing = (root) => { root.innerHTML = `<div class="page">${head(t("notFound"))}</div>`; };
 
@@ -280,7 +286,10 @@ let current = location.hash;
 addEventListener("hashchange", () => { scrolls[current] = scrollY; current = location.hash; depth++; render(); scrollTo(0, scrolls[current] && /^#?\/?(invoices|suppliers)?$/.test(current) ? scrolls[current] : 0); });
 wideQ.addEventListener("change", () => { if (!/^#\/(add|edit|item|settings|barcodes|prices)/.test(location.hash)) render(true); });
 
-const use = (r) => { raw = r.data; offline = r.offline; ix = c.buildIndex(raw, raw.currency); };
+const use = (r) => { raw = r.data; offline = r.offline; ix = c.buildIndex(raw, raw.currency); names(); };
+async function names() { // তালিকা এলে খোলা খোঁজের ফল আবার আঁকে
+  if ((await syncNames(raw?.names)) && raw && query.trim()) { const b = app.querySelector("#body"); if (b) { b.innerHTML = catalogBody(); select(); } }
+}
 async function refresh(draw = true) {
   const r = await loadData();
   const same = raw && JSON.stringify(raw) === JSON.stringify(r.data) && offline === r.offline;

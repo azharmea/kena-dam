@@ -26,6 +26,16 @@ export async function loadData() {
 export async function cached() { try { return await (await (await store())?.match("/offline-data"))?.json(); } catch { return null; } }
 export async function forget() { try { await caches.delete(DATA); } catch {} }
 
+/** POS-এর নামের তালিকা: ফোনে জমা থাকলে সেটাই, নাহলে সার্ভার থেকে */
+export async function loadNames(v) {
+  let s = null; try { s = await store(); } catch {}
+  const key = "/offline-names";
+  try { const had = await (await s?.match(key))?.json(); if (had?.v === v) return had; } catch {}
+  const d = await call("GET", "names");
+  try { await s?.put(key, new Response(JSON.stringify(d))); } catch {}
+  return d;
+}
+
 /** পাসওয়ার্ড ফোনেই শক্ত হ্যাশ হয়; সার্ভার আসল পাসওয়ার্ড কখনো দেখে না। */
 export async function deriveKey(username, password) {
   const enc = new TextEncoder();

@@ -5,6 +5,7 @@ import { esc, icon, supName, toast, errText, title, per } from "./ui.js";
 import { call } from "./api.js";
 import { findDuplicate, PAGES_MAX } from "./scan.js";
 import { date as showDate } from "./i18n.js";
+import { posSearch, knownBy, fullCode, splitSize } from "./names.js";
 
 const DRAFT = "kd-draft", JOB = "kd-scan";
 const newId = () => "u-" + crypto.randomUUID();
@@ -138,6 +139,13 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
     Object.assign(l, { product: p.id, names: null, check: false, text: label(p), per: l.per || (last ? String(last.line.perCarton) : p.pack ? String(p.pack) : "") });
     store(); draw(); root.querySelector(`#l${i}-cartons`).focus();
   }
+  const known = knownBy(ix); let offered = [];
+  /** POS-এর নাম বাছলে নতুন মাল হিসেবে বসে, সাথে তার বারকোড */
+  function pickPos(i, x) {
+    const { name, size } = splitSize(x.name), l = s.lines[i];
+    Object.assign(l, { product: null, text: name, names: { [/[\u0600-\u06FF]/.test(name) ? "ar" : "en"]: name }, code: fullCode(x.raw), sizeV: size ? String(size.v) : l.sizeV, sizeU: size ? size.u : l.sizeU, check: false });
+    store(); draw(); root.querySelector(`#l${i}-${size ? "cartons" : "sizeV"}`).focus();
+  }
   const readField = (e) => {
     const k = e.target.dataset.k; if (!k) return;
     const box = e.target.closest(".line"), obj = box ? s.lines[+box.dataset.i] : s;
@@ -147,8 +155,10 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
     if (k === "text") {
       obj.product = null; obj.names = null;
       const found = search(ix, obj.text).slice(0, 6), hits = box.querySelector(".hits");
-      hits.innerHTML = found.map((p) => `<button type="button" data-pick="${p.id}">${title(p)}</button>`).join("");
-      hits.hidden = !found.length;
+      obj.code = null;
+      offered = posSearch(obj.text, (x) => x.carton || known(x), found.length > 3 ? 3 : 5).hits;
+      hits.innerHTML = found.map((p) => `<button type="button" data-pick="${p.id}">${title(p)}</button>`).join("") + offered.map((x, n) => `<button type="button" class="from-pos" data-pos="${n}"><span dir="auto">${esc(x.name)}</span> <small>${t("fromPos")}</small></button>`).join("");
+      hits.hidden = !found.length && !offered.length;
       box.querySelector(".new").hidden = !obj.text.trim();
     }
     if (k === "payment") root.querySelector("#dueBox").hidden = obj[k] !== "credit";
@@ -169,6 +179,7 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
     if (drop) { pages.splice(+drop.dataset.drop, 1); return draw(); }
     if (a === "read") return read();
     if (p) return pick(i, ix.products.get(p.dataset.pick));
+    const px = e.target.closest("[data-pos]"); if (px) return pickPos(i, offered[+px.dataset.pos]);
     if (a === "add") { s.lines.push(blankLine()); store(); draw(); root.querySelector(`#l${s.lines.length - 1}-text`).focus(); }
     if (a === "rm") { s.lines.splice(i, 1); store(); draw(); }
     if (a === "discard") { keep(DRAFT, null); s = blank(ix.currency); restored = false; draw(); }
@@ -180,7 +191,7 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
     err.textContent = "";
     if (!s.supplier.trim()) return fail(t("e_supplier"), "#supplier");
     if (!validDate(s.date)) return fail(t("e_date"), "#date");
-    const products = [], lines = [], suppliers = [], okAll = root.querySelector("#okAll")?.checked;
+    const products = [], codes = [], lines = [], suppliers = [], okAll = root.querySelector("#okAll")?.checked;
     for (const [i, l] of s.lines.entries()) {
       const u = units(l), tot = l.free ? 0 : parseNum(l.total), bad = (k, id) => fail(t(k, { n: int(i + 1) }), `#l${i}-${id}`);
       if (!l.text.trim()) return bad("e_line", "text");
@@ -191,6 +202,7 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
         const v = parseNum(l.sizeV);
         if (!(v > 0)) return bad("e_size", "sizeV");
         id = newId();
+        if (l.code) codes.push({ id, codes: [l.code] });
         products.push({ id, name: l.names && Object.keys(l.names).length ? l.names : { [lang]: l.text.trim() }, ...(l.brand ? { brand: l.brand } : {}), size: { v, u: l.sizeU }, ...(l.group ? { group: l.group } : {}) });
       }
       const c = parseNum(l.cartons), o = parseNum(l.loose) ?? 0, got = parseNum(l.got);
@@ -211,7 +223,7 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
       if (Math.abs(lines.reduce((a, l) => a + l.total, 0) - total) > Math.max(0.05, lines.length * 0.01) && !confirm(t("sumAsk"))) return;
     }
     btn.disabled = true;
-    try { await call("PUT", "invoice", { invoice, suppliers, products }); if (!s.editing) keep(DRAFT, null); toast(t("saved")); await done(s.id); }
+    try { await call("PUT", "invoice", { invoice, suppliers, products }); for (const c of codes) try { await call("PUT", "barcodes", c); } catch {} if (!s.editing) keep(DRAFT, null); toast(t("saved")); await done(s.id); }
     catch (x) { err.textContent = errText(x); btn.disabled = false; }
   };
   draw();

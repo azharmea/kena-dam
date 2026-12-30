@@ -1,6 +1,6 @@
 // নেট থাকলে সবসময় নতুন ফাইল, না থাকলে জমা রাখা ফাইল
-const C = "kd-shell-9";
-const SHELL = ["/", "/app.css", "/js/app.js", "/js/calc.js", "/js/i18n.js", "/js/api.js", "/js/add.js", "/js/scan.js", "/js/barcode.js", "/js/sell.js", "/js/xlsx.js", "/js/ui.js", "/fonts/bn.woff2", "/fonts/la.woff2", "/fonts/ar.woff2", "/icons/icon.svg", "/manifest.webmanifest"];
+const C = "kd-shell-10";
+const SHELL = ["/", "/app.css", "/js/app.js", "/js/calc.js", "/js/i18n.js", "/js/api.js", "/js/add.js", "/js/scan.js", "/js/barcode.js", "/js/sell.js", "/js/names.js", "/js/xlsx.js", "/js/ui.js", "/fonts/bn.woff2", "/fonts/la.woff2", "/fonts/ar.woff2", "/icons/icon.svg", "/manifest.webmanifest"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("kd-shell-") && k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

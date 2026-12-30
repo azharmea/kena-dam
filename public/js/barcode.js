@@ -2,6 +2,7 @@
 import { t, int, lang, nameOf } from "./i18n.js";
 import { cleanCode, badCheck, findByCode, search } from "./calc.js";
 import { call } from "./api.js";
+import { posByCode } from "./names.js";
 import { esc, icon, title, toast, errText } from "./ui.js";
 
 const WANT = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf"];
@@ -17,21 +18,24 @@ export function openScanner({ heading, button, auto, submit }) {
   const d = document.createElement("dialog"); d.className = "scanner";
   d.innerHTML = `<form novalidate><div class="sc-h"><h2>${heading}</h2><button type="button" class="icon-btn" data-x aria-label="${t("close")}">${icon("x")}</button></div>
     <div class="cam" hidden><video muted playsinline></video><i></i></div><p class="hint" id="sc-msg" role="status"></p>
-    <div class="field"><label for="sc-code">${t("codeNo")}</label><input id="sc-code" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="numeric" maxlength="40"></div>
+    <div class="field"><label for="sc-code">${t("codeNo")}</label><input id="sc-code" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="numeric" maxlength="40"></div><div class="sc-pos" id="sc-pos" hidden></div>
     <p class="err" role="alert"></p><button class="btn main">${button}</button><button type="button" class="btn ghost" id="sc-again" hidden>${icon("camera")}${t("scanAgain")}</button></form>`;
   document.body.append(d);
   const $ = (s) => d.querySelector(s), inp = $("#sc-code"), msg = $("#sc-msg"), err = $(".err"), again = $("#sc-again"), cam = $(".cam"), v = $("video");
+  const known = $("#sc-pos");
+  const showPos = () => { const x = posByCode(inp.value); known.hidden = !x; known.innerHTML = x ? `<strong dir="auto">${esc(x.name)}</strong>${x.carton ? ` <em class="ctn">${t("carton")}</em>` : ""}` : ""; };
+  inp.oninput = () => { err.textContent = ""; showPos(); };
   let stream = null, live = 0, warned = "";
   const stop = () => { live++; stream?.getTracks().forEach((x) => x.stop()); stream = null; v.srcObject = null; cam.hidden = true; };
   const close = () => d.close();
   d.onclose = () => { stop(); live = -1e9; removeEventListener("hashchange", close); d.remove(); };
   addEventListener("hashchange", close);
   const go = async () => {
-    const code = cleanCode(inp.value); err.textContent = "";
+    const code = cleanCode(inp.value); err.textContent = ""; err.classList.remove("info");
     if (!code) return void (err.textContent = t("x_code"));
     if (badCheck(code) && warned !== code) { warned = code; return void (err.textContent = t("codeOdd")); }
     const b = $(".btn.main"); b.disabled = true;
-    try { const bad = await submit(code); if (bad) { err.textContent = bad; if (auto && !stream) again.hidden = !canScan; } else close(); } catch (e) { err.textContent = errText(e); }
+    try { const bad = await submit(code); if (bad) { err.textContent = bad; err.classList.toggle("info", !!auto && !known.hidden); if (auto && !stream) again.hidden = !canScan; } else close(); } catch (e) { err.textContent = errText(e); }
     b.disabled = false;
   };
   let canScan = false;
@@ -54,7 +58,7 @@ export function openScanner({ heading, button, auto, submit }) {
       try { code = cleanCode((await det.detect(v))[0]?.rawValue || "") || ""; } catch {}
       if (my !== live) return;
       if (code && code === last && !badCheck(code)) {
-        stop(); navigator.vibrate?.(60); inp.value = code; msg.textContent = t("gotCode"); again.hidden = false;
+        stop(); navigator.vibrate?.(60); inp.value = code; showPos(); msg.textContent = t("gotCode"); again.hidden = false;
         return void (auto ? go() : $(".btn.main").focus());
       }
       if (code) last = code;
@@ -80,7 +84,7 @@ export function assign(ix, p, done) {
 export function findDialog(ix, found) {
   openScanner({ heading: t("scanFind"), button: t("home"), auto: true, submit: (code) => {
     const p = findByCode(ix, code);
-    if (!p || !ix.buys.has(p.id)) return t("codeNone");
+    if (!p || !ix.buys.has(p.id)) return t(posByCode(code) ? "noInvYet" : "codeNone");
     found(p);
   } });
 }
