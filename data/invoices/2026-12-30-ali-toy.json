@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-30-ali-toy",
+  "supplier": "ali-toy",
+  "number": null,
+  "date": "2026-12-30",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": null,
+  "subtotal": null,
+  "discount": null,
+  "tax": null,
+  "total": 217,
+  "flags": [
+    "handwritten",
+    "date-from-photo",
+    "name-unclear"
+  ],
+  "lines": [
+    {"product": "toy-slime-foam", "units": 12, "total": 36},
+    {"product": "toy-balloon", "units": 50, "total": 23},
+    {"product": "toy-rubiks", "units": 12, "total": 30},
+    {"product": "toy-slime", "units": 6, "total": 18},
+    {"product": "toy-spinner", "units": 12, "total": 24},
+    {"product": "toy-rainbow-ring", "units": 12, "total": 28},
+    {"product": "toy-item-7", "units": 12, "total": 30},
+    {"product": "toy-sunglasses", "units": 24, "total": 28}
+  ]
+}

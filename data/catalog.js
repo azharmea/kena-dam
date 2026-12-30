@@ -9,6 +9,7 @@ export const suppliers = [
   { id: "aljameel", name: n("আল জামিল", "Al Jameel", "الجميل") },
   { id: "alraed", name: n("আল রায়েদ ফ্যাক্টরি", "Saudi Al Raed Factory", "المصنع السعودي الرائد") },
   { id: "arla", name: n("আরলা", "Arla", "آرلا") },
+  { id: "ali-toy", name: n("আলী টয় ফ্যাক্টরি", "Ali Toy Factory", "مصنع علي للألعاب") },
 ];
 
 export const groups = [
@@ -84,6 +85,12 @@ export const groups = [
   { id: "diaper-5", cat: "care", name: n("ডায়াপার ৫ নম্বর", "Diapers size 5", "حفاظ مقاس 5") },
   { id: "diaper-6", cat: "care", name: n("ডায়াপার ৬ নম্বর", "Diapers size 6", "حفاظ مقاس 6") },
   { id: "miswak", cat: "care", name: n("মিসওয়াক", "Miswak", "مسواك") },
+  { id: "slime", cat: "toys", name: n("স্লাইম", "Slime", "سلايم") },
+  { id: "balloon", cat: "toys", name: n("বেলুন", "Balloons", "بالونات") },
+  { id: "cube", cat: "toys", name: n("রুবিকস কিউব", "Puzzle cube", "مكعب روبيك") },
+  { id: "spinner", cat: "toys", name: n("স্পিনার", "Spinner", "سبينر") },
+  { id: "small-toys", cat: "toys", name: n("ছোট খেলনা", "Small toys", "ألعاب صغيرة") },
+  { id: "sunglasses", cat: "toys", name: n("সানগ্লাস", "Sunglasses", "نظارات شمسية") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -244,4 +251,12 @@ export const products = [
   p("rani-peach-240", "juice", "Rani", 240, "ml", n("রানি জুস, পিচ", "Rani Peach Can", "عصير راني خوخ"), "jus"),
   p("alshifa-honey-jar-125", "honey", "Alshifa", 125, "g", n("আশ-শিফা মধু, ছোট", "Alshifa Honey Small", "عسل الشفاء صغير"), "modhu asal shifa"),
   p("alshifa-honey-jar-250", "honey", "Alshifa", 250, "g", n("আশ-শিফা মধু", "Alshifa Honey", "عسل الشفاء"), "modhu asal shifa"),
+  p("toy-slime-foam", "slime", null, 1, "pc", n("স্লাইম ফোম", "Slime Foam", "سلايم فوم"), "slaim khelna"),
+  p("toy-balloon", "balloon", null, 1, "pc", n("বেলুন (Ballon Habel)", "Balloon (Ballon Habel)", "بالون"), "belun khelna"),
+  p("toy-rubiks", "cube", null, 1, "pc", n("রুবিকস কিউব", "Rubik's Cube", "مكعب روبيك"), "rubix rubics khelna"),
+  p("toy-slime", "slime", null, 1, "pc", n("স্লাইম", "Slime", "سلايم"), "slaim khelna"),
+  p("toy-spinner", "spinner", null, 1, "pc", n("স্পিনার", "Spinner", "سبينر"), "khelna"),
+  p("toy-rainbow-ring", "small-toys", null, 1, "pc", n("রেইনবো রিং", "Rainbow Ring", "حلقة قوس قزح"), "rimbo khelna"),
+  p("toy-item-7", "small-toys", null, 1, "pc", n("খেলনা, ৭ নম্বর মাল", "Toy, item 7", "لعبة، الصنف 7"), "battery batty khelna"),
+  p("toy-sunglasses", "sunglasses", null, 1, "pc", n("সানগ্লাস", "Sunglasses", "نظارة شمسية"), "chosma khelna"),
 ];
