@@ -1,7 +1,7 @@
 // নতুন ইনভয়েস লেখা ও বদলানো
 import { t, int, amount, money, nameOf, sizeOf, keep, recall, lang, CURRENCIES, curName } from "./i18n.js";
-import { search, bestBuy, basePrice, normalize, validDate } from "./calc.js";
-import { esc, icon, supName, toast, errText, title, per } from "./ui.js";
+import { search, bestBuy, normalize, validDate } from "./calc.js";
+import { esc, icon, supName, toast, errText, title } from "./ui.js";
 import { call } from "./api.js";
 import { findDuplicate, PAGES_MAX } from "./scan.js";
 import { date as showDate } from "./i18n.js";
@@ -125,10 +125,10 @@ export function addView(root, ix, inv, done, scan = { on: false }) {
       const out = root.querySelector(`[data-i="${i}"] .live`), u = units(l), tot = l.free ? 0 : parseNum(l.total);
       if (tot > 0) sum += tot;
       if (!(u > 0) || !(tot > 0)) return void (out.innerHTML = "");
-      const p = ix.products.get(l.product), unit = tot / u, size = p ? p.size : parseNum(l.sizeV) > 0 ? { v: parseNum(l.sizeV), u: l.sizeU } : null;
-      const b = basePrice(unit, size), was = p && s.currency === ix.currency && !s.editing ? bestBuy(ix, p.id) : null;
+      const p = ix.products.get(l.product), unit = tot / u;
+      const was = p && s.currency === ix.currency && !s.editing ? bestBuy(ix, p.id) : null;
       const d = was ? unit / was.unit - 1 : 0;
-      out.innerHTML = `<b>${money(unit, s.currency)}</b> ${t("perPiece")}${b != null && size.u !== "pc" ? ` · ${amount(b, s.currency)} ${per(size)}` : ""}` +
+      out.innerHTML = `<b>${money(unit, s.currency)}</b> ${t("perPiece")}` +
         (was && d > 0.005 ? `<span class="bad">${t("dearer", { s: esc(supName(ix, was.supplier)), n: int(Math.round(d * 1000) / 10), p: money(was.unit, s.currency) })}</span>` : was && d < -0.005 ? `<span class="good">${t("cheaperNow", { n: int(Math.round(-d * 1000) / 10) })}</span>` : "");
     });
     const tot = parseNum(s.total), diff = Math.abs(sum - tot), ok = diff <= Math.max(0.05, s.lines.length * 0.01);

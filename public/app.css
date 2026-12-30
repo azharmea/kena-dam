@@ -64,7 +64,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 @media (hover:hover){.item:hover,.log a:hover,.nav a:hover,a.bl:hover,.duel:hover,.rank a:hover,.more:hover{background:var(--soft)}}
 /* তিন দাম: পিস, কার্টন, কেজি/লিটার */
 .ps{flex:none;display:grid;grid-template-columns:auto auto;column-gap:7px;align-items:baseline;line-height:1.35}.ps>span{display:contents}.ps b{text-align:end;font-weight:600}.ps i{color:var(--mut);font-size:.875rem}.ps small{font-size:inherit}.ps .ps-piece b{font-size:1.25rem;font-weight:700}
-.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pc>span{display:flex;flex-direction:column;padding:5px 9px;border-radius:7px;background:var(--soft);line-height:1.35}.pc i{color:var(--mut);font-size:.875rem;white-space:nowrap}.pc b{font-size:1.125rem;text-align:start}[dir=rtl] .pc b{text-align:right}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pc>span{display:flex;flex-direction:column;padding:5px 9px;border-radius:7px;background:var(--soft);line-height:1.35}.pc i{color:var(--mut);font-size:.875rem;white-space:nowrap}.pc b{font-size:1.125rem;text-align:start}[dir=rtl] .pc b{text-align:right}
 .win .pc .lead{background:var(--label);color:var(--on-label)}.win .pc .lead i{color:inherit}
 .duel{display:grid;gap:10px;padding:14px;border-block-end:1px solid var(--line)}.duel-h{display:flex;align-items:center;gap:12px}.duel-h strong{flex:1;font-size:1.125rem;line-height:1.3}.duel .ci{width:36px;height:36px}
 .dr{display:grid;gap:6px}.dr-n{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
