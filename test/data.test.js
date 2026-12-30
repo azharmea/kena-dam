@@ -42,6 +42,13 @@ test("একই মাল দুই কোম্পানিতে থাকল�
   assert.equal(x[0].group.id, "kunafa"); assert.equal(x[0].first.supplier, "sunbulah");
   for (const d of x) assert.ok(d.same || Math.max(d.first.product.size.v, d.other.product.size.v) / Math.min(d.first.product.size.v, d.other.product.size.v) <= 2.5);
 });
+test("কার্টনের দাম", () => {
+  const k = (id) => c.cartonOf(ix, c.bestBuy(ix, id));
+  assert.deepEqual([k("coca-2250").n, k("coca-2250").price.toFixed(2), k("coca-2250").exact], [6, "41.00", true]);
+  assert.deepEqual([k("sary-honey-500").n, k("sary-honey-500").price.toFixed(2), k("sary-honey-500").exact], [12, "182.86", false]);
+  assert.equal(k("toy-slime"), null);
+  for (const p of seed.products) if (p.pack) assert.ok(!ix.buys.get(p.id).some((b) => b.line.perCarton), p.id);
+});
 test("না আসা মালের দাম", () => {
   assert.equal(c.shortValue(seed.invoices.find((i) => i.number === "S-67470")).toFixed(2), "103.50");
   assert.equal(c.validateInvoice({ ...seed.invoices[1], lines: [{ product: "x1", units: 5, got: 6, total: 5 }] }), "line-got");

@@ -1,10 +1,10 @@
 import { LANGS, CURRENCIES, lang, setLang, applyLang, t, int, amount, money, date, month, nameOf, sizeOf, keep, recall, curName } from "./i18n.js";
 import * as c from "./calc.js";
 import { call, loadData, cached, deriveKey, forget } from "./api.js";
-import { esc, icon, catIcon, supMark, supColor, shelfTag, supName, title, per, qty, historyChart, toast, errText } from "./ui.js";
+import { esc, icon, catIcon, supMark, supColor, shelfTag, prices, priceStack, priceCells, supName, title, per, qty, historyChart, toast, errText } from "./ui.js";
 import { addView } from "./add.js";
 
-const VERSION = "1.2";
+const VERSION = "1.3";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -16,7 +16,7 @@ const pct = (x) => int(Math.round(x * 100));
 function itemRow(p) {
   const b = c.bestBuy(ix, p.id);
   return `<a class="item" data-id="${p.id}" href="#/p/${p.id}">${catIcon(catOf(p))}<span class="item-main"><strong>${title(p)}</strong><span class="sub">${b ? `${esc(supName(ix, b.supplier))} · ${date(b.date)}` : t("free")}</span></span>
-    ${b ? `<span class="item-price"><b>${amount(b.unit, ix.currency)}</b><span class="sub">${b.base != null && p.size.u !== "pc" ? `${amount(b.base, ix.currency)} ${per(p.size)}` : t("perPiece")}</span></span>` : ""}</a>`;
+    ${b ? priceStack(ix, b) : ""}</a>`;
 }
 const bought = () => [...ix.products.values()].filter((p) => ix.buys.has(p.id));
 const more = (n) => (n > 0 ? `<button class="more" data-more>${t("moreN", { n: int(n) })}</button>` : "");
@@ -49,9 +49,8 @@ function overview(el) {
     <div class="split-bar" aria-hidden="true">${parts.map(([id, v]) => `<i style="flex:${v};--c:${supColor(ix, id)}"></i>`).join("")}</div>
     <ul class="split-key">${parts.map(([id, v]) => `<li><a href="#/s/${id}"><i style="--c:${supColor(ix, id)}"></i>${esc(supName(ix, id))}<b>${amount(v, ix.currency)}</b></a></li>`).join("")}</ul>
     <dl><div><dt>${t("invShort")}</dt><dd>${int(list.length)}</dd></div>${short > 0 ? `<div class="miss"><dt>${t("notGot")}</dt><dd>${amount(short, ix.currency)}</dd></div>` : ""}</dl>` : `<p class="month-t"><small>${t("noMonth")}</small></p>`}</section>
-    ${duels.length ? `<section class="block"><h2>${t("cheaper")}</h2><div class="items">${show.map(({ group, first, other, save, same }) => `<a class="item duel" href="#/p/${first.product.id}">${catIcon(group.cat)}<span class="item-main"><strong>${esc(nameOf(group))}${same ? ` <em class="same">${t("sameItem")}</em>` : ""}</strong>
-      <span class="vs"><span class="win">${supMark(ix, first.supplier)}${esc(supName(ix, first.supplier))} <b>${amount(first.base, ix.currency)}</b></span><span>${supMark(ix, other.supplier)}${esc(supName(ix, other.supplier))} <b>${amount(other.base, ix.currency)}</b></span></span>
-      <span class="sub">${same ? "" : `${esc(first.product.brand || nameOf(first.product))} ${esc(sizeOf(first.product.size))} / ${esc(other.product.brand || nameOf(other.product))} ${esc(sizeOf(other.product.size))} · `}${per(first.product.size)}</span></span><em class="save">${t("less", { n: pct(save) })}</em></a>`).join("")}</div>
+    ${duels.length ? `<section class="block"><h2>${t("cheaper")}</h2><div class="items">${show.map(({ group, first, other, save, same }) => `<a class="duel" href="#/p/${first.product.id}"><span class="duel-h">${catIcon(group.cat)}<strong>${esc(nameOf(group))}${same ? ` <em class="same">${t("sameItem")}</em>` : ""}</strong><em class="save">${t("less", { n: pct(save) })}</em></span>
+      ${[first, other].map((b, i) => `<span class="dr ${i ? "" : "win"}"><span class="dr-n">${supMark(ix, b.supplier)}<strong>${esc(supName(ix, b.supplier))}</strong><span class="sub">${esc(b.product.brand || nameOf(b.product))} ${esc(sizeOf(b.product.size))}</span></span>${priceCells(ix, b, "base")}</span>`).join("")}</a>`).join("")}</div>
       ${duels.length > 3 ? `<button class="more" data-duels>${allDuels ? t("seeLess") : t("seeAll", { n: int(duels.length) })}</button>` : ""}<p class="hint">${t("cheaperNote")}</p></section>` : ""}`;
   el.onclick = (e) => {
     const m = e.target.closest("[data-mon]");
@@ -75,10 +74,10 @@ function home(root, wide) {
 
 // ---- মালের পাতা ----
 const head = (ttl, sub = "", back = "#/", lead = "") => `<header class="head"><a class="icon-btn" data-back href="${back}" aria-label="${t("back")}">${icon("back")}</a>${lead}<div><h1>${ttl}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div></header>`;
-function rankRows(rows, val, name, self) {
-  const min = val(rows[0]), max = val(rows.at(-1));
-  return `<ol class="rank">${rows.map((b, i) => `<li class="${i ? "" : "win"}"><a href="${name(b).href}">${supMark(ix, b.supplier)}<span class="r-name"><strong>${name(b).main}</strong><span class="sub">${name(b).sub}${self && b.product.id === self ? ` · ${t("thisItem")}` : ""}</span></span>
-    <span class="r-val"><b>${amount(val(b), ix.currency)}</b><em>${i && val(b) > min ? t("more", { n: pct(val(b) / min - 1) }) : i ? "" : t("cheapest")}</em></span><i style="--w:${Math.round((val(b) / max) * 100)}%"></i></a></li>`).join("")}</ol>`;
+function rankRows(rows, lead, name, self) {
+  const val = (b) => (lead === "base" ? b.base : b.unit), min = val(rows[0]);
+  return `<ol class="rank">${rows.map((b, i) => `<li class="${i ? "" : "win"}"><a href="${name(b).href}"><span class="rank-h">${supMark(ix, b.supplier)}<span class="r-name"><strong>${name(b).main}</strong><span class="sub">${name(b).sub}${self && b.product.id === self ? ` · <em class="same">${t("thisItem")}</em>` : ""}</span></span>
+    <em class="r-pct">${i && val(b) > min ? t("more", { n: pct(val(b) / min - 1) }) : i ? "" : t("cheapest")}</em></span>${priceCells(ix, b, lead)}</a></li>`).join("")}</ol>`;
 }
 function product(root, id) {
   const p = ix.products.get(id), buys = ix.buys.get(id);
@@ -87,13 +86,13 @@ function product(root, id) {
   root.innerHTML = `<div class="page doc">${head(title(p), lang !== "en" && en && en !== nameOf(p) ? `<span dir="ltr">${esc(en)}</span>` : "", "#/", catIcon(catOf(p)))}
     ${latest.length ? shelfTag(ix, latest[0], t(latest.length > 1 ? "best" : "onlyOne")) : `<p class="note">${t("freeOnly")}</p>`}
     <div class="actions"><button class="btn ghost" id="share">${icon("share")}${t("share")}</button><button class="btn ghost" id="print">${icon("print")}${t("print")}</button></div>
-    ${latest.length > 1 ? `<section class="block"><h2>${t("bySupplier")}</h2>${rankRows(latest, (b) => b.unit, (b) => ({ href: "#/i/" + b.inv.id, main: esc(supName(ix, b.supplier)), sub: date(b.date) }))}</section>` : latest.length ? `<p class="hint">${t("oneSource", { s: esc(supName(ix, latest[0].supplier)) })}</p>` : ""}
-    ${group.length > 1 ? `<section class="block"><h2>${t("similar", { u: per(group[0].product.size) })}</h2>${rankRows(group, (b) => b.base, (b) => ({ href: "#/p/" + b.product.id, main: title(b.product), sub: `${esc(supName(ix, b.supplier))} · ${date(b.date)}` }), id)}<p class="hint">${t("cheaperNote")}</p></section>` : ""}
+    ${latest.length > 1 ? `<section class="block"><h2>${t("bySupplier")}</h2>${rankRows(latest, "piece", (b) => ({ href: "#/i/" + b.inv.id, main: esc(supName(ix, b.supplier)), sub: date(b.date) }))}</section>` : latest.length ? `<p class="hint">${t("oneSource", { s: esc(supName(ix, latest[0].supplier)) })}</p>` : ""}
+    ${group.length > 1 ? `<section class="block"><h2>${t("similar", { u: per(group[0].product.size) })}</h2>${rankRows(group, "base", (b) => ({ href: "#/p/" + b.product.id, main: title(b.product), sub: `${esc(supName(ix, b.supplier))} · ${date(b.date)}` }), id)}<p class="hint">${t("cheaperNote")}</p></section>` : ""}
     ${historyChart(ix, buys)}
-    <section class="block"><h2>${t("log")}</h2><div class="log">${buys.map((b) => `<a href="#/i/${b.inv.id}">${supMark(ix, b.supplier)}<span class="grow"><strong>${date(b.date)}</strong><span class="sub">${esc(supName(ix, b.supplier))} · ${qty(b.line)}</span></span><span class="end"><b>${b.unit == null ? t("free") : amount(b.unit, b.inv.currency)}</b>${b.unit == null ? "" : `<span class="sub">${t("total")} ${money(b.line.total, b.inv.currency)}</span>`}</span></a>`).join("")}</div></section></div>`;
+    <section class="block"><h2>${t("log")}</h2><div class="log">${buys.map((b) => `<a href="#/i/${b.inv.id}">${supMark(ix, b.supplier)}<span class="grow"><strong>${date(b.date)}</strong><span class="sub">${esc(supName(ix, b.supplier))} · ${qty(b.line)}</span>${b.unit == null ? "" : `<span class="sub">${t("total")} ${money(b.line.total, b.inv.currency)}</span>`}</span>${b.unit == null ? `<b>${t("free")}</b>` : priceStack(ix, b)}</a>`).join("")}</div></section></div>`;
   root.querySelector("#print").onclick = () => print();
   root.querySelector("#share").onclick = async () => {
-    const text = [`${nameOf(p)} ${sizeOf(p.size)}`, ...latest.map((b, i) => `${i + 1}. ${supName(ix, b.supplier)}: ${money(b.unit, ix.currency)} ${t("perPiece")} (${date(b.date)})`), t("vatIn")].join("\n");
+    const text = [`${nameOf(p)} ${sizeOf(p.size)}`, ...latest.map((b, i) => `${i + 1}. ${supName(ix, b.supplier)}: ${prices(ix, b).map((x) => `${x.u} ${x.v}`).join(", ")} ${curName(ix.currency)} (${date(b.date)})`), t("vatIn")].join("\n");
     try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast(t("copied")); } } catch {}
   };
 }
@@ -119,8 +118,8 @@ function invoice(root, id) {
   const flags = [...(i.flags || []).map((f) => t("f_" + f)), ...(c.totalsMatch(i) ? [] : [t("mismatch", { a: money(c.linesTotal(i), i.currency) })])];
   root.innerHTML = `<div class="page doc">${head(esc(supName(ix, i.supplier)), date(i.date), "#/invoices", supMark(ix, i.supplier, "lg"))}
     <article class="bill"><dl class="facts">${row(t("invNo"), i.number ? `<span dir="ltr">${esc(i.number)}</span>` : t("noNumber"))}${row(t("date"), date(i.date))}${row(t("pay"), i.payment ? t(i.payment) : null)}${row(t("due"), i.due ? date(i.due) : null)}</dl>
-    <div class="bl bl-h" aria-hidden="true"><span></span><span>${t("item")}</span><span class="q">${t("qty")}</span><span class="u">${t("unitP")}</span><span class="tt">${t("total")}</span></div>
-    ${i.lines.map((l, n) => { const p = ix.products.get(l.product), u = c.unitPrice(l); return `<a class="bl" href="#/p/${l.product}"><span class="no">${int(n + 1)}</span><span class="nm"><strong>${p ? title(p) : "?"}</strong><span class="sub q1">${qty(l)}</span></span><span class="q sub">${qty(l)}</span><b class="u">${u == null ? t("free") : amount(u, i.currency)}</b><span class="tt">${u == null ? "" : `<small>${t("total")} </small>${amount(l.total, i.currency)}`}</span></a>`; }).join("")}
+    <div class="bl bl-h" aria-hidden="true"><span></span><span>${t("item")}</span><span class="q">${t("qty")}</span><span class="u">${t("u_piece")}</span><span class="ct">${t("u_carton")}</span><span class="tt">${t("total")}</span></div>
+    ${i.lines.map((l, n) => { const p = ix.products.get(l.product), u = c.unitPrice(l), k = p && c.cartonOf(ix, { product: p, line: l, unit: u }), kp = k ? (k.exact ? "" : "≈") + amount(k.price, i.currency) : ""; return `<a class="bl" href="#/p/${l.product}"><span class="no">${int(n + 1)}</span><span class="nm"><strong>${p ? title(p) : "?"}</strong><span class="sub q1">${qty(l)}</span></span><span class="q sub">${qty(l)}</span><span class="u"><b>${u == null ? t("free") : amount(u, i.currency)}</b>${u == null ? "" : `<small> ${t("u_piece")}</small>`}</span><span class="ct">${kp ? `<bdi dir="ltr">${kp}</bdi><small> ${t("u_carton")}</small>` : ""}</span><span class="tt">${u == null ? "" : `<small>${t("total")} </small>${amount(l.total, i.currency)}`}</span></a>`; }).join("")}
     <dl class="totals">${row(t("subtotal"), m(i.subtotal))}${row(t("discount"), i.discount ? m(i.discount) : null)}${row(t("tax") + (i.taxRate ? ` ${int(i.taxRate)}%` : ""), m(i.tax))}<div class="grand"><dt>${t("grand")}</dt><dd>${money(i.total, i.currency)}</dd></div>${short > 0 ? `<div class="warn"><dt>${t("shortVal")}</dt><dd>${amount(short, i.currency)}</dd></div>` : ""}</dl></article>
     ${flags.length ? `<div class="note"><strong>${t("verify")}</strong><ul>${flags.map((f) => `<li>${f}</li>`).join("")}</ul></div>` : ""}
     <div class="actions"><button class="btn ghost" id="print">${icon("print")}${t("print")}</button>${own ? `<a class="btn ghost" href="#/edit/${i.id}">${t("edit")}</a><button class="btn danger" id="del">${t("del")}</button>` : ""}</div></div>`;

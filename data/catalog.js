@@ -280,3 +280,11 @@ export const products = [
   p("albatal-corn-curls-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল চিজ কর্ন কার্লস", "Al Batal Cheese Corn Curls", "البطل منفوشات الذرة بالجبنة"), "albatal batal chipse chips"),
   p("albatal-dubbi-tomato-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল দুব্বি, মিষ্টি টমেটো", "Al Batal Dubbi Sweet Tomato", "البطل دبي طماطم حلوة"), "albatal batal chipse chips"),
 ];
+
+// ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
+const packs = {
+  "sary-honey-500": 12, "sary-honey-400": 12, "alshifa-honey-250": 12, "alshifa-forest-125": 24, "alshifa-forest-250": 12, "xl-cheese-chips-120": 12,
+  "puck-labneh-zaatar-180": 20, "puck-labneh-lebanese-180": 20, "puck-labneh-lebanese-large": 10, "puck-cream-garlic-200": 20, "puck-cream-light-200": 20,
+  "puck-cream-olive-200": 20, "three-cows-grill-200": 24, "kraft-squeeze-440": 12,
+};
+for (const x of products) if (packs[x.id]) x.pack = packs[x.id];

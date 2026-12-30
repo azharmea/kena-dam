@@ -1,5 +1,5 @@
 import { t, int, amount, curName, money, date, nameOf, sizeOf } from "./i18n.js";
-import { baseUnit } from "./calc.js";
+import { baseUnit, cartonOf } from "./calc.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const P = {
@@ -45,16 +45,29 @@ export const ageDays = (iso) => Math.floor((Date.now() - Date.parse(iso + "T00:0
 export const title = (p) => `${esc(nameOf(p))} <span class="size">${esc(sizeOf(p.size))}</span>`;
 export const supName = (ix, id) => nameOf(ix.suppliers.get(id));
 
+const hasBase = (b) => b.base != null && b.product.size.u !== "pc";
+/** পিস, কার্টন, কেজি/লিটার: তিন দাম সবসময় একই ক্রমে। lead = যেটা দিয়ে তুলনা হচ্ছে */
+export function prices(ix, b) {
+  const cur = b.inv.currency, c = cartonOf(ix, b), out = [{ k: "piece", v: amount(b.unit, cur), u: t("u_piece") }];
+  if (c) out.push({ k: "carton", v: (c.exact ? "" : "≈") + amount(c.price, cur), u: t("u_carton"), n: c.n });
+  if (hasBase(b)) out.push({ k: "base", v: amount(b.base, cur), u: t("u_" + baseUnit(b.product.size)) });
+  return out;
+}
+/** তালিকার ডান পাশে তিন লাইনে */
+export const priceStack = (ix, b) => `<span class="ps">${prices(ix, b).map((x) => `<span class="ps-${x.k}"><b dir="ltr">${x.v}</b><i>${x.u}${x.n ? ` <small>${int(x.n)}</small>` : ""}</i></span>`).join("")}</span>`;
+/** তুলনার নিচে পাশাপাশি তিন ঘরে */
+export const priceCells = (ix, b, lead) => `<span class="pc">${prices(ix, b).map((x) => `<span class="${x.k === lead ? "lead" : ""}"><i>${x.u}${x.n ? ` (${int(x.n)})` : ""}</i><b dir="ltr">${x.v}</b></span>`).join("")}</span>`;
+
 /** তাকের দামের লেবেল: এই অ্যাপের মূল চিহ্ন */
 export function shelfTag(ix, b, label) {
-  const c = b.line.cartons;
+  const c = cartonOf(ix, b);
   const age = ageDays(b.date);
   return `<section class="tag"><div class="tag-top"><span>${esc(label)}</span><span>${date(b.date)}</span></div>
     <div class="tag-body"><div class="tag-price">${bigPrice(b.unit, b.inv.currency)}<small>${t("perPiece")}</small></div>
     <dl><div><dt>${t("supplier")}</dt><dd class="with-mark">${supMark(ix, b.supplier)}${esc(supName(ix, b.supplier))}</dd></div>
     ${b.base != null && b.product.size.u !== "pc" ? `<div><dt>${per(b.product.size)}</dt><dd>${amount(b.base, b.inv.currency)}</dd></div>` : ""}
-    ${c ? `<div><dt>${t("perCarton")}</dt><dd>${amount(b.unit * b.line.perCarton, b.inv.currency)} <i>(${t("pieces", { n: int(b.line.perCarton) })})</i></dd></div>` : ""}</dl></div>
-    <p class="tag-foot">${t("vatIn")}${age > 60 ? ` · <b>${t("old", { n: int(age) })}</b>` : ""}</p></section>`;
+    ${c ? `<div><dt>${t("perCarton")}</dt><dd>${c.exact ? "" : "≈ "}${amount(c.price, b.inv.currency)} <i>(${t("pieces", { n: int(c.n) })})</i></dd></div>` : ""}</dl></div>
+    <p class="tag-foot">${t("vatIn")}${c && !c.exact ? `<br>${t("approx")}` : ""}${age > 60 ? ` · <b>${t("old", { n: int(age) })}</b>` : ""}</p></section>`;
 }
 
 export function qty(l) {

@@ -94,6 +94,13 @@ export function latestBySupplier(ix, productId) {
 }
 export const bestBuy = (ix, productId) => latestBySupplier(ix, productId)[0] || null;
 
+/** এক কার্টনের দাম। কার্টনে না কিনলে জানা মাপ থেকে হিসাব হয় (exact: false)। */
+export function cartonOf(ix, b) {
+  if (!b || b.unit == null) return null;
+  const n = b.line.perCarton || (ix.buys.get(b.product.id) || []).find((x) => x.line.perCarton)?.line.perCarton || b.product.pack;
+  return n ? { n, price: b.unit * n, exact: !!b.line.cartons } : null;
+}
+
 /** একই ধরনের সব মাল (ভিন্ন ব্র্যান্ড/সাইজ), কেজি/লিটার দামে সাজানো। */
 export function compareGroup(ix, groupId) {
   if (!groupId) return [];
