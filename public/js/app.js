@@ -6,8 +6,9 @@ import { addView, itemView } from "./add.js";
 import { codeBlock, codeList, findDialog } from "./barcode.js";
 import { syncNames, posSearch, knownBy, clearNames } from "./names.js";
 import { sellBlock, sellList } from "./sell.js";
+import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 
-const VERSION = "2.2";
+const VERSION = "2.3";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -130,13 +131,18 @@ function invoice(root, id) {
   const row = (k, v) => (v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`), m = (v) => (v == null ? null : amount(v, i.currency));
   const short = c.shortValue(i);
   const flags = [...(i.flags || []).map((f) => t("f_" + f)), ...(c.totalsMatch(i) ? [] : [t("mismatch", { a: money(c.linesTotal(i), i.currency) })])];
-  root.innerHTML = `<div class="page doc">${head(esc(supName(ix, i.supplier)), date(i.date), "#/invoices", supMark(ix, i.supplier, "lg"))}
-    <article class="bill"><dl class="facts">${row(t("invNo"), i.number ? `<span dir="ltr">${esc(i.number)}</span>` : t("noNumber"))}${row(t("date"), date(i.date))}${row(t("pay"), i.payment ? t(i.payment) : null)}${row(t("due"), i.due ? date(i.due) : null)}</dl>
-    <div class="bl bl-h" aria-hidden="true"><span></span><span>${t("item")}</span><span class="q">${t("qty")}</span><span class="u">${t("u_piece")}</span><span class="ct">${t("u_carton")}</span><span class="tt">${t("total")}</span></div>
-    ${i.lines.map((l, n) => { const p = ix.products.get(l.product), u = c.unitPrice(l), k = p && c.cartonOf(ix, { product: p, line: l, unit: u }), kp = k ? (k.exact ? "" : "≈") + amount(k.price, i.currency) : ""; return `<a class="bl" href="#/p/${l.product}"><span class="no">${int(n + 1)}</span><span class="nm"><strong>${p ? title(p) : "?"}</strong><span class="sub q1">${qty(l)}</span></span><span class="q sub">${qty(l)}</span><span class="u"><b>${u == null ? t("free") : amount(u, i.currency)}</b>${u == null ? "" : `<small> ${t("u_piece")}</small>`}</span><span class="ct">${kp ? `<bdi dir="ltr">${kp}</bdi><small> ${t("u_carton")}</small>` : ""}</span><span class="tt">${u == null ? "" : `<small>${t("total")} </small>${amount(l.total, i.currency)}`}</span></a>`; }).join("")}
-    <dl class="totals">${row(t("subtotal"), m(i.subtotal))}${row(t("discount"), i.discount ? m(i.discount) : null)}${row(t("tax") + (i.taxRate ? ` ${int(i.taxRate)}%` : ""), m(i.tax))}<div class="grand"><dt>${t("grand")}</dt><dd>${money(i.total, i.currency)}</dd></div>${short > 0 ? `<div class="warn"><dt>${t("shortVal")}</dt><dd>${amount(short, i.currency)}</dd></div>` : ""}</dl></article>
+  // টাকার ঘর কখনো এত ছোট হয় না যে সংখ্যা কেটে যায়
+  const need = (f) => (Math.max(5, ...i.lines.map((l) => f(l).length)) * .6 + 1.15).toFixed(2) + "em";
+  const kPrice = (l) => { const p = ix.products.get(l.product), u = c.unitPrice(l), k = p && c.cartonOf(ix, { product: p, line: l, unit: u }); return k ? (k.exact ? "" : "≈") + amount(k.price, i.currency) : ""; };
+  const mins = `--m2:${need((l) => amount(c.unitPrice(l) ?? 0, i.currency) + ".")};--m3:${need(kPrice)};--m4:${need((l) => amount(l.total ?? 0, i.currency))}`;
+  root.innerHTML = `<div class="page doc inv">${head(esc(supName(ix, i.supplier)), date(i.date), "#/invoices", supMark(ix, i.supplier, "lg"))}
+    ${gridBar()}<div class="sheet"><article class="bill" style="${mins}"><dl class="facts">${row(t("invNo"), i.number ? `<span dir="ltr">${esc(i.number)}</span>` : t("noNumber"))}${row(t("date"), date(i.date))}${row(t("pay"), i.payment ? t(i.payment) : null)}${row(t("due"), i.due ? date(i.due) : null)}</dl>
+    <div role="grid" aria-label="${t("item")}"><div class="bl bl-h" role="row"><span class="no" role="columnheader">#</span><span class="nm" data-col role="columnheader">${t("item")}${edge(0)}</span><span class="q" data-col role="columnheader">${t("qty")}${edge(1)}</span><span class="u" data-col role="columnheader">${t("u_piece")}${edge(2)}</span><span class="ct" data-col role="columnheader">${t("u_carton")}${edge(3)}</span><span class="tt" data-col role="columnheader">${t("total")}</span></div>
+    ${i.lines.map((l, n) => { const p = ix.products.get(l.product), u = c.unitPrice(l), kp = kPrice(l); return `<div class="bl" role="row" data-n="${n}" aria-selected="false" tabindex="-1"><span class="no" role="gridcell">${int(n + 1)}</span><span class="nm" role="gridcell"><a href="#/p/${l.product}" tabindex="-1"><strong>${p ? title(p) : "?"}</strong></a><span class="sub q1">${qty(l)}</span></span><span class="q sub" role="gridcell">${qty(l)}</span><span class="u" role="gridcell"><b>${u == null ? t("free") : amount(u, i.currency)}</b>${u == null ? "" : `<small> ${t("u_piece")}</small>`}</span><span class="ct" role="gridcell">${kp ? `<bdi dir="ltr">${kp}</bdi><small> ${t("u_carton")}</small>` : ""}</span><span class="tt" role="gridcell">${u == null ? "" : `<small>${t("total")} </small>${amount(l.total, i.currency)}`}</span></div>`; }).join("")}</div>
+    <dl class="totals">${row(t("subtotal"), m(i.subtotal))}${row(t("discount"), i.discount ? m(i.discount) : null)}${row(t("tax") + (i.taxRate ? ` ${int(i.taxRate)}%` : ""), m(i.tax))}<div class="grand"><dt>${t("grand")}</dt><dd>${money(i.total, i.currency)}</dd></div>${short > 0 ? `<div class="warn"><dt>${t("shortVal")}</dt><dd>${amount(short, i.currency)}</dd></div>` : ""}</dl></article>${sideEdge()}</div>
     ${flags.length ? `<div class="note"><strong>${t("verify")}</strong><ul>${flags.map((f) => `<li>${f}</li>`).join("")}</ul></div>` : ""}
     <div class="actions"><button class="btn ghost" id="print">${icon("print")}${t("print")}</button><a class="btn ghost" href="#/edit/${i.id}">${t("edit")}</a><button class="btn danger" id="del">${t("del")}</button></div></div>`;
+  gridOn(root, id);
   root.querySelector("#print").onclick = () => print();
   root.querySelector("#del").onclick = async () => {
     if (!confirm(t("delAsk"))) return;
@@ -245,6 +251,7 @@ function frame() {
 function render(fresh) {
   if (!ix) return;
   const { page, arg } = parse(), wide = wideQ.matches;
+  if (arg && page in SECTION) lastOpen["#/" + SECTION[page]] = arg;
   if (fresh === true || !app.querySelector("#view")) frame();
   const on = "#/" + (SECTION[page] ?? page), view = app.querySelector("#view");
   app.querySelectorAll(".nav a").forEach((a) => (a.getAttribute("href") === on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
@@ -253,7 +260,7 @@ function render(fresh) {
   const d = document.createElement("div"); d.className = "detail";
   if (split) {
     if (view.dataset.sec !== "x" + sec || !view.querySelector(".master")) {
-      view.className = "split"; view.dataset.sec = "x" + sec; view.innerHTML = '<div class="master"></div>';
+      view.className = "split"; view.dataset.sec = "x" + sec; view.innerHTML = '<div class="master"></div>' + divider(); dividerOn(view);
       const m = view.firstChild;
       sec === "" ? home(m, true) : sec === "invoices" ? invoices(m) : suppliers(m);
     } else view.querySelector(".detail")?.remove();
@@ -280,7 +287,10 @@ function render(fresh) {
     addView(d, ix, inv, async (nid) => { await refresh(false); delete view.dataset.sec; location.hash = "#/i/" + nid; }, raw.scan);
   } else if (page === "item" && ix.products.get(arg)) itemView(d, ix, ix.products.get(arg), async () => { await refresh(false); delete view.dataset.sec; location.hash = "#/p/" + arg; });
   else missing(d);
+  // তালিকায় ফিরলে শেষ খোলা জিনিসটা চেনা যায়
+  const seen = lastOpen[on]; if (seen && page in SECTION && !arg) d.querySelector(`[data-id="${CSS.escape(seen)}"]`)?.setAttribute("aria-current", "true");
 }
+const lastOpen = {};
 const scrolls = {};
 let current = location.hash;
 addEventListener("hashchange", () => { scrolls[current] = scrollY; current = location.hash; depth++; render(); scrollTo(0, scrolls[current] && /^#?\/?(invoices|suppliers)?$/.test(current) ? scrolls[current] : 0); });
