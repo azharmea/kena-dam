@@ -8,7 +8,7 @@ import { syncNames, posSearch, knownBy, clearNames } from "./names.js";
 import { sellBlock, sellList } from "./sell.js";
 import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 
-const VERSION = "2.4";
+const VERSION = "2.5";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -122,7 +122,8 @@ function byMonth(list, named) {
 function invoices(root) {
   const used = [...ix.suppliers.keys()].filter((id) => ix.invoices.some((i) => i.supplier === id));
   if (!used.includes(supFilter)) supFilter = "";
-  root.innerHTML = `<div class="page"><header class="head"><h1>${t("invoices")}</h1><a class="btn main small" href="#/add">${icon("plus")}${t("newInv")}</a></header>${ix.invoices.length ? `<div class="chips" role="group">${["", ...used].map((k) => `<button data-sup="${k}" aria-pressed="${supFilter === k}">${k ? supMark(ix, k) + esc(supName(ix, k)) : t("all")}</button>`).join("")}</div>${byMonth(ix.invoices.filter((i) => !supFilter || i.supplier === supFilter), true)}` : `<div class="empty">${icon("invoice")}<h2>${t("noInv")}</h2><p>${t("noInvHelp")}</p></div>`}</div>`;
+  root.innerHTML = `<div class="page"><header class="head"><h1>${t("invoices")}</h1><a class="btn main small" href="#/add">${icon("plus")}${t("newInv")}</a></header>${ix.invoices.length ? `<label class="pick-sup"><span class="sr">${t("suppliers")}</span><select>${["", ...used].map((k) => `<option value="${esc(k)}" ${supFilter === k ? "selected" : ""}>${k ? esc(supName(ix, k)) : `${t("suppliers")}: ${t("all")}`}</option>`).join("")}</select></label><div class="chips by-sup" role="group">${["", ...used].map((k) => `<button data-sup="${k}" aria-pressed="${supFilter === k}">${k ? supMark(ix, k) + esc(supName(ix, k)) : t("all")}</button>`).join("")}</div>${byMonth(ix.invoices.filter((i) => !supFilter || i.supplier === supFilter), true)}` : `<div class="empty">${icon("invoice")}<h2>${t("noInv")}</h2><p>${t("noInvHelp")}</p></div>`}</div>`;
+  root.onchange = (e) => { if (e.target.matches(".pick-sup select")) { supFilter = e.target.value; invoices(root); select(); root.querySelector(".pick-sup select").focus({ preventScroll: true }); } };
   root.onclick = (e) => { const b = e.target.closest("[data-sup]"); if (b) { const x = b.parentNode.scrollLeft; supFilter = b.dataset.sup; invoices(root); select(); root.querySelector(".chips").scrollLeft = x; root.querySelector(`[data-sup="${supFilter}"]`).focus({ preventScroll: true }); } };
 }
 function invoice(root, id) {
