@@ -20,5 +20,6 @@ import i16 from "./invoices/2026-12-31-panda.json" with { type: "json" };
 import i17 from "./invoices/2026-12-31-othaim-391.json" with { type: "json" };
 import i18 from "./invoices/2026-12-31-othaim-395.json" with { type: "json" };
 import i19 from "./invoices/2026-12-31-othaim-396.json" with { type: "json" };
+import i20 from "./invoices/2026-12-31-almarai.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19] };
+export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20] };

@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-31-almarai",
+  "supplier": "almarai",
+  "number": "102766607513",
+  "date": "2026-12-31",
+  "currency": "SAR",
+  "payment": "card",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 337.27,
+  "discount": 0,
+  "tax": 50.6,
+  "total": 387.87,
+  "flags": ["pack-assumed", "size-missing"],
+  "lines": [
+    {"product": "lusine-toast-white-600", "cartons": 4, "perCarton": 6, "units": 24, "total": 119.51},
+    {"product": "lusine-sandwich-roll-200", "units": 6, "total": 10.83},
+    {"product": "lusine-apple-puff-70", "units": 10, "total": 18.17},
+    {"product": "lusine-croissant-zaatar-60", "units": 10, "total": 18.17},
+    {"product": "lusine-croissant-cheese-60", "units": 15, "total": 27.26},
+    {"product": "lusine-croissant-plain-50", "units": 20, "total": 36.34},
+    {"product": "7days-swiss-roll-choco-330", "units": 6, "total": 48.58},
+    {"product": "7days-croissant-jumbo-hazelnut", "units": 10, "total": 27.14},
+    {"product": "7days-croissant-55", "cartons": 9, "perCarton": 6, "units": 54, "total": 81.87, "guess": true}
+  ]
+}

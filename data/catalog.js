@@ -14,6 +14,7 @@ export const suppliers = [
   { id: "original-drinks", name: n("অরিজিনাল জুস কোম্পানি", "Original Juice Company", "شركة عصير اورجنال") },
   { id: "othaim", name: n("ওসাইম মার্কেট", "Othaim Markets", "أسواق العثيم") },
   { id: "panda", name: n("পান্ডা", "Panda", "بنده") },
+  { id: "almarai", name: n("আল মারাই (লুজিন, ৭ ডেজ)", "Almarai (L'usine, 7 Days)", "المراعي (لوزين، سفن دايز)") },
 ];
 
 export const groups = [
@@ -102,6 +103,11 @@ export const groups = [
   { id: "tea-biscuit", cat: "snacks", name: n("চায়ের বিস্কুট", "Tea biscuits", "بسكويت شاي") },
   { id: "tomato", cat: "fresh", name: n("টমেটো", "Tomatoes", "طماطم") },
   { id: "pepper", cat: "fresh", name: n("কাঁচা মরিচ ও ক্যাপসিকাম", "Fresh peppers", "فلفل طازج") },
+  { id: "toast-bread", cat: "pantry", name: n("পাউরুটি", "Sliced bread", "خبز توست") },
+  { id: "sandwich-roll", cat: "pantry", name: n("স্যান্ডউইচ রোল", "Sandwich rolls", "خبز ساندويتش") },
+  { id: "croissant", cat: "snacks", name: n("ক্রোসাঁ", "Croissants", "كرواسان") },
+  { id: "puff-pastry-snack", cat: "snacks", name: n("পাফ পেস্ট্রি", "Puff pastries", "فطائر") },
+  { id: "swiss-roll", cat: "snacks", name: n("সুইস রোল কেক", "Swiss rolls", "سويس رول") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -317,10 +323,20 @@ export const products = [
   p("ulker-tea-biscuit-70", "tea-biscuit", "Ulker", 70, "g", n("উলকার চায়ের বিস্কুট", "Ulker Tea Biscuit", "بسكويت شاي اولكر"), "biskut cha ulkar"),
   p("tomato-greenhouse", "tomato", "", 1000, "g", n("গ্রিনহাউস টমেটো, কেজি দরে", "Greenhouse Tomatoes, per kg", "طماطم محمي بالكيلو"), "tometo sobji"),
   p("green-pepper", "pepper", "", 1000, "g", n("সবুজ মরিচ, কেজি দরে", "Green Pepper, per kg", "فلفل اخضر بالكيلو"), "morich kacha capsicum sobji"),
+  p("lusine-toast-white-600", "toast-bread", "L'usine", 600, "g", n("লুজিন সাদা টোস্ট পাউরুটি", "L'usine White Sliced Bread", "خبز التوست أبيض لوزين"), "lusine luzin tost bread pauruti"),
+  p("lusine-sandwich-roll-200", "sandwich-roll", "L'usine", 200, "g", n("লুজিন স্যান্ডউইচ রোল, সাদা", "L'usine White Sandwich Rolls", "خبز ساندويتش أبيض لوزين"), "lusine luzin samoli bread ruti"),
+  p("lusine-apple-puff-70", "puff-pastry-snack", "L'usine", 70, "g", n("লুজিন আপেল পাফ", "L'usine Apple Puff", "فطيرة التفاح لوزين"), "lusine luzin apel pie"),
+  p("lusine-croissant-zaatar-60", "croissant", "L'usine", 60, "g", n("লুজিন ক্রোসাঁ, চিজ ও জাতার", "L'usine Zaatar and Cheese Croissant", "كرواسان الجبنة والزعتر لوزين"), "lusine luzin krosa crosa"),
+  p("lusine-croissant-cheese-60", "croissant", "L'usine", 60, "g", n("লুজিন ক্রোসাঁ, চিজ", "L'usine Cheese Croissant", "كرواسان الجبنة لوزين"), "lusine luzin krosa crosa"),
+  p("lusine-croissant-plain-50", "croissant", "L'usine", 50, "g", n("লুজিন ক্রোসাঁ, সাদা", "L'usine Plain Croissant", "كرواسان سادة لوزين"), "lusine luzin krosa crosa"),
+  p("7days-swiss-roll-choco-330", "swiss-roll", "7 Days", 330, "g", n("৭ ডেজ জাম্বো সুইস রোল, চকলেট", "7 Days Jumbo Swiss Roll Chocolate", "سفن دايز جامبو سويس رول شوكولاتة"), "seven days cake kek"),
+  p("7days-croissant-jumbo-hazelnut", "croissant", "7 Days", null, null, n("৭ ডেজ জাম্বো ক্রোসাঁ, হেজেলনাট ও কোকো", "7 Days Jumbo Croissant Hazelnut and Cocoa", "سفن دايز كرواسان جامبو بالبندق والكاكاو"), "seven days krosa crosa"),
+  p("7days-croissant-55", "croissant", "7 Days", 55, "g", n("৭ ডেজ ক্রোসাঁ", "7 Days Croissant", "سفن دايز كرواسان"), "seven days krosa crosa"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
 const packs = {
+  "lusine-sandwich-roll-200": 13, "lusine-apple-puff-70": 45, "lusine-croissant-zaatar-60": 35, "lusine-croissant-cheese-60": 35, "lusine-croissant-plain-50": 35, "7days-swiss-roll-choco-330": 12, "7days-croissant-jumbo-hazelnut": 22,
   "sary-honey-500": 12, "sary-honey-400": 12, "alshifa-honey-250": 12, "alshifa-forest-125": 24, "alshifa-forest-250": 12, "xl-cheese-chips-120": 12,
   "puck-labneh-zaatar-180": 20, "puck-labneh-lebanese-180": 20, "puck-labneh-lebanese-large": 10, "puck-cream-garlic-200": 20, "puck-cream-light-200": 20,
   "puck-cream-olive-200": 20, "three-cows-grill-200": 24, "kraft-squeeze-440": 12,

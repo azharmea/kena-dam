@@ -117,4 +117,13 @@ export const barcodes = {
   "americana-strips-750": ["6281050114891"],
   "americana-burger-678": ["6281050114242"],
   "alshifa-honey-500": ["6281073210181"],
+  "lusine-toast-white-600": ["6281100081036"],
+  "lusine-sandwich-roll-200": ["6281007042840"],
+  "lusine-apple-puff-70": ["6281100084051"],
+  "lusine-croissant-zaatar-60": ["6281100086123"],
+  "lusine-croissant-cheese-60": ["6281100084044"],
+  "lusine-croissant-plain-50": ["6281100084037"],
+  "7days-swiss-roll-choco-330": ["6281183001549"],
+  "7days-croissant-jumbo-hazelnut": ["6281007041584"],
+  "7days-croissant-55": ["6281183000061"],
 };
