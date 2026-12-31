@@ -8,7 +8,7 @@ import { syncNames, posSearch, knownBy, clearNames } from "./names.js";
 import { sellBlock, sellList } from "./sell.js";
 import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 
-const VERSION = "2.3";
+const VERSION = "2.4";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -232,7 +232,7 @@ function gate(st) {
 const NAV = [["#/", "search", "home"], ["#/invoices", "invoice", "invoices"], ["#/add", "plus", "add"], ["#/suppliers", "truck", "suppliers"], ["#/settings", "gear", "settings"]];
 const SECTION = { "": "", p: "", invoices: "invoices", i: "invoices", edit: "invoices", suppliers: "suppliers", s: "suppliers" };
 const wideQ = matchMedia("(min-width:1080px)");
-let depth = 0;
+let depth = 0, typed = false;
 const parse = () => { const [, page = "", id] = (location.hash || "#/").split("/"); return { page, arg: id && decodeURIComponent(id) }; };
 /** কম্পিউটারে বাঁ পাশের তালিকায় খোলা জিনিসটা চিহ্নিত রাখে */
 function select() {
@@ -242,14 +242,20 @@ function select() {
 function frame() {
   app.className = "shell";
   app.innerHTML = `<nav class="nav" aria-label="${t("app")}"><span class="brand"><img src="/icons/icon.svg" alt="" width="36" height="36">${t("app")}</span>${NAV.map(([h, i, l]) => `<a href="${h}" class="${l === "add" ? "nav-add" : ""}">${icon(i)}<span>${t(l)}</span></a>`).join("")}</nav>
-    <main><p class="offline" hidden>${t("offline")}</p><div id="view"></div></main>`;
+    <main><div class="topbar">${langPick()}</div><p class="offline" hidden>${t("offline")}</p><div id="view"></div></main>`;
+  app.oninput = (e) => { if (e.target.closest("form,.sell") || e.target.matches(".sell-in input")) typed = true; };
   app.onclick = (e) => {
-    const b = e.target.closest("[data-lang]"); if (b) { setLang(b.dataset.lang); render(true); return; }
+    const b = e.target.closest("[data-lang]"); if (b) {
+      // অর্ধেক লেখা ফর্ম ভাষা বদলালে যেন চুপচাপ হারিয়ে না যায় (নতুন ইনভয়েস নিজেই জমা থাকে)
+      if (b.dataset.lang === lang || (typed && !["", "add"].includes(parse().page) && !confirm(t("langAsk")))) return;
+      const y = scrollY; setLang(b.dataset.lang); render(true); scrollTo(0, y); return;
+    }
     const k = e.target.closest("[data-back]"); if (k && depth > 0) { e.preventDefault(); depth -= 2; history.back(); }
   };
 }
 function render(fresh) {
   if (!ix) return;
+  typed = false;
   const { page, arg } = parse(), wide = wideQ.matches;
   if (arg && page in SECTION) lastOpen["#/" + SECTION[page]] = arg;
   if (fresh === true || !app.querySelector("#view")) frame();
