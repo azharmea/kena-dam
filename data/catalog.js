@@ -16,6 +16,7 @@ export const suppliers = [
   { id: "panda", name: n("পান্ডা", "Panda", "بنده") },
   { id: "almarai", name: n("আল মারাই (লুজিন, ৭ ডেজ)", "Almarai (L'usine, 7 Days)", "المراعي (لوزين، سفن دايز)") },
   { id: "almarai-dairy", name: n("আল মারাই লাবান হালিব", "Almarai Laban Halib", "المراعي لبن وحليب") },
+  { id: "economic-hall", name: n("সালা ইকতিসাদিয়া", "The Economic Hall", "الصالة الاقتصادية") },
 ];
 
 export const groups = [
@@ -116,6 +117,12 @@ export const groups = [
   { id: "fresh-milk", cat: "dairy", name: n("তাজা দুধ", "Fresh milk", "حليب طازج") },
   { id: "yogurt", cat: "dairy", name: n("দই", "Yogurt", "زبادي") },
   { id: "fresh-cream", cat: "dairy", name: n("তাজা কিশতা", "Fresh cream", "قشطة طازجة") },
+  { id: "candy", cat: "snacks", name: n("ক্যান্ডি ও টফি", "Candy & toffee", "حلاوة وتوفي") },
+  { id: "marshmallow", cat: "snacks", name: n("মার্শমেলো", "Marshmallow", "مارشميلو") },
+  { id: "lollipop", cat: "snacks", name: n("ললিপপ", "Lollipops", "حلاوة مصاص") },
+  { id: "powder-drink", cat: "drinks", name: n("শরবতের গুঁড়া", "Powdered drink", "مسحوق شراب") },
+  { id: "tahina", cat: "pantry", name: n("তাহিনা", "Tahina", "طحينة") },
+  { id: "paratha", cat: "frozen", name: n("পরোটা", "Paratha", "براتا") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -355,10 +362,28 @@ export const products = [
   p("delicio-french-267", "dressing", "Delicio", 267, "ml", n("দেলিসিও ফ্রেঞ্চ ড্রেসিং", "Delicio French Dressing", "ديليسيو تتبيلة فرنسية"), "delisio salad sos sauce"),
   p("delicio-island-267", "dressing", "Delicio", 267, "ml", n("দেলিসিও থাউজেন্ড আইল্যান্ড ড্রেসিং", "Delicio Thousand Island Dressing", "ديليسيو تتبيلة ثاوزند آيلاند"), "delisio salad sos sauce"),
   p("delicio-light-french-267", "dressing", "Delicio", 267, "ml", n("দেলিসিও লাইট ফ্রেঞ্চ ড্রেসিং", "Delicio Light French Dressing", "ديليسيو لايت تتبيلة فرنسية"), "delisio salad sos sauce"),
+  p("toffix-fruit-800", "candy", "Toffix", 800, "g", n("টফিক্স ক্যান্ডি, মিশ্র ফল", "Toffix Mixed Fruit Candy", "توفيكس حلاوة بطعم الفاكهة مشكلة"), "tofix toffee chocolate"),
+  p("fleek-marshmallow-150", "marshmallow", "Fleek", 150, "g", n("ফ্লিক মার্শমেলো", "Fleek Marshmallow", "فليك مارشميلو"), "flick marsmelo"),
+  p("burgat-marsh-tools-150", "marshmallow", "Burgat", 150, "g", n("বুরকাত মার্শমেলো, টুলজ", "Burgat Marshmallow Tools", "بورقات مارشميلو تولز"), "burqat marsmelo"),
+  p("burgat-marsh-watermelon-150", "marshmallow", "Burgat", 150, "g", n("বুরকাত মার্শমেলো, তরমুজ", "Burgat Marshmallow Watermelon", "بورقات مارشميلو بطيخ"), "burqat marsmelo tormuj"),
+  p("betty-dark-choco-360", "baking", "Betty Crocker", 360, "g", n("বেটি ক্রকার কেক মিক্স, ডার্ক চকলেট", "Betty Crocker Dark Chocolate Cake Mix", "بيتي كروكر خليط كيك شوكولاتة داكنة"), "beti kroker cake"),
+  p("maddah-cow-caramel-200", "candy", "Al Maddah", 200, "g", n("আল মাদ্দাহ গরু টফি, ক্যারামেল", "Al Maddah Cow Candy Caramel", "المداح لكشوريو حلاوة بقر بالكراميل"), "goru tofi madda luxurio krowka"),
+  p("kenzania-cow-180", "candy", "Kenzania", 180, "g", n("কেনজানিয়া গরু টফি", "Kenzania Cow Candy", "كنزانيا حلاوة بقرة"), "goru tofi krowka"),
+  p("tang-mango-750", "powder-drink", "Tang", 750, "g", n("ট্যাং আম", "Tang Mango", "تانج مسحوق شراب المانجو"), "tang am mango sorbot"),
+  p("wawel-krowka-250", "candy", "Wawel", 250, "g", n("ওয়াওয়েল ক্রোকা গরু টফি, ক্রিম", "Wawel Krowka Creamy Cow Candy", "واويل كروكا حلاوة بقر بالكريمة"), "goru tofi"),
+  p("burgat-lolli-cola-315", "lollipop", "Burgat", 315, "g", n("বুরকাত ললিপপ (৩৫টি), ফিজি কোলা", "Burgat Lollipops (35 pcs), Fizzy Cola", "بورقات حلاوة مصاص (35 حبة) فزي كولا"), "burqat lolipop"),
+  p("burgat-lolli-blueberry-315", "lollipop", "Burgat", 315, "g", n("বুরকাত ললিপপ (৩৫টি), ক্রেজি ব্লুবেরি", "Burgat Lollipops (35 pcs), Crazy Blueberry", "بورقات حلاوة مصاص (35 حبة) كريزي بلوبيري"), "burqat lolipop"),
+  p("burgat-lolli-cherry-315", "lollipop", "Burgat", 315, "g", n("বুরকাত ললিপপ (৩৫টি), স্কেরি চেরি", "Burgat Lollipops (35 pcs), Scary Cherry", "بورقات حلاوة مصاص (35 حبة) سكيري شيري"), "burqat lolipop"),
+  p("burgat-lolli-fruity-315", "lollipop", "Burgat", 315, "g", n("বুরকাত ললিপপ (৩৫টি), ফ্রুটি পার্টি", "Burgat Lollipops (35 pcs), Fruity Party", "بورقات حلاوة مصاص (35 حبة) فروتي بارتي"), "burqat lolipop"),
+  p("aljameel-tahina-500", "tahina", "Al Jameel", 500, "g", n("আল জামিল তাহিনা, তরল", "Al Jameel Liquid Tahina", "الجميل طحينة سائلة"), "tahini tahina til"),
+  p("sunbulah-paratha-400", "paratha", "Sunbulah", 400, "g", n("সাম্বলা এশিয়ান পরোটা", "Sunbulah Asian Paratha", "السنبلة براتا آسيوي"), "porota parata"),
+  p("sunbulah-paratha-onion-400", "paratha", "Sunbulah", 400, "g", n("সাম্বলা পেঁয়াজ পরোটা", "Sunbulah Onion Paratha", "السنبلة فطيرة البصل"), "porota parata piyaj"),
+  p("doritos-sweet-chilli-19", "corn-snack", "Doritos", 19, "g", n("ডোরিটোস, ঝাল-মিষ্টি", "Doritos Sweet Chilli", "دوريتوس حار وحلو"), "chipse doritus"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
 const packs = {
+  "maddah-cow-caramel-200": 48,
   "almarai-laban-1l": 24, "almarai-fresh-cream-100": 98, "almarai-fresh-cream-lite-100": 98,
   "lusine-sandwich-roll-200": 13, "lusine-apple-puff-70": 45, "lusine-croissant-zaatar-60": 35, "lusine-croissant-cheese-60": 35, "lusine-croissant-plain-50": 35, "7days-swiss-roll-choco-330": 12, "7days-croissant-jumbo-hazelnut": 22,
   "sary-honey-500": 12, "sary-honey-400": 12, "alshifa-honey-250": 12, "alshifa-forest-125": 24, "alshifa-forest-250": 12, "xl-cheese-chips-120": 12,

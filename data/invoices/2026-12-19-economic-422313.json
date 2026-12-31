@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-19-economic-422313",
+  "supplier": "economic-hall",
+  "number": "422313",
+  "date": "2026-12-19",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 700.7,
+  "discount": 0,
+  "tax": 105.1,
+  "total": 805.8,
+  "lines": [
+    {"product": "toffix-fruit-800", "units": 4, "total": 55.2},
+    {"product": "fleek-marshmallow-150", "units": 8, "total": 38.4},
+    {"product": "burgat-marsh-tools-150", "units": 4, "total": 23.2},
+    {"product": "burgat-marsh-watermelon-150", "units": 3, "total": 17.4},
+    {"product": "betty-dark-choco-360", "units": 12, "total": 117.6},
+    {"product": "maddah-cow-caramel-200", "units": 14, "total": 109.2},
+    {"product": "kenzania-cow-180", "units": 12, "total": 47.2},
+    {"product": "tang-mango-750", "units": 4, "total": 51.2},
+    {"product": "wawel-krowka-250", "units": 4, "total": 39.2},
+    {"product": "burgat-lolli-cola-315", "units": 12, "total": 47.2},
+    {"product": "burgat-lolli-blueberry-315", "units": 12, "total": 47.2},
+    {"product": "burgat-lolli-cherry-315", "units": 2, "total": 7.87},
+    {"product": "burgat-lolli-fruity-315", "units": 10, "total": 39.33},
+    {"product": "aljameel-tahina-500", "units": 12, "total": 165.6}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-panda-0016",
+  "supplier": "panda",
+  "number": "0060-08-0016",
+  "date": "2026-12-18",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 263.28,
+  "discount": 0,
+  "tax": 39.49,
+  "total": 302.77,
+  "lines": [
+    {"product": "sunbulah-paratha-400", "units": 5, "total": 25.0},
+    {"product": "sunbulah-paratha-onion-400", "units": 5, "total": 25.0},
+    {"product": "doritos-sweet-chilli-19", "cartons": 23, "perCarton": 12, "units": 276, "total": 252.77}
+  ]
+}

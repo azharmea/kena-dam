@@ -15,6 +15,7 @@ export const details = {
     almarai, "almarai-dairy": almarai,
     panda: { name: n("Panda Retail Company", "شركة بنده للتجزئة"), vat: "300056521610003", addr: n("Bldg 4885, Al Faisaliah Dist., Riyadh 12863", "مبنى 4885، حي الفيصلية، الرياض 12863") },
     othaim: { name: n("Abdullah Al Othaim Markets Co.", "شركة أسواق عبدالله العثيم"), vat: "300057178310003", tel: "920000702", addr: n("As Sulay, Riyadh", "السلي، الرياض") },
+    "economic-hall": { name: n("The Economic Hall", "الصالة الاقتصادية"), vat: "311293916300003", addr: n("Al Jazirah Branch, Riyadh", "فرع الجزيرة، الرياض") },
     // ভ্যাট নম্বর কাগজের ছবিতে ঝাপসা বা কাটা, তাই দেওয়া হয়নি (nbcc, arla); সাম্বলার মাথাই ছবিতে নেই
     nbcc: { name: n("National Biscuits & Confectionery Co.", "الشركة الوطنية لصناعة البسكويت والحلويات"), addr: n("Industrial City, Phase 4, Jeddah", "المنطقة الصناعية، المرحلة الرابعة، جدة") },
     arla: { name: n("Arla Foods", "آرلا فودز"), tel: "011 4981414", addr: n("Head office, Riyadh", "المركز الرئيسي، الرياض") },
