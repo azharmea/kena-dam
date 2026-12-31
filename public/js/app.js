@@ -8,7 +8,7 @@ import { syncNames, posSearch, knownBy, clearNames } from "./names.js";
 import { sellBlock, sellList } from "./sell.js";
 import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 
-const VERSION = "2.5";
+const VERSION = "2.6";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -40,7 +40,7 @@ function catalogBody() {
   const cats = [...new Set(all.map(catOf))];
   const list = all.filter((p) => !cat || catOf(p) === cat).map((p) => ({ p, d: ix.buys.get(p.id)[0].date, paid: c.bestBuy(ix, p.id) ? 1 : 0 }))
     .sort((a, b) => b.paid - a.paid || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).map((x) => x.p);
-  return `<section class="block"><h2>${t("allItems")} <span class="count">${int(list.length)}</span></h2><div class="chips" role="group">${["", ...cats].map((k) => `<button data-cat="${k}" aria-pressed="${cat === k}">${k ? icon("c_" + k) + t("cat_" + k) : t("all")}</button>`).join("")}</div>
+  return `<section class="block"><h2>${t("allItems")} <span class="count">${int(list.length)}</span></h2><label class="pick-sup"><span class="sr">${t("kind")}</span><select data-pick-cat>${["", ...cats].map((k) => `<option value="${k}" ${cat === k ? "selected" : ""}>${k ? t("cat_" + k) : `${t("kind")}: ${t("all")}`}</option>`).join("")}</select></label><div class="chips by-sup" role="group">${["", ...cats].map((k) => `<button data-cat="${k}" aria-pressed="${cat === k}">${k ? icon("c_" + k) + t("cat_" + k) : t("all")}</button>`).join("")}</div>
     <div class="items">${list.slice(0, shown).map(itemRow).join("")}</div>${more(list.length - shown)}</section>`;
 }
 /** এই মাসের হিসাব ও কোথায় কম দাম */
@@ -76,6 +76,7 @@ function home(root, wide) {
   const upd = () => { query = q.value; shown = 60; clr.hidden = !query; qk.hidden = !!query.trim(); if (ov) ov.hidden = !!query.trim(); paint(); };
   root.querySelector("#scan").onclick = () => findDialog(ix, (p) => { location.hash = "#/p/" + p.id; });
   q.oninput = upd; clr.onclick = () => { q.value = ""; upd(); q.focus(); };
+  body.onchange = (e) => { if (e.target.matches("[data-pick-cat]")) { cat = e.target.value; shown = 60; paint(); body.querySelector("[data-pick-cat]").focus({ preventScroll: true }); } };
   body.onclick = (e) => {
     const b = e.target.closest("[data-cat]");
     if (b) { const x = b.parentNode.scrollLeft; cat = b.dataset.cat; shown = 60; paint(); body.querySelector(".chips").scrollLeft = x; body.querySelector(`[data-cat="${cat}"]`).focus({ preventScroll: true }); }
