@@ -213,8 +213,13 @@ button.item{width:100%;border-width:0 0 1px;background:none;font:inherit;color:i
  #pd .pd-sign{display:flex;justify-content:space-between;gap:20mm;margin-block-start:20mm;break-inside:avoid}#pd .pd-sign span{flex:0 1 60mm;border-block-start:.75pt solid #000;padding-block-start:1.5mm;text-align:center}
  #pd .pd-note{margin-block-start:7mm;font-size:8.5pt;color:#444;text-align:center}
 }
+/* রসিদের রোল। থার্মাল প্রিন্টার কাগজের কিনারায় ছাপে না: দোকানের প্রিন্টারে ৮০ মিমি-র বাঁয়ে প্রায় ৪, ডানে প্রায় ৯ মিমি কাটা পড়ে
+   (ছাপা কাগজ মেপে, ৩১/১২/২০২৬), তাই ভেতরের ফাঁকা সেভাবে; left/right ইচ্ছা করেই, আরবিতেও প্রিন্টার একই।
+   ছাই রং থার্মালে ফোঁটা ফোঁটা হয়ে ঝাপসা আসে, তাই সব লেখা ও দাগ পুরো কালো। */
 @media print and (max-width:120mm){
- body.pd-on>#pd{font-size:9pt}#pd .gap{height:3mm}#pd .pd-in{padding-inline:3mm}#pd header{display:block;text-align:center;padding-block-end:2mm;border-width:1.5pt}#pd h1{font-size:13pt}#pd h2{font-size:10pt}
- #pd .pd-info{display:block;margin-block:2.5mm}#pd .pd-info strong{font-size:11pt}#pd .pd-info dl{display:block;margin-block-start:1.5mm}#pd .pd-info dl>div{display:flex;justify-content:space-between;gap:3mm}
- #pd .pd-t{border-width:1pt 0}#pd .w{display:none}#pd .pd-t th,#pd .pd-t td{border-inline:0;padding:1.2mm .5mm}#pd .roll{display:block;font-size:8.5pt}#pd .pd-end{display:block;margin-block-start:2mm}#pd .pd-end dl{min-width:0}#pd .sumup{font-size:11pt}#pd .pd-sign{display:none}#pd .pd-note{margin-block-start:3mm;font-size:7.5pt}
+ body.pd-on>#pd{font-size:9.5pt;line-height:1.35}#pd *{color:#000!important;background:none!important;border-color:#000!important}
+ #pd .gap{height:3mm}#pd .pd-in{padding:0 12.5% 0 7%}#pd header{display:block;text-align:center;padding-block-end:2mm;border-width:1.5pt}#pd h1{font-size:14pt}#pd h2{font-size:10.5pt;white-space:normal}
+ #pd .pd-info{display:block;margin-block:2.5mm}#pd .pd-info span,#pd .pd-info dt{font-size:9pt;font-weight:500}#pd .pd-info strong{font-size:12pt}#pd .pd-info dl{display:block;margin-block-start:1.5mm}#pd .pd-info dl>div{display:flex;justify-content:space-between;gap:3mm}
+ #pd .pd-t{border-width:1.25pt 0}#pd .w{display:none}#pd .pd-t th,#pd .pd-t td{border-inline:0;padding:1.3mm 0}#pd .pd-t th{border-block-end:1.25pt solid}#pd .pd-t td{border-block-start:.75pt solid}#pd .pd-t .r{padding-inline-start:2mm}#pd .pd-t .size{font-weight:500}
+ #pd .roll{display:block;font-size:9pt;font-weight:500}#pd .pd-end{display:block;margin-block-start:2mm}#pd .pd-end dl{min-width:0}#pd .pd-end dl>div{gap:3mm}#pd .sumup{font-size:12pt;border-width:1.25pt 0}#pd .pd-sign{display:none}#pd .pd-note{margin-block-start:3mm;font-size:8pt;font-weight:500}
 }

@@ -9,7 +9,7 @@ import { sellBlock, sellList } from "./sell.js";
 import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 import { setPaper } from "./paper.js";
 
-const VERSION = "2.7";
+const VERSION = "2.8";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
