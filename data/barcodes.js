@@ -135,4 +135,6 @@ export const barcodes = {
   "delicio-french-267": ["9501066901160"],
   "delicio-island-267": ["9501066901184"],
   "delicio-light-french-267": ["6072000102644"],
+  "tasali-ketchup-25": ["6281036171115"],
+  "tasali-lemon-cumin-25": ["6281036004291"],
 };

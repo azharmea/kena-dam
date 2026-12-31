@@ -233,6 +233,8 @@ export const products = [
   p("lays-155", "chips", "Lays", 155, "g", n("লেইস, বড়", "Lays Big", "ليز كبير"), "leys chipse"),
   p("lays-forno-160", "chips", "Lays", 160, "g", n("লেইস ফোরনো, বড়", "Lays Forno Big", "ليز فورنو"), "leys chipse black cheese"),
   p("tasali-155", "chips", "Tasali", 155, "g", n("তাসালি, বড়", "Tasali Big", "تسالي كبير"), "chipse"),
+  p("tasali-ketchup-25", "chips", "Tasali", 25, "g", n("তাসালি, কেচাপ", "Tasali Ketchup", "تسالي كاتشاب"), "chipse kechap"),
+  p("tasali-lemon-cumin-25", "chips", "Tasali", 25, "g", n("তাসালি, লেবু ও জিরা", "Tasali Lemon Cumin", "تسالي ليمون بالكمون"), "chipse lebu jira"),
   p("herfy-popcorn-400", "chicken-popcorn", "Herfy", 400, "g", n("হারফি চিকেন পপকর্ন", "Herfy Chicken Popcorn", "بوب كورن دجاج هرفي"), "harfi"),
   p("clorox-3780", "bleach", "Clorox", 3780, "ml", n("ক্লোরক্স, বড়", "Clorox Big", "كلوركس كبير"), "klorox"),
   p("tide-1500", "detergent", "Tide", 1500, "g", n("টাইড, বড়", "Tide Big", "صابون تايد"), "taid powder"),

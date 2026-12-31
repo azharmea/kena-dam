@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-panda",
+  "supplier": "panda",
+  "number": "0060-09-0280",
+  "date": "2026-12-18",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 213.72,
+  "discount": 0,
+  "tax": 32.06,
+  "total": 245.78,
+  "lines": [
+    {"product": "lays-155", "units": 8, "total": 47.96},
+    {"product": "tasali-ketchup-25", "cartons": 11, "perCarton": 12, "units": 132, "total": 120.89},
+    {"product": "tasali-lemon-cumin-25", "cartons": 7, "perCarton": 12, "units": 84, "total": 76.93}
+  ]
+}
