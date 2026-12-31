@@ -123,6 +123,9 @@ export const groups = [
   { id: "powder-drink", cat: "drinks", name: n("শরবতের গুঁড়া", "Powdered drink", "مسحوق شراب") },
   { id: "tahina", cat: "pantry", name: n("তাহিনা", "Tahina", "طحينة") },
   { id: "paratha", cat: "frozen", name: n("পরোটা", "Paratha", "براتا") },
+  { id: "ketchup", cat: "pantry", name: n("কেচাপ", "Ketchup", "كاتشب") },
+  { id: "sauce", cat: "pantry", name: n("সস", "Sauces", "صلصات") },
+  { id: "stock", cat: "pantry", name: n("স্টক কিউব", "Stock cubes", "مرقة") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -379,6 +382,21 @@ export const products = [
   p("sunbulah-paratha-400", "paratha", "Sunbulah", 400, "g", n("সাম্বলা এশিয়ান পরোটা", "Sunbulah Asian Paratha", "السنبلة براتا آسيوي"), "porota parata"),
   p("sunbulah-paratha-onion-400", "paratha", "Sunbulah", 400, "g", n("সাম্বলা পেঁয়াজ পরোটা", "Sunbulah Onion Paratha", "السنبلة فطيرة البصل"), "porota parata piyaj"),
   p("doritos-sweet-chilli-19", "corn-snack", "Doritos", 19, "g", n("ডোরিটোস, ঝাল-মিষ্টি", "Doritos Sweet Chilli", "دوريتوس حار وحلو"), "chipse doritus"),
+  p("almarai-forest-500", "honey-forest", "Almarai", 500, "g", n("আল মারাই ব্ল্যাক ফরেস্ট মধু", "Almarai Black Forest Honey", "المراعي عسل الغابة السوداء"), "modhu asal marai kalo"),
+  p("maggi-chicken-stock-18", "stock", "Maggi", 18, "g", n("ম্যাগি চিকেন স্টক", "Maggi Chicken Stock", "ماجي مرقة الدجاج"), "megi magi murgi cube"),
+  p("puck-cooking-cream-1000", "cooking-cream", "Puck", 1000, "ml", n("পাক কুকিং ক্রিম", "Puck Cooking Cream", "بوك كريمة للطبخ"), "krim pak arla"),
+  p("og-chilli-mayo-340", "mayonnaise", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস চিলি মেয়োনিজ", "Orient Gardens Chilli Mayonnaise", "أورينت جاردنز مايونيز بالفلفل الحار"), "orient garden oriyent sos mayonez jhal"),
+  p("og-garlic-mayo-340", "mayonnaise", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস রসুন মেয়োনিজ", "Orient Gardens Garlic Mayonnaise", "أورينت جاردنز مايونيز بالثوم"), "orient garden oriyent sos mayonez roshun"),
+  p("og-chipotle-mayo-340", "mayonnaise", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস চিপোটলে মেয়োনিজ", "Orient Gardens Chipotle Mayonnaise", "أورينت جاردنز مايونيز تشيبوتلي"), "orient garden oriyent sos mayonez"),
+  p("og-cocktail-sauce-340", "sauce", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস ককটেল সস", "Orient Gardens Cocktail Sauce", "أورينت جاردنز صلصة كوكتيل"), "orient garden oriyent sos"),
+  p("og-mayochup-340", "mayonnaise", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস মেয়োচাপ", "Orient Gardens Mayochup", "أورينت جاردنز مايوتشب"), "orient garden oriyent sos mayonez"),
+  p("og-burger-sauce-340", "sauce", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস বার্গার সস", "Orient Gardens Burger Sauce", "أورينت جاردنز صلصة برجر"), "orient garden oriyent sos"),
+  p("nadec-cream-cheese-jar", "cream-cheese", "Nadec", null, "g", n("নাদেক ক্রিম চিজ স্প্রেড, বয়াম", "Nadec Cream Cheese Spread Jar", "نادك شبيهة جبنة كريم"), "chees ponir nadek"),
+  p("noor-mayo-500", "mayonnaise", "Noor", 500, "ml", n("নূর মেয়োনিজ", "Noor Mayonnaise", "نور مايونيز الأصلي"), "mayonez nur"),
+  p("heinz-ketchup-700", "ketchup", "Heinz", 700, "g", n("হাইঞ্জ টমেটো কেচাপ", "Heinz Tomato Ketchup", "هاينز كاتشب الطماطم"), "hainz kechap sos"),
+  p("treva-mayo-300", "mayonnaise", "Treva", 300, "ml", n("ত্রেভা মেয়োনিজ", "Treva Original Mayonnaise", "تريفا مايونيز الأصلي"), "mayonez treva"),
+  p("treva-mayochup-300", "mayonnaise", "Treva", 300, "ml", n("ত্রেভা মেয়োচাপ", "Treva Mayochup", "تريفا مايوتشب"), "mayonez treva"),
+  p("goody-ketchup-425", "ketchup", "Goody", 425, "ml", n("গুডি কেচাপ", "Goody Ketchup", "قودي كاتشب"), "kechap gudi sos"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

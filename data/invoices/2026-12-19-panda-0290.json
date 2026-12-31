@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-19-panda-0290",
+  "supplier": "panda",
+  "number": "0060-15-0290",
+  "date": "2026-12-19",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 920.28,
+  "discount": 0,
+  "tax": 138.04,
+  "total": 1058.32,
+  "lines": [
+    {"product": "almarai-forest-500", "units": 2, "total": 93.98},
+    {"product": "maggi-chicken-stock-18", "cartons": 6, "perCarton": 16, "units": 96, "total": 77.94},
+    {"product": "puck-cooking-cream-1000", "units": 12, "total": 191.88},
+    {"product": "og-chilli-mayo-340", "units": 3, "total": 29.97},
+    {"product": "og-garlic-mayo-340", "units": 3, "total": 32.97},
+    {"product": "og-chipotle-mayo-340", "units": 3, "total": 29.97},
+    {"product": "og-cocktail-sauce-340", "units": 3, "total": 29.97},
+    {"product": "og-mayochup-340", "units": 2, "total": 19.98},
+    {"product": "og-burger-sauce-340", "units": 1, "total": 9.99},
+    {"product": "nadec-cream-cheese-jar", "cartons": 4, "perCarton": 2, "units": 8, "total": 143.96},
+    {"product": "noor-mayo-500", "cartons": 4, "perCarton": 2, "units": 8, "total": 59.96},
+    {"product": "heinz-ketchup-700", "units": 4, "total": 63.96},
+    {"product": "treva-mayo-300", "units": 9, "total": 45},
+    {"product": "treva-mayochup-300", "units": 8, "total": 40},
+    {"product": "goody-ketchup-425", "units": 21, "total": 188.79}
+  ]
+}

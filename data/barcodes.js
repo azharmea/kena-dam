@@ -140,4 +140,12 @@ export const barcodes = {
   "wawel-krowka-250": ["5900102023646"],
   "maddah-cow-caramel-200": ["5900223011324"],
   "aljameel-tahina-500": ["6287011310807"],
+  "puck-cooking-cream-1000": ["5711953001406"],
+  "heinz-ketchup-700": ["8715700117874"],
+  "og-garlic-mayo-340": ["6281063223368"],
+  "og-chipotle-mayo-340": ["6281063462231"],
+  "og-cocktail-sauce-340": ["6281063462248"],
+  "og-burger-sauce-340": ["6281063462279"],
+  "treva-mayo-300": ["6281014002943"],
+  "goody-ketchup-425": ["6281014002691"],
 };

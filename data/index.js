@@ -27,5 +27,6 @@ import i23 from "./invoices/2026-12-19-panda.json" with { type: "json" };
 import i24 from "./invoices/2026-12-18-panda.json" with { type: "json" };
 import i25 from "./invoices/2026-12-19-economic-422313.json" with { type: "json" };
 import i26 from "./invoices/2026-12-18-panda-0016.json" with { type: "json" };
+import i27 from "./invoices/2026-12-19-panda-0290.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26] };
+export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27] };
