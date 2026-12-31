@@ -108,6 +108,8 @@ export const groups = [
   { id: "croissant", cat: "snacks", name: n("ক্রোসাঁ", "Croissants", "كرواسان") },
   { id: "puff-pastry-snack", cat: "snacks", name: n("পাফ পেস্ট্রি", "Puff pastries", "فطائر") },
   { id: "swiss-roll", cat: "snacks", name: n("সুইস রোল কেক", "Swiss rolls", "سويس رول") },
+  { id: "headphone", cat: "other", name: n("হেডফোন", "Headphones", "سماعات") },
+  { id: "party-popper", cat: "toys", name: n("পার্টি পপার", "Party poppers", "مفرقعات حفلات") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -332,6 +334,10 @@ export const products = [
   p("7days-swiss-roll-choco-330", "swiss-roll", "7 Days", 330, "g", n("৭ ডেজ জাম্বো সুইস রোল, চকলেট", "7 Days Jumbo Swiss Roll Chocolate", "سفن دايز جامبو سويس رول شوكولاتة"), "seven days cake kek"),
   p("7days-croissant-jumbo-hazelnut", "croissant", "7 Days", null, null, n("৭ ডেজ জাম্বো ক্রোসাঁ, হেজেলনাট ও কোকো", "7 Days Jumbo Croissant Hazelnut and Cocoa", "سفن دايز كرواسان جامبو بالبندق والكاكاو"), "seven days krosa crosa"),
   p("7days-croissant-55", "croissant", "7 Days", 55, "g", n("৭ ডেজ ক্রোসাঁ", "7 Days Croissant", "سفن دايز كرواسان"), "seven days krosa crosa"),
+  p("headphone-iphone-copy", "headphone", null, 1, "pc", n("হেডফোন, আইফোন কপি", "Headphone, iPhone Copy", "سماعة، شبيه ايفون"), "hedphone hedfon earphone iphone"),
+  p("headphone-basic", "headphone", null, 1, "pc", n("হেডফোন, সাধারণ", "Headphone, basic", "سماعة عادية"), "hedphone hedfon earphone"),
+  p("party-popper-a", "party-popper", null, 1, "pc", n("পার্টি পপার, ৩.০০ দরের", "Party Popper, 3.00 type", "مفرقعات حفلات، نوع 3.00"), "parti poper khelna"),
+  p("party-popper-b", "party-popper", null, 1, "pc", n("পার্টি পপার, ২.৫০ দরের", "Party Popper, 2.50 type", "مفرقعات حفلات، نوع 2.50"), "parti poper khelna"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

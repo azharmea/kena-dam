@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-31-ali-toy",
+  "supplier": "ali-toy",
+  "number": null,
+  "date": "2026-12-31",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": null,
+  "subtotal": null,
+  "discount": null,
+  "tax": null,
+  "total": 201,
+  "flags": ["handwritten"],
+  "lines": [
+    {"product": "headphone-iphone-copy", "units": 6, "total": 108},
+    {"product": "headphone-basic", "units": 3, "total": 27},
+    {"product": "party-popper-a", "units": 12, "total": 36},
+    {"product": "party-popper-b", "units": 12, "total": 30}
+  ]
+}
