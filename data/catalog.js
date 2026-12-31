@@ -391,7 +391,7 @@ export const products = [
   p("og-cocktail-sauce-340", "sauce", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস ককটেল সস", "Orient Gardens Cocktail Sauce", "أورينت جاردنز صلصة كوكتيل"), "orient garden oriyent sos"),
   p("og-mayochup-340", "mayonnaise", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস মেয়োচাপ", "Orient Gardens Mayochup", "أورينت جاردنز مايوتشب"), "orient garden oriyent sos mayonez"),
   p("og-burger-sauce-340", "sauce", "Orient Gardens", 340, "ml", n("ওরিয়েন্ট গার্ডেনস বার্গার সস", "Orient Gardens Burger Sauce", "أورينت جاردنز صلصة برجر"), "orient garden oriyent sos"),
-  p("nadec-cream-cheese-jar", "cream-cheese", "Nadec", null, "g", n("নাদেক ক্রিম চিজ স্প্রেড, বয়াম", "Nadec Cream Cheese Spread Jar", "نادك شبيهة جبنة كريم"), "chees ponir nadek"),
+  p("nadec-cream-cheese-jar", "cream-cheese", "Nadec", 900, "g", n("নাদেক ক্রিম চিজ স্প্রেড, বয়াম", "Nadec Cream Cheese Spread Jar", "نادك شبيهة جبنة كريم"), "chees ponir nadek"),
   p("noor-mayo-500", "mayonnaise", "Noor", 500, "ml", n("নূর মেয়োনিজ", "Noor Mayonnaise", "نور مايونيز الأصلي"), "mayonez nur"),
   p("heinz-ketchup-700", "ketchup", "Heinz", 700, "g", n("হাইঞ্জ টমেটো কেচাপ", "Heinz Tomato Ketchup", "هاينز كاتشب الطماطم"), "hainz kechap sos"),
   p("treva-mayo-300", "mayonnaise", "Treva", 300, "ml", n("ত্রেভা মেয়োনিজ", "Treva Original Mayonnaise", "تريفا مايونيز الأصلي"), "mayonez treva"),

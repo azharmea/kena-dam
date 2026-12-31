@@ -148,4 +148,5 @@ export const barcodes = {
   "og-burger-sauce-340": ["6281063462279"],
   "treva-mayo-300": ["6281014002943"],
   "goody-ketchup-425": ["6281014002691"],
+  "nadec-cream-cheese-jar": ["6281057006410"],
 };
