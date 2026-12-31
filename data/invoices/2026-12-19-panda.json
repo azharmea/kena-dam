@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-19-panda",
+  "supplier": "panda",
+  "number": "0060-15-0292",
+  "date": "2026-12-19",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 97.32,
+  "discount": 0,
+  "tax": 14.60,
+  "total": 111.92,
+  "lines": [
+    {"product": "delicio-french-267", "units": 8, "total": 55.96},
+    {"product": "delicio-island-267", "units": 4, "total": 27.98},
+    {"product": "delicio-light-french-267", "units": 4, "total": 27.98}
+  ]
+}

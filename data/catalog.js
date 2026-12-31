@@ -65,6 +65,7 @@ export const groups = [
   { id: "yeast", cat: "pantry", name: n("ইস্ট", "Yeast", "خميرة") },
   { id: "popcorn", cat: "pantry", name: n("পপকর্নের ভুট্টা", "Popcorn kernels", "فشار") },
   { id: "hot-sauce", cat: "pantry", name: n("হট সস", "Hot sauce", "شطة") },
+  { id: "dressing", cat: "pantry", name: n("সালাদ ড্রেসিং", "Salad dressing", "تتبيلة سلطة") },
   { id: "mayonnaise", cat: "pantry", name: n("মেয়োনিজ", "Mayonnaise", "مايونيز") },
   { id: "cooking-oil", cat: "pantry", name: n("রান্নার তেল", "Cooking oil", "زيت طبخ") },
   { id: "olive-oil", cat: "pantry", name: n("জলপাই তেল", "Olive oil", "زيت زيتون") },
@@ -349,6 +350,9 @@ export const products = [
   p("almarai-yogurt-170", "yogurt", "Almarai", 170, "g", n("আল মারাই দই, ফুল ফ্যাট", "Almarai Full Fat Yogurt", "زبادي المراعي كامل الدسم"), "marai doi dahi zabadi jabadi"),
   p("almarai-fresh-cream-100", "fresh-cream", "Almarai", 100, "g", n("আল মারাই তাজা কিশতা", "Almarai Fresh Cream", "قشطة طازجة المراعي كاملة الدسم"), "marai kista gishta cream krim"),
   p("almarai-fresh-cream-lite-100", "fresh-cream", "Almarai", 100, "g", n("আল মারাই তাজা কিশতা, লাইট", "Almarai Fresh Cream Lite", "قشطة طازجة المراعي لايت"), "marai kista gishta cream krim"),
+  p("delicio-french-267", "dressing", "Delicio", 267, "ml", n("দেলিসিও ফ্রেঞ্চ ড্রেসিং", "Delicio French Dressing", "ديليسيو تتبيلة فرنسية"), "delisio salad sos sauce"),
+  p("delicio-island-267", "dressing", "Delicio", 267, "ml", n("দেলিসিও থাউজেন্ড আইল্যান্ড ড্রেসিং", "Delicio Thousand Island Dressing", "ديليسيو تتبيلة ثاوزند آيلاند"), "delisio salad sos sauce"),
+  p("delicio-light-french-267", "dressing", "Delicio", 267, "ml", n("দেলিসিও লাইট ফ্রেঞ্চ ড্রেসিং", "Delicio Light French Dressing", "ديليسيو لايت تتبيلة فرنسية"), "delisio salad sos sauce"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

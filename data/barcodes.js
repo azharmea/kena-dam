@@ -132,4 +132,7 @@ export const barcodes = {
   "almarai-yogurt-170": ["6281007040655"],
   "almarai-fresh-cream-100": ["62810487"],
   "almarai-fresh-cream-lite-100": ["6281007666527"],
+  "delicio-french-267": ["9501066901160"],
+  "delicio-island-267": ["9501066901184"],
+  "delicio-light-french-267": ["6072000102644"],
 };
