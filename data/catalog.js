@@ -15,6 +15,7 @@ export const suppliers = [
   { id: "othaim", name: n("ওসাইম মার্কেট", "Othaim Markets", "أسواق العثيم") },
   { id: "panda", name: n("পান্ডা", "Panda", "بنده") },
   { id: "almarai", name: n("আল মারাই (লুজিন, ৭ ডেজ)", "Almarai (L'usine, 7 Days)", "المراعي (لوزين، سفن دايز)") },
+  { id: "almarai-dairy", name: n("আল মারাই লাবান হালিব", "Almarai Laban Halib", "المراعي لبن وحليب") },
 ];
 
 export const groups = [
