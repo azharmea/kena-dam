@@ -11,12 +11,9 @@
   "discount": 0,
   "tax": 17.21,
   "total": 131.91,
-  "flags": [
-    "pack-assumed"
-  ],
   "lines": [
     {"product": "alshifa-honey-500", "units": 5, "total": 84.95},
     {"product": "americana-strips-750", "units": 1, "total": 19.99},
-    {"product": "ulker-tea-biscuit-70", "cartons": 3, "perCarton": 12, "units": 36, "total": 26.97, "guess": true}
+    {"product": "ulker-tea-biscuit-70", "cartons": 3, "perCarton": 12, "units": 36, "total": 26.97}
   ]
 }

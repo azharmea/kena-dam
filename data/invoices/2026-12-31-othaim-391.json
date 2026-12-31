@@ -11,13 +11,10 @@
   "discount": 0,
   "tax": 60.36,
   "total": 462.75,
-  "flags": [
-    "pack-assumed"
-  ],
   "lines": [
     {"product": "kelloggs-corn-flakes-750", "units": 3, "total": 59.97},
     {"product": "almarai-honey-500", "units": 4, "total": 111.96},
-    {"product": "ulker-tea-biscuit-70", "cartons": 3, "perCarton": 12, "units": 36, "total": 26.97, "guess": true},
+    {"product": "ulker-tea-biscuit-70", "cartons": 3, "perCarton": 12, "units": 36, "total": 26.97},
     {"product": "alshifa-honey-500", "units": 12, "total": 203.88},
     {"product": "americana-strips-750", "units": 3, "total": 59.97}
   ]
