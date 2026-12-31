@@ -1,0 +1,22 @@
+{
+  "id": "2027-01-01-economic-455918",
+  "supplier": "economic-hall",
+  "number": "455918",
+  "date": "2027-01-01",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 194.43,
+  "discount": 0,
+  "tax": 29.17,
+  "total": 223.60,
+  "lines": [
+    {"product": "burgat-jelly-bear-80", "units": 17, "total": 61.81},
+    {"product": "burgat-jelly-berry-80", "units": 5, "total": 18.18},
+    {"product": "burgat-jelly-cola-80", "units": 6, "total": 21.81},
+    {"product": "maliwi-marshmallow-225", "units": 11, "total": 63.8},
+    {"product": "burgat-marsh-tools-150", "units": 4, "total": 23.2},
+    {"product": "burgat-marsh-watermelon-150", "units": 6, "total": 34.8}
+  ]
+}

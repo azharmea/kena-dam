@@ -397,6 +397,10 @@ export const products = [
   p("treva-mayo-300", "mayonnaise", "Treva", 300, "ml", n("ত্রেভা মেয়োনিজ", "Treva Original Mayonnaise", "تريفا مايونيز الأصلي"), "mayonez treva"),
   p("treva-mayochup-300", "mayonnaise", "Treva", 300, "ml", n("ত্রেভা মেয়োচাপ", "Treva Mayochup", "تريفا مايوتشب"), "mayonez treva"),
   p("goody-ketchup-425", "ketchup", "Goody", 425, "ml", n("গুডি কেচাপ", "Goody Ketchup", "قودي كاتشب"), "kechap gudi sos"),
+  p("burgat-jelly-bear-80", "candy", "Burgat", 80, "g", n("বুরকাত জেলি, ভালুক (কৌটা)", "Burgat Jelly Bears (tub)", "بورقات حلاوة جيلي دب (علبة)"), "burqat jeli bear gummy"),
+  p("burgat-jelly-berry-80", "candy", "Burgat", 80, "g", n("বুরকাত জেলি, বেরি (কৌটা)", "Burgat Jelly Berries (tub)", "بورقات حلاوة جيلي توت (علبة)"), "burqat jeli tut gummy"),
+  p("burgat-jelly-cola-80", "candy", "Burgat", 80, "g", n("বুরকাত জেলি, কোলা (কৌটা)", "Burgat Jelly Cola (tub)", "بورقات حلاوة جيلي كولا (علبة)"), "burqat jeli gummy"),
+  p("maliwi-marshmallow-225", "marshmallow", "Maliwi", 225, "g", n("মালিউই মার্শমেলো, মিশ্র", "Maliwi Assorted Marshmallow", "ماليوي مارشميلو متنوع"), "marsmelo mallow"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
