@@ -4,7 +4,7 @@
   "number": "102129608085",
   "date": "2026-12-31",
   "currency": "SAR",
-  "payment": null,
+  "payment": "card",
   "due": null,
   "taxRate": 15,
   "subtotal": 471.72,
