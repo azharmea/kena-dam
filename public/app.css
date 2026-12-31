@@ -196,3 +196,25 @@ button.item{width:100%;border-width:0 0 1px;background:none;font:inherit;color:i
  .tag,.pc>span,.tag-top,.sm,.ci,.bl-h,.bl[data-n]{print-color-adjust:exact;-webkit-print-color-adjust:exact}.item,.log a,.rank li,.tag,.bl{break-inside:avoid}.big b{font-size:4.5rem}.big sup{font-size:2rem}.bill{mask:none;-webkit-mask:none;border:1px solid #bbb}
  .sheet{font-size:11pt;max-width:none}.shell .page{padding:0}.bl-h{position:static}.sheet .bl>span{padding-block:.36em}.sheet .bill{padding:12px 0 8px}.sheet{margin-block-end:10px}#sellb{display:none}.flags,.totals{break-inside:avoid}.bl[data-n][aria-selected=true]{background:none!important;color:#000;box-shadow:none!important}
 }
+/* ---- ছাপার ইনভয়েস: ছাপার সময় অ্যাপের পাতা পুরো লুকানো, শুধু এই কাগজ ---- */
+#pd{display:none}
+@page inv{margin:0}
+@media print{
+ body.pd-on{background:#fff}body.pd-on>*:not(#pd){display:none!important}
+ body.pd-on>#pd{display:block;page:inv;color:#000;font-size:10.5pt;line-height:1.4}
+ #pd table{width:100%;border-collapse:collapse}#pd td,#pd th{padding:0;text-align:start;vertical-align:top}#pd h1,#pd h2,#pd p,#pd dl,#pd dd{margin:0}
+ #pd .gap{height:12mm}#pd .pd-in{padding-inline:14mm}
+ #pd header{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;border-block-end:2.5pt solid #000;padding-block-end:3mm}#pd h1{font-size:19pt;line-height:1.2}#pd h2{font-size:13pt;font-weight:600;white-space:nowrap}
+ #pd .pd-info{display:flex;justify-content:space-between;gap:10mm;margin-block:5mm}#pd .pd-info p{flex:1}#pd .pd-info span,#pd .pd-info dt{display:block;color:#444;font-size:9pt}#pd .pd-info strong{font-size:14pt;line-height:1.3}#pd .pd-info dl{display:flex;gap:8mm}#pd .pd-info dd{font-weight:650;white-space:nowrap}
+ #pd .pd-t{border:1pt solid #000}#pd .pd-t th{background:#e6e6e6;print-color-adjust:exact;-webkit-print-color-adjust:exact;border-block-end:1pt solid #000;font-weight:700;white-space:nowrap}#pd .pd-t th,#pd .pd-t td{padding:1.5mm 2mm;border-inline-start:.5pt solid #888}#pd .pd-t td{border-block-start:.5pt solid #888}
+ #pd .pd-t tr{break-inside:avoid}#pd .n{width:1%;text-align:center}#pd .r{text-align:end;white-space:nowrap}#pd .roll{display:none}#pd .pd-t .size{color:#333}
+ #pd .pd-end{display:flex;justify-content:space-between;gap:10mm;margin-block-start:4mm;break-inside:avoid}#pd .pd-end dl{min-width:75mm}#pd .pd-end dl>div{display:flex;justify-content:space-between;gap:8mm;padding-block:.8mm}#pd .pd-end dd{font-weight:600;white-space:nowrap}
+ #pd .sumup{border-block:1.5pt solid #000;margin-block:1.5mm;font-size:14pt}#pd .sumup dt,#pd .sumup dd{font-weight:750}
+ #pd .pd-sign{display:flex;justify-content:space-between;gap:20mm;margin-block-start:20mm;break-inside:avoid}#pd .pd-sign span{flex:0 1 60mm;border-block-start:.75pt solid #000;padding-block-start:1.5mm;text-align:center}
+ #pd .pd-note{margin-block-start:7mm;font-size:8.5pt;color:#444;text-align:center}
+}
+@media print and (max-width:120mm){
+ body.pd-on>#pd{font-size:9pt}#pd .gap{height:3mm}#pd .pd-in{padding-inline:3mm}#pd header{display:block;text-align:center;padding-block-end:2mm;border-width:1.5pt}#pd h1{font-size:13pt}#pd h2{font-size:10pt}
+ #pd .pd-info{display:block;margin-block:2.5mm}#pd .pd-info strong{font-size:11pt}#pd .pd-info dl{display:block;margin-block-start:1.5mm}#pd .pd-info dl>div{display:flex;justify-content:space-between;gap:3mm}
+ #pd .pd-t{border-width:1pt 0}#pd .w{display:none}#pd .pd-t th,#pd .pd-t td{border-inline:0;padding:1.2mm .5mm}#pd .roll{display:block;font-size:8.5pt}#pd .pd-end{display:block;margin-block-start:2mm}#pd .pd-end dl{min-width:0}#pd .sumup{font-size:11pt}#pd .pd-sign{display:none}#pd .pd-note{margin-block-start:3mm;font-size:7.5pt}
+}
