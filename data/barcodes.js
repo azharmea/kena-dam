@@ -126,4 +126,10 @@ export const barcodes = {
   "7days-swiss-roll-choco-330": ["6281183001549"],
   "7days-croissant-jumbo-hazelnut": ["6281007041584"],
   "7days-croissant-55": ["6281183000061"],
+  "almarai-laban-1l": ["6281007117913"],
+  "almarai-laban-2l": ["6281007110402"],
+  "almarai-milk-2850": ["6281007034043"],
+  "almarai-yogurt-170": ["6281007040655"],
+  "almarai-fresh-cream-100": ["62810487"],
+  "almarai-fresh-cream-lite-100": ["6281007666527"],
 };

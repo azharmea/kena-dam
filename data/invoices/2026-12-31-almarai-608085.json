@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-31-almarai-608085",
+  "supplier": "almarai",
+  "number": "102129608085",
+  "date": "2026-12-31",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 471.72,
+  "discount": 0,
+  "tax": 70.76,
+  "total": 542.48,
+  "lines": [
+    {"product": "almarai-laban-1l", "units": 10, "total": 66.7},
+    {"product": "almarai-laban-2l", "cartons": 1, "perCarton": 10, "units": 10, "total": 118.91},
+    {"product": "almarai-milk-2850", "cartons": 1, "perCarton": 6, "units": 6, "total": 93.98},
+    {"product": "almarai-yogurt-170", "cartons": 1, "perCarton": 60, "units": 60, "total": 113.85},
+    {"product": "almarai-fresh-cream-100", "units": 20, "total": 74.52},
+    {"product": "almarai-fresh-cream-lite-100", "units": 20, "total": 74.52}
+  ]
+}

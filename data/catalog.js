@@ -110,6 +110,10 @@ export const groups = [
   { id: "swiss-roll", cat: "snacks", name: n("সুইস রোল কেক", "Swiss rolls", "سويس رول") },
   { id: "headphone", cat: "other", name: n("হেডফোন", "Headphones", "سماعات") },
   { id: "party-popper", cat: "toys", name: n("পার্টি পপার", "Party poppers", "مفرقعات حفلات") },
+  { id: "laban", cat: "dairy", name: n("লাবান", "Laban", "لبن") },
+  { id: "fresh-milk", cat: "dairy", name: n("তাজা দুধ", "Fresh milk", "حليب طازج") },
+  { id: "yogurt", cat: "dairy", name: n("দই", "Yogurt", "زبادي") },
+  { id: "fresh-cream", cat: "dairy", name: n("তাজা কিশতা", "Fresh cream", "قشطة طازجة") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -338,10 +342,17 @@ export const products = [
   p("headphone-basic", "headphone", null, 1, "pc", n("হেডফোন, সাধারণ", "Headphone, basic", "سماعة عادية"), "hedphone hedfon earphone"),
   p("party-popper-a", "party-popper", null, 1, "pc", n("পার্টি পপার, ৩.০০ দরের", "Party Popper, 3.00 type", "مفرقعات حفلات، نوع 3.00"), "parti poper khelna"),
   p("party-popper-b", "party-popper", null, 1, "pc", n("পার্টি পপার, ২.৫০ দরের", "Party Popper, 2.50 type", "مفرقعات حفلات، نوع 2.50"), "parti poper khelna"),
+  p("almarai-laban-1l", "laban", "Almarai", 1000, "ml", n("আল মারাই লাবান, ফুল ফ্যাট", "Almarai Full Fat Laban", "لبن المراعي كامل الدسم"), "marai labon laban math"),
+  p("almarai-laban-2l", "laban", "Almarai", 2000, "ml", n("আল মারাই লাবান, ফুল ফ্যাট", "Almarai Full Fat Laban", "لبن المراعي كامل الدسم"), "marai labon laban math"),
+  p("almarai-milk-2850", "fresh-milk", "Almarai", 2850, "ml", n("আল মারাই তাজা দুধ, ফুল ফ্যাট", "Almarai Fresh Milk Full Fat", "حليب المراعي كامل الدسم"), "marai dudh doodh haleeb"),
+  p("almarai-yogurt-170", "yogurt", "Almarai", 170, "g", n("আল মারাই দই, ফুল ফ্যাট", "Almarai Full Fat Yogurt", "زبادي المراعي كامل الدسم"), "marai doi dahi zabadi jabadi"),
+  p("almarai-fresh-cream-100", "fresh-cream", "Almarai", 100, "g", n("আল মারাই তাজা কিশতা", "Almarai Fresh Cream", "قشطة طازجة المراعي كاملة الدسم"), "marai kista gishta cream krim"),
+  p("almarai-fresh-cream-lite-100", "fresh-cream", "Almarai", 100, "g", n("আল মারাই তাজা কিশতা, লাইট", "Almarai Fresh Cream Lite", "قشطة طازجة المراعي لايت"), "marai kista gishta cream krim"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
 const packs = {
+  "almarai-laban-1l": 24, "almarai-fresh-cream-100": 98, "almarai-fresh-cream-lite-100": 98,
   "lusine-sandwich-roll-200": 13, "lusine-apple-puff-70": 45, "lusine-croissant-zaatar-60": 35, "lusine-croissant-cheese-60": 35, "lusine-croissant-plain-50": 35, "7days-swiss-roll-choco-330": 12, "7days-croissant-jumbo-hazelnut": 22,
   "sary-honey-500": 12, "sary-honey-400": 12, "alshifa-honey-250": 12, "alshifa-forest-125": 24, "alshifa-forest-250": 12, "xl-cheese-chips-120": 12,
   "puck-labneh-zaatar-180": 20, "puck-labneh-lebanese-180": 20, "puck-labneh-lebanese-large": 10, "puck-cream-garlic-200": 20, "puck-cream-light-200": 20,
