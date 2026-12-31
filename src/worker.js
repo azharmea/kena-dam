@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { seed } from "../data/index.js";
+import { details } from "../data/details.js";
 import pos from "../data/pos.json" with { type: "json" };
 import { validateInvoice, validateNamed, validCodes, codeKey, cleanCode, cleanPrice } from "../public/js/calc.js";
 import { cleanScan, PAGES_MAX } from "../public/js/scan.js";
@@ -118,7 +119,7 @@ export class Vault extends DurableObject {
   }
   data() {
     return {
-      shop: this.meta("shop"), currency: this.meta("currency"), groups: seed.groups,
+      shop: this.meta("shop"), currency: this.meta("currency"), details, groups: seed.groups,
       suppliers: merge(seed.suppliers, this.docs("supplier")), products: this.products(), invoices: merge(seed.invoices, this.docs("invoice")),
       scan: { on: !!this.env.ANTHROPIC_API_KEY, used: this.pagesToday(), limit: this.dailyLimit() },
     };

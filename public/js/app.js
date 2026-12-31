@@ -9,7 +9,7 @@ import { sellBlock, sellList } from "./sell.js";
 import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 import { setPaper } from "./paper.js";
 
-const VERSION = "2.8";
+const VERSION = "2.9";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -146,7 +146,7 @@ function invoice(root, id) {
     ${flags.length ? `<div class="note"><strong>${t("verify")}</strong><ul>${flags.map((f) => `<li>${f}</li>`).join("")}</ul></div>` : ""}
     <div class="actions"><button class="btn ghost" id="print">${icon("print")}${t("print")}</button><a class="btn ghost" href="#/edit/${i.id}">${t("edit")}</a><button class="btn danger" id="del">${t("del")}</button></div></div>`;
   gridOn(root, id);
-  setPaper(ix, raw.shop, i);
+  setPaper(ix, raw.shop, i, raw.details);
   root.querySelector("#print").onclick = () => print();
   root.querySelector("#del").onclick = async () => {
     if (!confirm(t("delAsk"))) return;
