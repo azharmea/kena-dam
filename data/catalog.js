@@ -126,6 +126,8 @@ export const groups = [
   { id: "ketchup", cat: "pantry", name: n("কেচাপ", "Ketchup", "كاتشب") },
   { id: "sauce", cat: "pantry", name: n("সস", "Sauces", "صلصات") },
   { id: "stock", cat: "pantry", name: n("স্টক কিউব", "Stock cubes", "مرقة") },
+  { id: "jam", cat: "pantry", name: n("জ্যাম", "Jam", "مربى") },
+  { id: "tea", cat: "pantry", name: n("চা", "Tea", "شاي") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -403,6 +405,18 @@ export const products = [
   p("maliwi-marshmallow-225", "marshmallow", "Maliwi", 225, "g", n("মালিউই মার্শমেলো, মিশ্র", "Maliwi Assorted Marshmallow", "ماليوي مارشميلو متنوع"), "marsmelo mallow"),
   p("almarai-nijoom-choco-150", "flavoured-milk", "Almarai", 150, "ml", n("আল মারাই নুজুম চকলেট দুধ", "Almarai Nijoom Chocolate Milk", "حليب المراعي نجوم شوكولاتة"), "marai nujum choco dudh milk halib"),
   p("almarai-berry-1400", "juice", "Almarai", 1400, "ml", n("আল মারাই মিক্সড ফ্রুট বেরি, বড়", "Almarai Mixed Fruit Berry, large", "عصير المراعي الفواكه المشكلة والتوت"), "marai jus juice tut"),
+  p("sevenup-2250", "lemon-lime", "7Up", 2250, "ml", n("সেভেন আপ, ফ্যামিলি", "7Up Family", "سفن أب عائلي"), "sevenup seven bottle"),
+  p("mirinda-orange-320", "orange-soda", "Mirinda", 320, "ml", n("মিরিন্ডা অরেঞ্জ, ক্যান", "Mirinda Orange Can", "ميرندا برتقال علب"), "mir merinda komla tin"),
+  p("redbull-250", "energy", "Red Bull", 250, "ml", n("রেড বুল", "Red Bull", "ريد بول"), "redbull"),
+  p("zoi-lime-mint-320", "ice-tea", "Zoi", 320, "ml", n("জোই আইস টি, লেবু-পুদিনা", "Zoi Ice Tea Lime Mint", "زوي شاي مثلج ليمون ونعناع"), "cha lebu pudina"),
+  p("zoi-mango-320", "ice-tea", "Zoi", 320, "ml", n("জোই আইস টি, আম", "Zoi Ice Tea Mango", "زوي شاي مثلج مانجو"), "cha aam"),
+  p("zoi-peach-320", "ice-tea", "Zoi", 320, "ml", n("জোই আইস টি, পিচ", "Zoi Ice Tea Peach", "زوي شاي مثلج خوخ"), "cha"),
+  p("zoi-tropical-320", "ice-tea", "Zoi", 320, "ml", n("জোই আইস টি, ট্রপিক্যাল", "Zoi Ice Tea Tropical", "زوي شاي مثلج استوائي"), "cha"),
+  p("goody-pasta-10-450", "pasta", "Goody", 450, "g", n("গুডি পাস্তা ১০ নম্বর", "Goody Pasta No.10", "مكرونة قودي رقم 10"), "macaroni makaroni gudi"),
+  p("halwani-strawberry-jam-400", "jam", "Halwani", 400, "g", n("হালওয়ানি স্ট্রবেরি জ্যাম", "Halwani Strawberry Jam", "مربى حلواني فراولة"), "jelly jam halwani"),
+  p("kbous-tea-100", "tea", "Al Kbous", 100, "pc", n("আল কাবুস টি ব্যাগ, সুতাওয়ালা", "Al Kbous Tea Bags", "شاي الكبوس أبو خيط"), "cha kabus kobus teabag"),
+  p("rabie-small-125", "juice", "Al Rabie", 125, "ml", n("আল রাবি জুস, ছোট", "Al Rabie Juice Small", "عصير الربيع صغير"), "jus"),
+  p("nahool-vanilla-mini-cake", "cake", "Nahool", null, "g", n("নাহুল মিনি কেক, ভ্যানিলা", "Nahool Vanilla Mini Cake", "كيك نحول ميني بالفانيلا"), "nahul kek"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
