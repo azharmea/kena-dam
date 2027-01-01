@@ -401,6 +401,8 @@ export const products = [
   p("burgat-jelly-berry-80", "candy", "Burgat", 80, "g", n("বুরকাত জেলি, বেরি (কৌটা)", "Burgat Jelly Berries (tub)", "بورقات حلاوة جيلي توت (علبة)"), "burqat jeli tut gummy"),
   p("burgat-jelly-cola-80", "candy", "Burgat", 80, "g", n("বুরকাত জেলি, কোলা (কৌটা)", "Burgat Jelly Cola (tub)", "بورقات حلاوة جيلي كولا (علبة)"), "burqat jeli gummy"),
   p("maliwi-marshmallow-225", "marshmallow", "Maliwi", 225, "g", n("মালিউই মার্শমেলো, মিশ্র", "Maliwi Assorted Marshmallow", "ماليوي مارشميلو متنوع"), "marsmelo mallow"),
+  p("almarai-nijoom-choco-150", "flavoured-milk", "Almarai", 150, "ml", n("আল মারাই নুজুম চকলেট দুধ", "Almarai Nijoom Chocolate Milk", "حليب المراعي نجوم شوكولاتة"), "marai nujum choco dudh milk halib"),
+  p("almarai-berry-1400", "juice", "Almarai", 1400, "ml", n("আল মারাই মিক্সড ফ্রুট বেরি, বড়", "Almarai Mixed Fruit Berry, large", "عصير المراعي الفواكه المشكلة والتوت"), "marai jus juice tut"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

@@ -149,4 +149,6 @@ export const barcodes = {
   "treva-mayo-300": ["6281014002943"],
   "goody-ketchup-425": ["6281014002691"],
   "nadec-cream-cheese-jar": ["6281057006410"],
+  "almarai-nijoom-choco-150": ["6281007038911"],
+  "almarai-berry-1400": ["6281007070768"],
 };
