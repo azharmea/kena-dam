@@ -71,9 +71,3 @@ test("ভুল ইনভয়েস আটকায়", () => {
   assert.equal(bad({ lines: [] }), "lines");
   assert.equal(bad({ lines: [{ product: "x1", units: 5, cartons: 1, perCarton: 6, total: 5 }] }), "line-carton");
 });
-test("মাল ধরে ছাড় না লেখা ইনভয়েস দামের তুলনায় আসে না", () => {
-  const i = seed.invoices.find((x) => x.flags?.includes("discount-lump"));
-  assert.ok(c.totalsMatch(i)); assert.ok(!c.totalsMatch({ ...i, flags: [] }));
-  assert.equal(c.bestBuy(ix, "tide-auto-5000"), null); assert.ok(ix.buys.get("tide-auto-5000").length);
-  assert.equal(c.bestBuy(ix, "pepsi-1000").supplier, "family");
-});

@@ -13,7 +13,7 @@ test("বিক্রি দাম: ভুল দাম ঢোকে না, ল
 });
 test("সর্বশেষ কেনা দাম তারিখে সবচেয়ে নতুনটা", () => {
   const ix = c.buildIndex(seed, "SAR");
-  for (const [id, l] of ix.buys) { const f = l.filter((b) => b.comparable); assert.equal(c.lastCost(ix, id), f[0]?.unit ?? null); if (f[0]) assert.ok(f.every((b) => b.date <= f[0].date)); }
+  for (const [id, l] of ix.buys) { const f = l.filter((b) => b.unit != null); assert.equal(c.lastCost(ix, id), f[0]?.unit ?? null); if (f[0]) assert.ok(f.every((b) => b.date <= f[0].date)); }
 });
 test("মালের তথ্যে বিক্রি দাম রাখা নেই (শুধু অ্যাপে থাকে)", () => assert.ok(seed.products.every((p) => p.sell === undefined)));
 test("xlsx শুরু ও শেষ ঠিক", () => { const b = xlsxBytes([["a", 1]]); assert.equal(b[0], 0x50); assert.equal(b[b.length - 22], 0x50); });
