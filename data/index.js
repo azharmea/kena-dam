@@ -33,5 +33,6 @@ import i29 from "./invoices/2027-01-01-othaim-120.json" with { type: "json" };
 import i30 from "./invoices/2027-01-01-family-s67881.json" with { type: "json" };
 import i31 from "./invoices/2027-01-01-mukbul.json" with { type: "json" };
 import i32 from "./invoices/2026-12-27-nadec.json" with { type: "json" };
+import i33 from "./invoices/2026-12-25-albatal.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27, i28, i29, i30, i31, i32] };
+export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27, i28, i29, i30, i31, i32, i33] };

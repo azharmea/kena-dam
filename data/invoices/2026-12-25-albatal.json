@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-25-albatal",
+  "supplier": "nbcc",
+  "number": "IN3059541636672",
+  "date": "2026-12-25",
+  "currency": "SAR",
+  "payment": "credit",
+  "due": "2027-01-15",
+  "taxRate": 15,
+  "subtotal": 700,
+  "discount": 0,
+  "tax": 105,
+  "total": 805,
+  "lines": [
+    {"product": "albatal-popcorn-caramel-23", "cartons": 1, "perCarton": 48, "units": 48, "total": 49.45},
+    {"product": "albatal-dubbi-tomato-15", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-dino-ketchup-15", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-cheese-balls-15", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-corn-curls-15", "cartons": 1, "perCarton": 100, "units": 100, "total": 47.15},
+    {"product": "albatal-dubbi-tomato-100", "cartons": 1, "perCarton": 16, "units": 16, "total": 48.3},
+    {"product": "albatal-cheese-balls-90", "cartons": 1, "perCarton": 16, "units": 16, "total": 48.3},
+    {"product": "albatal-corn-curls-90", "cartons": 1, "perCarton": 16, "units": 16, "total": 48.3},
+    {"product": "albatal-cheese-rings-90", "cartons": 1, "perCarton": 16, "units": 16, "total": 48.3},
+    {"product": "albatal-ridges-cheese-155", "cartons": 1, "perCarton": 20, "units": 20, "total": 87.4},
+    {"product": "albatal-ridges-shatta-155", "cartons": 1, "perCarton": 20, "units": 20, "total": 87.4},
+    {"product": "albatal-burning-hot-110", "cartons": 1, "perCarton": 20, "units": 20, "total": 71.3},
+    {"product": "albatal-chips-salt-12", "cartons": 1, "perCarton": 100, "units": 100, "total": 49.45},
+    {"product": "albatal-tikita-blue-65", "cartons": 2, "perCarton": 16, "units": 32, "total": 78.2}
+  ]
+}

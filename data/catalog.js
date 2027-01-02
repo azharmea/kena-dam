@@ -488,6 +488,15 @@ export const products = [
   p("nadec-apple-180", "juice", "Nadec", 180, "ml", n("নাদেক আপেল জুস ১০০%", "Nadec Apple Juice 100%", "عصير نادك تفاح 100%"), "nadek apel jus"),
   p("nadec-strawberry-mix-180", "juice", "Nadec", 180, "ml", n("নাদেক স্ট্রবেরি মিক্স নেকটার", "Nadec Strawberry Mix Nectar", "نكتار نادك فراولة مشكل"), "nadek jus"),
   p("nadec-mixed-fruit-1300", "juice", "Nadec", 1300, "ml", n("নাদেক মিক্সড ফ্রুট নেকটার", "Nadec Mixed Fruit Nectar", "نكتار نادك فواكه مشكل"), "nadek jus"),
+  p("albatal-popcorn-caramel-23", "ready-popcorn", "Al Batal", 23, "g", n("আল বাতাল পপকর্ন, ক্যারামেল", "Al Batal Popcorn Caramel", "البطل فشار كراميل"), "albatal batal chipse chips"),
+  p("albatal-cheese-balls-15", "corn-snack", "Al Batal", 15, "g", n("আল বাতাল চিজ বল", "Al Batal Cheese Balls", "البطل كرات الجبنة"), "albatal batal chipse chips"),
+  p("albatal-dubbi-tomato-100", "corn-snack", "Al Batal", 100, "g", n("আল বাতাল দুব্বি, মিষ্টি টমেটো", "Al Batal Dubbi Sweet Tomato", "البطل دبي طماطم حلوة"), "albatal batal chipse chips"),
+  p("albatal-cheese-balls-90", "corn-snack", "Al Batal", 90, "g", n("আল বাতাল চিজ বল", "Al Batal Cheese Balls", "البطل كرات الجبنة"), "albatal batal chipse chips"),
+  p("albatal-corn-curls-90", "corn-snack", "Al Batal", 90, "g", n("আল বাতাল চিজ কর্ন কার্লস", "Al Batal Cheese Corn Curls", "البطل منفوشات الذرة بالجبنة"), "albatal batal chipse chips"),
+  p("albatal-cheese-rings-90", "corn-snack", "Al Batal", 90, "g", n("আল বাতাল চিজ রিংস", "Al Batal Cheese Rings", "البطل رينجز بالجبنة"), "albatal batal chipse chips"),
+  p("albatal-ridges-cheese-155", "chips", "Al Batal", 155, "g", n("আল বাতাল রিজেস চিপস, চিজ", "Al Batal Ridges Chips Cheese", "البطل بطاطس ردجز جبنة"), "albatal batal chipse chips"),
+  p("albatal-ridges-shatta-155", "chips", "Al Batal", 155, "g", n("আল বাতাল রিজেস চিপস, হট শাত্তা", "Al Batal Ridges Chips Hot Shatta", "البطل بطاطس ردجز شطة حارة"), "albatal batal chipse chips"),
+  p("albatal-burning-hot-110", "chips", "Al Batal", 110, "g", n("আল বাতাল চিপস, বার্নিং হট", "Al Batal Chips Burning Hot", "البطل بطاطس حار وشرار"), "albatal batal chipse chips"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

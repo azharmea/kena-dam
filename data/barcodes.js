@@ -196,4 +196,7 @@ export const barcodes = {
   "nadec-apple-180": ["6281057013685"],
   "nadec-strawberry-mix-180": ["6281057013708"],
   "nadec-mixed-fruit-1300": ["6281057013593"],
+  "albatal-ridges-cheese-155": ["6281016013053"],
+  "albatal-ridges-shatta-155": ["6281016012308"],
+  "albatal-burning-hot-110": ["6281016948652"],
 };
