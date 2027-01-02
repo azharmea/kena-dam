@@ -24,6 +24,7 @@ export const suppliers = [
   { id: "masdar", name: n("মাসদার আল হায়াত (ফন্তে)", "Masdar Al Hayat (Fonte)", "مصدر الحياة (فونتي)") },
   { id: "alsafi", name: n("আল সাফি দানোন", "Al Safi Danone", "الصافي دانون") },
   { id: "greenvalley", name: n("গ্রিন ভ্যালি", "Green Valley Arabia", "الوادي الأخضر") },
+  { id: "luna", name: n("লুনা", "Luna", "لونا") },
 ];
 
 export const groups = [
@@ -140,6 +141,7 @@ export const groups = [
   { id: "gum", cat: "snacks", name: n("চুইংগাম", "Chewing gum", "لبان وعلك") },
   { id: "seeds", cat: "snacks", name: n("বিচি ও বাদাম", "Seeds & nuts", "حب ومكسرات") },
   { id: "biscuit", cat: "snacks", name: n("বিস্কুট", "Biscuits", "بسكويت") },
+  { id: "canned-beans", cat: "pantry", name: n("টিনের শিম ও ডাল", "Canned beans", "بقوليات معلبة") },
   { id: "grains", cat: "pantry", name: n("ডাল ও শস্যদানা", "Lentils & grains", "بقوليات وحبوب") },
   { id: "spice", cat: "pantry", name: n("মসলা", "Spices", "بهارات") },
   { id: "coffee", cat: "pantry", name: n("কফি", "Coffee", "قهوة") },
@@ -565,6 +567,18 @@ export const products = [
   p("gv-almond-40", "seeds", "Green Valley", 40, "g", n("গ্রিন ভ্যালি কাঠবাদাম কুচি", "Green Valley Almond Slices", "لوز شرائح الوادي الأخضر"), "kath badam grin veli"),
   p("gv-fenugreek-60", "spice", "Green Valley", 60, "g", n("গ্রিন ভ্যালি মেথি", "Green Valley Fenugreek Seeds", "حلبة الوادي الأخضر"), "methi grin veli"),
   p("gv-cinnamon-130", "spice", "Green Valley", 130, "g", n("গ্রিন ভ্যালি দারুচিনি গুঁড়া", "Green Valley Cinnamon Powder", "مسحوق القرفة الوادي الأخضر"), "daruchini gura grin veli"),
+  p("luna-cream-155", "kishta", "Luna", 155, "g", n("লুনা কিশতা (ক্রিম)", "Luna Cream Analogue", "قشطة خليط لونا"), "cream krim kista luna"),
+  p("luna-pb-creamy-340", "peanut-butter", "Luna", 340, "g", n("লুনা পিনাট বাটার, মসৃণ", "Luna Peanut Butter Creamy", "زبدة الفول السوداني لونا ناعمة"), "badam butter luna"),
+  p("luna-pb-crunchy-340", "peanut-butter", "Luna", 340, "g", n("লুনা পিনাট বাটার, দানাদার", "Luna Peanut Butter Crunchy", "زبدة الفول السوداني لونا خشنة"), "badam butter luna"),
+  p("luna-pb-crunchy-510", "peanut-butter", "Luna", 510, "g", n("লুনা পিনাট বাটার, দানাদার", "Luna Peanut Butter Crunchy", "زبدة الفول السوداني لونا خشنة"), "badam butter luna"),
+  p("luna-foul-secret-450", "foul", "Luna", 450, "g", n("লুনা ফুল, সিক্রেট রেসিপি", "Luna Foul Secret Recipe", "فول لونا بالخلطة السرية"), "ful luna"),
+  p("luna-foul-chilli-450", "foul", "Luna", 450, "g", n("লুনা ফুল, খোসা ছাড়া ঝাল", "Luna Peeled Foul with Chilli", "فول لونا مقشور بالفلفل"), "ful jhal luna"),
+  p("luna-kidney-380", "canned-beans", "Luna", 380, "g", n("লুনা লাল রাজমা", "Luna Red Kidney Beans", "فاصوليا حمراء لونا"), "rajma lal shim fasulia luna"),
+  p("luna-condensed-370", "condensed-milk", "Luna", 370, "g", n("লুনা কনডেন্সড মিল্ক", "Luna Sweetened Condensed Milk", "حليب مكثف محلى لونا"), "mishti dudh luna"),
+  p("luna-adani-170", "milk", "Luna", 170, "g", n("লুনা আদানি দুধ", "Luna Evaporated Milk Adani", "حليب مركز عدني لونا"), "dudh doodh haleeb adeni luna"),
+  p("luna-uht-200", "uht-milk", "Luna", 200, "ml", n("লুনা প্যাকেট দুধ, ফুল ক্রিম", "Luna UHT Full Cream Milk", "حليب لونا كامل الدسم"), "dudh doodh haleeb luna"),
+  p("luna-cream-cheese-240", "cream-cheese", "Luna", 240, "g", n("লুনা ক্রিম চিজ", "Luna Cream Cheese Analogue", "شبيه جبنة كريم لونا"), "ponir jibna luna"),
+  p("luna-pb-creamy-510", "peanut-butter", "Luna", 510, "g", n("লুনা পিনাট বাটার, মসৃণ", "Luna Peanut Butter Creamy", "زبدة الفول السوداني لونا ناعمة"), "badam butter luna"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
