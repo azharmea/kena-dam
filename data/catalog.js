@@ -18,6 +18,7 @@ export const suppliers = [
   { id: "almarai-dairy", name: n("আল মারাই লাবান হালিব", "Almarai Laban Halib", "المراعي لبن وحليب") },
   { id: "economic-hall", name: n("সালা ইকতিসাদিয়া", "The Economic Hall", "الصالة الاقتصادية") },
   { id: "mukbul", name: n("মুকবুল ভাই", "Mukbul Bhai", "مقبول") },
+  { id: "nadec", name: n("নাদেক", "Nadec", "نادك") },
 ];
 
 export const groups = [
@@ -473,6 +474,20 @@ export const products = [
   p("oman-chips-13", "chips", "Oman", 13, "g", n("ওমান চিপস, ছোট", "Oman Chips Small", "بطاطس عمان صغير"), "chipse"),
   p("raja-chips-12", "chips", "Raja", 12, "g", n("রাজা চিপস", "Raja Chips", "شيبس راجا"), "chipse"),
   p("abc-huruf-18", "chips", "ABC", 18, "g", n("এবিসি হুরুফ চিপস", "ABC Huruf Chips", "بطاطس حروف"), "chipse letters"),
+  p("nadec-laban-1750", "laban", "Nadec", 1750, "ml", n("নাদেক লাবান, ফুল ফ্যাট", "Nadec Full Fat Laban", "لبن نادك كامل الدسم"), "nadek labon math"),
+  p("nadec-milk-1750", "fresh-milk", "Nadec", 1750, "ml", n("নাদেক তাজা দুধ, ফুল ফ্যাট", "Nadec Fresh Milk Full Fat", "حليب نادك كامل الدسم"), "nadek dudh halib"),
+  p("nadec-milk-800", "fresh-milk", "Nadec", 800, "ml", n("নাদেক তাজা দুধ, ফুল ফ্যাট", "Nadec Fresh Milk Full Fat", "حليب نادك كامل الدسم"), "nadek dudh halib"),
+  p("nadec-choco-200", "flavoured-milk", "Nadec", 200, "ml", n("নাদেক চকলেট দুধ", "Nadec Chocolate Milk", "حليب نادك بالشوكولاتة"), "nadek dudh"),
+  p("nadec-strawberry-360", "flavoured-milk", "Nadec", 360, "ml", n("নাদেক স্ট্রবেরি দুধ", "Nadec Strawberry Milk", "حليب نادك بالفراولة"), "nadek dudh"),
+  p("nadec-choco-360", "flavoured-milk", "Nadec", 360, "ml", n("নাদেক চকলেট দুধ", "Nadec Chocolate Milk", "حليب نادك بالشوكولاتة"), "nadek dudh"),
+  p("nadec-mango-360", "flavoured-milk", "Nadec", 360, "ml", n("নাদেক আম দুধ", "Nadec Mango Milk", "حليب نادك بالمانجو"), "nadek dudh aam"),
+  p("nadec-yogurt-1000", "yogurt", "Nadec", 1000, "g", n("নাদেক দই, ফুল ফ্যাট", "Nadec Full Fat Yogurt", "زبادي نادك كامل الدسم"), "nadek doi zabadi"),
+  p("nadec-yogurt-170", "yogurt", "Nadec", 170, "g", n("নাদেক দই, ফুল ফ্যাট", "Nadec Full Fat Yogurt", "زبادي نادك كامل الدسم"), "nadek doi zabadi"),
+  p("nadec-yogurt-lf-170", "yogurt", "Nadec", 170, "g", n("নাদেক দই, লো ফ্যাট", "Nadec Low Fat Yogurt", "زبادي نادك قليل الدسم"), "nadek doi zabadi"),
+  p("nadec-orange-1300", "juice", "Nadec", 1300, "ml", n("নাদেক কমলা জুস ১০০%", "Nadec Orange Juice 100%", "عصير نادك برتقال 100%"), "nadek komla jus"),
+  p("nadec-apple-180", "juice", "Nadec", 180, "ml", n("নাদেক আপেল জুস ১০০%", "Nadec Apple Juice 100%", "عصير نادك تفاح 100%"), "nadek apel jus"),
+  p("nadec-strawberry-mix-180", "juice", "Nadec", 180, "ml", n("নাদেক স্ট্রবেরি মিক্স নেকটার", "Nadec Strawberry Mix Nectar", "نكتار نادك فراولة مشكل"), "nadek jus"),
+  p("nadec-mixed-fruit-1300", "juice", "Nadec", 1300, "ml", n("নাদেক মিক্সড ফ্রুট নেকটার", "Nadec Mixed Fruit Nectar", "نكتار نادك فواكه مشكل"), "nadek jus"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
