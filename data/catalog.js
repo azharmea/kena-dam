@@ -537,6 +537,14 @@ export const products = [
   p("pepsi-2000", "cola", "Pepsi", 2000, "ml", n("পেপসি", "Pepsi", "بيبسي"), "pepsy bottle"),
   p("lipton-red-fruits-320", "ice-tea", "Lipton", 320, "ml", n("লিপটন আইস টি, রেড ফ্রুটস", "Lipton Ice Tea Red Fruits", "ايس تي ليبتون كوكتيل فواكه"), "cha"),
   p("lipton-peach-320", "ice-tea", "Lipton", 320, "ml", n("লিপটন আইস টি, পিচ", "Lipton Ice Tea Peach", "ايس تي ليبتون خوخ"), "cha"),
+  p("shani-320", "other-soda", "Shani", 320, "ml", n("শানি ফ্রুট ড্রিংক ক্যান", "Shani Fruit Drink Can", "شاني فواكه علب"), "shany tin"),
+  p("mirinda-strawberry-320", "other-soda", "Mirinda", 320, "ml", n("মিরিন্ডা স্ট্রবেরি ক্যান", "Mirinda Strawberry Can", "ميرندا فراولة علب"), "mir merinda tin"),
+  p("mirinda-strawberry-1000", "other-soda", "Mirinda", 1000, "ml", n("মিরিন্ডা স্ট্রবেরি", "Mirinda Strawberry", "ميرندا فراولة"), "mir merinda bottle"),
+  p("sprite-1000", "lemon-lime", "Sprite", 1000, "ml", n("স্প্রাইট", "Sprite", "سبرايت"), "bottle"),
+  p("sprite-citrus-mint-1000", "lemon-lime", "Sprite", 1000, "ml", n("স্প্রাইট, লেবু-পুদিনা", "Sprite Citrus & Mint", "سبرايت حمضيات ونعناع"), "bottle lebu pudina"),
+  p("fanta-orange-1000", "orange-soda", "Fanta", 1000, "ml", n("ফান্টা অরেঞ্জ", "Fanta Orange", "فانتا برتقال"), "komla bottle"),
+  p("indomie-special-chicken-75", "noodles", "Indomie", 75, "g", n("ইন্দোমি স্পেশাল চিকেন", "Indomie Special Chicken", "اندومي دجاج خاص"), "noodles indomi"),
+  p("indomie-chicken-70", "noodles", "Indomie", 70, "g", n("ইন্দোমি চিকেন", "Indomie Chicken", "اندومي دجاج بلدي"), "noodles indomi"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

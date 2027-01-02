@@ -1,0 +1,34 @@
+{
+  "id": "2026-10-14-othaim-222060",
+  "supplier": "othaim",
+  "number": "19-7533-104-87-222060",
+  "date": "2026-10-14",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 1883.22,
+  "discount": 171.91,
+  "tax": 256.7,
+  "total": 1968.0,
+  "flags": [
+    "discount-lump",
+    "pack-assumed"
+  ],
+  "lines": [
+    {"product": "mirinda-citrus-320", "cartons": 8, "perCarton": 24, "units": 192, "total": 436.8, "guess": true},
+    {"product": "dew-320", "cartons": 8, "perCarton": 24, "units": 192, "total": 436.8, "guess": true},
+    {"product": "pepsi-320", "cartons": 4, "perCarton": 24, "units": 96, "total": 218.4, "guess": true},
+    {"product": "pepsi-diet-320", "cartons": 2, "perCarton": 24, "units": 48, "total": 87.0, "guess": true},
+    {"product": "shani-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 54.6, "guess": true},
+    {"product": "mirinda-strawberry-320", "cartons": 1, "perCarton": 24, "units": 24, "total": 54.6, "guess": true},
+    {"product": "coca-1000", "cartons": 2, "perCarton": 6, "units": 12, "total": 58.0, "guess": true},
+    {"product": "mirinda-citrus-2000", "cartons": 5, "perCarton": 6, "units": 30, "total": 217.5, "guess": true},
+    {"product": "mirinda-orange-1000", "cartons": 1, "perCarton": 12, "units": 12, "total": 53.5, "guess": true},
+    {"product": "mirinda-citrus-1000", "cartons": 4, "perCarton": 12, "units": 48, "total": 214.0, "guess": true},
+    {"product": "pepsi-1000", "cartons": 2, "perCarton": 12, "units": 24, "total": 107.0, "guess": true},
+    {"product": "dew-1000", "cartons": 1, "perCarton": 12, "units": 12, "total": 53.5, "guess": true},
+    {"product": "pepsi-2000", "cartons": 3, "perCarton": 6, "units": 18, "total": 130.5, "guess": true},
+    {"product": "sevenup-2000", "cartons": 1, "perCarton": 6, "units": 6, "total": 43.5, "guess": true}
+  ]
+}

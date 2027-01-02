@@ -1,0 +1,23 @@
+{
+  "id": "2026-10-21-othaim-74",
+  "supplier": "othaim",
+  "number": "19-7540-102-74-220880",
+  "date": "2026-10-21",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 798.61,
+  "discount": 82.09,
+  "tax": 107.48,
+  "total": 824.0,
+  "flags": [
+    "discount-lump",
+    "pack-assumed"
+  ],
+  "lines": [
+    {"product": "indomie-jumbo-veg-75", "cartons": 10, "perCarton": 60, "units": 600, "total": 719.5, "guess": true},
+    {"product": "indomie-special-chicken-75", "cartons": 2, "perCarton": 60, "units": 120, "total": 129.9, "guess": true},
+    {"product": "indomie-chicken-70", "cartons": 1, "perCarton": 60, "units": 60, "total": 69.0, "guess": true}
+  ]
+}

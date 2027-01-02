@@ -1,0 +1,20 @@
+{
+  "id": "2026-10-21-othaim-70",
+  "supplier": "othaim",
+  "number": "19-7540-102-70-220880",
+  "date": "2026-10-21",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 474.78,
+  "discount": 40.0,
+  "tax": 65.22,
+  "total": 500.0,
+  "flags": [
+    "pack-assumed"
+  ],
+  "lines": [
+    {"product": "mirinda-citrus-320", "cartons": 10, "perCarton": 24, "units": 240, "total": 500.0, "guess": true}
+  ]
+}
