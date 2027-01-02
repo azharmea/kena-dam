@@ -21,7 +21,7 @@ test("স্ক্যানের পুরো কোডে সব মাল চ
 });
 test("বসানো বারকোড POS-এর একই মালে মেলে; সেগুলো 'ফতুরা নেই' তালিকায় আসে না", () => {
   // মোড়কের ছবি দেখে বসানো কোড, POS-এর তালিকায় এখনো নেই
-  const fromLabel = new Set(["6281073210785", "6281073210549"]);
+  const fromLabel = new Set(["6281073210785", "6281073210549", "6287035904389", "6287035904648", "6287035903559"]);
   for (const [id, l] of Object.entries(seed.barcodes)) for (const x of l) { if (fromLabel.has(x)) { assert.equal(n.posByCode(x), null, id); continue; } const p = n.posByCode(x); assert.ok(p, id); assert.ok(known(p), id); assert.ok(!p.carton || id === "deemah-cake-fantasy-box", id + " " + p.name); }
   assert.ok(n.posSearch("lusine", known).n > 0);
   assert.ok(n.posSearch("Kinza Cola", known).hits.every((x) => x.raw !== "628703410001"));
