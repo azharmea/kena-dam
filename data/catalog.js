@@ -19,6 +19,7 @@ export const suppliers = [
   { id: "economic-hall", name: n("সালা ইকতিসাদিয়া", "The Economic Hall", "الصالة الاقتصادية") },
   { id: "mukbul", name: n("মুকবুল ভাই", "Mukbul Bhai", "مقبول") },
   { id: "nadec", name: n("নাদেক", "Nadec", "نادك") },
+  { id: "abisco", name: n("আবিসকো", "Abisco", "أبيسكو") },
 ];
 
 export const groups = [
@@ -497,6 +498,10 @@ export const products = [
   p("albatal-ridges-cheese-155", "chips", "Al Batal", 155, "g", n("আল বাতাল রিজেস চিপস, চিজ", "Al Batal Ridges Chips Cheese", "البطل بطاطس ردجز جبنة"), "albatal batal chipse chips"),
   p("albatal-ridges-shatta-155", "chips", "Al Batal", 155, "g", n("আল বাতাল রিজেস চিপস, হট শাত্তা", "Al Batal Ridges Chips Hot Shatta", "البطل بطاطس ردجز شطة حارة"), "albatal batal chipse chips"),
   p("albatal-burning-hot-110", "chips", "Al Batal", 110, "g", n("আল বাতাল চিপস, বার্নিং হট", "Al Batal Chips Burning Hot", "البطل بطاطس حار وشرار"), "albatal batal chipse chips"),
+  p("jawza-choco-80", "biscuit", "Jawza", 80, "g", n("জাওজা চকলেট বিস্কুট", "Jawza Choco Biscuit", "جوزاء شوكو بسكويت"), "jawja abisco"),
+  p("maeda-short-tube-400", "pasta", "Al Maeda", 400, "g", n("আল মায়িদা ম্যাকারনি, ছোট নল (১০৭)", "Al Maeda Macaroni Short Tube (107)", "مكرونة المائدة اسطوانية قصيرة 107"), "abisco makaroni pasta maida"),
+  p("maeda-spiral-400", "pasta", "Al Maeda", 400, "g", n("আল মায়িদা ম্যাকারনি, প্যাঁচানো (১০৪)", "Al Maeda Macaroni Spiral (104)", "مكرونة المائدة حلزونية 104"), "abisco makaroni pasta maida"),
+  p("queens-cocoa-125", "baking", "Queens", 125, "g", n("কুইন্স কোকো পাউডার", "Queens Cocoa Powder", "كاكاو بودرة كوينز"), "abisco coco choco powder kuins"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

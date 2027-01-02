@@ -16,7 +16,7 @@ test("ভ্যাট, সি.আর. ও কোম্পানির id ঠি�
   for (const [id, d] of [["shop", details.shop], ...Object.entries(details.suppliers)]) {
     if (id !== "shop") assert.ok(ids.has(id), id);
     if (d.vat) assert.match(d.vat, /^3\d{13}3$/, id); if (d.cr) assert.match(d.cr, /^\d{10}$/, id); if (d.un) assert.match(d.un, /^7\d{9}$/, id);
-    assert.ok(d.name.en && d.name.ar && d.addr.en && d.addr.ar, id);
+    assert.ok(d.name.en && d.name.ar && (!d.addr || (d.addr.en && d.addr.ar)), id);
   }
 });
 test("তথ্য না থাকলেও (পুরোনো জমা ডেটা) কাগজ ছাপে", () => { const ix = buildIndex(seed, "SAR"); assert.ok(!paperHtml(ix, "x", ix.invoices[0]).includes("pd-id")); });

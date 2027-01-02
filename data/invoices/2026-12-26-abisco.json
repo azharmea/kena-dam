@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-26-abisco",
+  "supplier": "abisco",
+  "number": "INV-10064-002425",
+  "date": "2026-12-26",
+  "currency": "SAR",
+  "payment": null,
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 102.5,
+  "discount": 0,
+  "tax": 15.38,
+  "total": 117.88,
+  "lines": [
+    {"product": "jawza-choco-80", "cartons": 1, "perCarton": 24, "units": 24, "total": 23},
+    {"product": "maeda-short-tube-400", "cartons": 1, "perCarton": 20, "units": 20, "total": 31.05},
+    {"product": "maeda-spiral-400", "cartons": 1, "perCarton": 20, "units": 20, "total": 31.05},
+    {"product": "queens-cocoa-125", "units": 6, "total": 32.77}
+  ]
+}
