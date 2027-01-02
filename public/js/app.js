@@ -9,7 +9,7 @@ import { sellBlock, sellList } from "./sell.js";
 import { gridBar, edge, sideEdge, gridOn, divider, dividerOn } from "./grid.js";
 import { setPaper } from "./paper.js";
 
-const VERSION = "2.9";
+const VERSION = "2.10";
 const app = document.getElementById("app");
 let raw = null, ix = null, offline = false, query = "", cat = "", shown = 60, allDuels = false, mon = "", supFilter = "";
 
@@ -20,7 +20,7 @@ const pct = (x) => int(Math.round(x * 100));
 // ---- খোঁজের পাতা ----
 function itemRow(p) {
   const b = c.bestBuy(ix, p.id);
-  return `<a class="item" data-id="${p.id}" href="#/p/${p.id}">${catIcon(catOf(p))}<span class="item-main"><strong>${title(p)}</strong><span class="sub">${b ? `${esc(supName(ix, b.supplier))} · ${date(b.date)}` : t("free")}</span></span>
+  return `<a class="item" data-id="${p.id}" href="#/p/${p.id}">${catIcon(catOf(p))}<span class="item-main"><strong>${title(p)}</strong><span class="sub">${b ? `${esc(supName(ix, b.supplier))} · ${date(b.date)}` : t(isLump(p.id) ? "lumpShort" : "free")}</span></span>
     ${b ? priceStack(ix, b) : ""}</a>`;
 }
 const bought = () => [...ix.products.values()].filter((p) => ix.buys.has(p.id));
@@ -97,7 +97,7 @@ function product(root, id) {
   if (!p || !buys) return missing(root);
   const latest = c.latestBySupplier(ix, id), group = c.compareGroup(ix, p.group), en = p.name.en;
   root.innerHTML = `<div class="page doc">${head(title(p), lang !== "en" && en && en !== nameOf(p) ? `<span dir="ltr">${esc(en)}</span>` : "", "#/", catIcon(catOf(p)))}
-    ${latest.length ? shelfTag(ix, latest[0], t(latest.length > 1 ? "best" : "onlyOne")) : `<p class="note">${t("freeOnly")}</p>`}
+    ${latest.length ? shelfTag(ix, latest[0], t(latest.length > 1 ? "best" : "onlyOne")) : `<p class="note">${t(isLump(id) ? "lumpOnly" : "freeOnly")}</p>`}
     <section class="block" id="sellb"></section>
     <div class="actions"><button class="btn ghost" id="share">${icon("share")}${t("share")}</button><button class="btn ghost" id="print">${icon("print")}${t("print")}</button><a class="btn ghost" href="#/item/${p.id}">${t("edit")}</a></div>
     ${latest.length > 1 ? `<section class="block"><h2>${t("bySupplier")}</h2>${rankRows(latest, "piece", (b) => ({ href: "#/i/" + b.inv.id, main: esc(supName(ix, b.supplier)), sub: date(b.date) }))}</section>` : latest.length ? `<p class="hint">${t("oneSource", { s: esc(supName(ix, latest[0].supplier)) })}</p>` : ""}
@@ -115,6 +115,8 @@ function product(root, id) {
 }
 
 // ---- ইনভয়েস ----
+/** দাম আছে, কিন্তু ছাড় মাল ধরে লেখা নেই বলে আসল কেনা দাম জানা যায় না */
+const isLump = (id) => ix.buys.get(id)?.some((b) => b.unit != null && b.inv.flags?.includes("discount-lump"));
 const invRow = (i, named = true) => `<a class="item" data-id="${i.id}" href="#/i/${i.id}">${supMark(ix, i.supplier, "lg")}<span class="item-main"><strong>${named ? esc(supName(ix, i.supplier)) : date(i.date)}${i.flags?.length ? ` <em class="flag" role="img" aria-label="${t("verify")}" title="${t("verify")}">!</em>` : ""}</strong><span class="sub">${named ? date(i.date) + " · " : ""}${t("itemsN", { n: int(i.lines.length) })}</span></span><span class="item-price"><b>${amount(i.total, i.currency)}</b><span class="sub">${i.payment ? t(i.payment) : esc(curName(i.currency))}</span></span></a>`;
 const sums = (l) => { const m = {}; l.forEach((i) => (m[i.currency] = (m[i.currency] || 0) + i.total)); return Object.entries(m); };
 function byMonth(list, named) {

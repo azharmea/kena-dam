@@ -526,6 +526,17 @@ export const products = [
   p("fonte-burger-plain-400", "burger-bun", "Fonte", 400, "g", n("ফন্তে বার্গার বান, সাদা", "Fonte Plain Burger Bun", "خبز برغر سادة فونتي"), "burger ruti fonti"),
   p("fonte-pancake-choco-37", "cake", "Fonte", 37, "g", n("ফন্তে প্যানকেক স্যান্ডউইচ, চকলেট", "Fonte Chocolate Pancake Sandwich", "فونتي بان كيك شوكولاتة"), "pan cake kek fonti"),
   p("fonte-arabic-wheat-350", "arabic-bread", "Fonte", 350, "g", n("ফন্তে আরবি রুটি, আটার", "Fonte Whole Wheat Arabic Bread", "خبز عربي القمح الكامل فونتي"), "khubz ruti ata brown fonti"),
+  p("tide-auto-5000", "detergent", "Tide", 5000, "g", n("টাইড অটোমেটিক", "Tide Automatic Powder", "صابون تايد أوتوماتيك أصلي"), "taid powder"),
+  p("tide-original-5000", "detergent", "Tide", 5000, "g", n("টাইড অরিজিনাল", "Tide Original Powder", "صابون تايد الأصلي"), "taid powder"),
+  p("mirinda-plus-lemon-mint-300", "other-soda", "Mirinda", 300, "ml", n("মিরিন্ডা প্লাস, লেবু-পুদিনা", "Mirinda Plus Lemon Mint", "ميرندا بلس ليمون ونعناع"), "mir lebu pudina"),
+  p("mirinda-plus-tropical-300", "other-soda", "Mirinda", 300, "ml", n("মিরিন্ডা প্লাস, ট্রপিক্যাল", "Mirinda Plus Tropical", "ميرندا بلس تروبيكال"), "mir"),
+  p("pepsi-diet-1000", "diet-cola", "Pepsi", 1000, "ml", n("পেপসি ডায়েট", "Pepsi Diet", "بيبسي دايت"), "pepsy bottle"),
+  p("sevenup-diet-320", "lemon-zero", "7Up", 320, "ml", n("সেভেন আপ ডায়েট ক্যান", "7Up Diet/Free Can", "سفن أب دايت فري علب"), "sevenup seven tin"),
+  p("sevenup-2000", "lemon-lime", "7Up", 2000, "ml", n("সেভেন আপ", "7Up", "سفن أب"), "sevenup seven bottle"),
+  p("dew-2000", "dew", "Mountain Dew", 2000, "ml", n("ডিউ", "Dew", "ديو"), "mountain bottle"),
+  p("pepsi-2000", "cola", "Pepsi", 2000, "ml", n("পেপসি", "Pepsi", "بيبسي"), "pepsy bottle"),
+  p("lipton-red-fruits-320", "ice-tea", "Lipton", 320, "ml", n("লিপটন আইস টি, রেড ফ্রুটস", "Lipton Ice Tea Red Fruits", "ايس تي ليبتون كوكتيل فواكه"), "cha"),
+  p("lipton-peach-320", "ice-tea", "Lipton", 320, "ml", n("লিপটন আইস টি, পিচ", "Lipton Ice Tea Peach", "ايس تي ليبتون خوخ"), "cha"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

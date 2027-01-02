@@ -1,6 +1,6 @@
 // হিসাবের মূল নিয়ম। সার্ভার, অ্যাপ ও টেস্ট সবাই এই একই ফাইল ব্যবহার করে।
 
-export const FLAGS = ["date-from-photo", "number-missing", "number-blurry", "page-missing", "marks-unclear", "pack-assumed", "size-missing", "supplier-unclear", "got-from-marks", "handwritten", "name-unclear", "date-blurry"];
+export const FLAGS = ["date-from-photo", "number-missing", "number-blurry", "page-missing", "marks-unclear", "pack-assumed", "size-missing", "supplier-unclear", "got-from-marks", "handwritten", "name-unclear", "date-blurry", "discount-lump"];
 const ID = /^[a-z0-9][a-z0-9-]{1,79}$/;
 const num = (v, min = 0) => typeof v === "number" && Number.isFinite(v) && v >= min && v < 1e9;
 const optNum = (v) => v == null || num(v);
@@ -60,7 +60,9 @@ export const linesTotal = (inv) => inv.lines.reduce((s, l) => s + l.total, 0);
 /** হাতে লেখা চিহ্ন অনুযায়ী যে মাল আসেনি, তার দাম (got = যত পিস এসেছে)। */
 export const shortValue = (inv) => inv.lines.reduce((s, l) => s + (l.got == null ? 0 : (l.total * (l.units - l.got)) / l.units), 0);
 /** মালের যোগফল ও ইনভয়েসের মোট মেলে কি না (হালালার গোলকরণ মেনে)। */
-export const totalsMatch = (inv) => Math.abs(linesTotal(inv) - inv.total) <= Math.max(0.05, inv.lines.length * 0.01);
+/** discount-lump: কাগজে ছাড় শুধু মোটে, মাল ধরে নয়; তখন লাইনগুলো ছাড়ের আগের দামে (ভ্যাটসহ) থাকে। */
+const lump = (inv) => (inv.flags?.includes("discount-lump") ? inv.discount * (1 + (inv.taxRate || 0) / 100) : 0);
+export const totalsMatch = (inv) => Math.abs(linesTotal(inv) - lump(inv) - inv.total) <= Math.max(0.05, inv.lines.length * 0.01);
 
 // ---- বিক্রি দাম ----
 /** দশমিকের পরে ৩ ঘর পর্যন্ত; ০ বা অসম্ভব দাম হলে null */
@@ -110,7 +112,7 @@ export function buildIndex(data, currency) {
       if (!buys.has(product.id)) buys.set(product.id, []);
       buys.get(product.id).push({
         product, line, inv, unit, date: inv.date, supplier: inv.supplier,
-        base: basePrice(unit, product.size), comparable: unit != null && inv.currency === currency,
+        base: basePrice(unit, product.size), comparable: unit != null && inv.currency === currency && !inv.flags?.includes("discount-lump"),
       });
     }
   return { suppliers, groups, products, invoices, buys, currency };
