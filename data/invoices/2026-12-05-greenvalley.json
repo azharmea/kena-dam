@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-05-greenvalley",
+  "supplier": "greenvalley",
+  "number": "N2026/13504",
+  "date": "2026-12-05",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 236,
+  "discount": 0,
+  "tax": 35.4,
+  "total": 271.4,
+  "lines": [
+    {"product": "gv-sunflower-25", "cartons": 1, "perCarton": 48, "units": 48, "total": 31.05},
+    {"product": "gv-garlic-170", "units": 6, "total": 39.1},
+    {"product": "gv-jareesh-450", "units": 12, "total": 41.4},
+    {"product": "gv-chana-dal-350", "units": 6, "total": 20.7},
+    {"product": "gv-coconut-180", "units": 6, "total": 21.85},
+    {"product": "gv-chickpea-powder-500", "units": 6, "total": 20.7},
+    {"product": "gv-kabsa-130", "units": 6, "total": 39.1},
+    {"product": "gv-chicken-masala-200", "units": 6, "total": 28.75},
+    {"product": "gv-curry-200", "units": 6, "total": 28.75}
+  ]
+}

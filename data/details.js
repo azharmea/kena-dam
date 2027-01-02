@@ -21,6 +21,7 @@ export const details = {
     nukhba: { name: n("Al Nukhba Spices Factory Co.", "شركة مصنع بهارات النخبة لتعبئة وتغليف المواد الغذائية"), vat: "312705886900003", tel: "0555233457", addr: n("Ishaq Al Yazidi St., As Sulay, Riyadh", "شارع إسحاق اليزيدي، حي السلي، الرياض") },
     masdar: { name: n("Masdar Al Hayat Food Industries Co.", "شركة مصدر الحياة للصناعات الغذائية"), vat: "300046824400003", tel: "011 2656000", addr: n("2nd Industrial City, Riyadh \u206614336-8491\u2069", "المدينة الصناعية الثانية، الرياض \u206614336-8491\u2069") },
     alsafi: { name: n("Al Safi Danone Co. Ltd", "شركة الصافي دانون المحدودة"), vat: "300048685510003", cr: "1011010515", addr: n("Bldg 6780, Eastern Ring Rd, Al Faisaliyah Dist., P.O. Box 10525, Riyadh 11443", "مبنى 6780، الطريق الدائري الشرقي، حي الفيصلية، ص.ب 10525، الرياض 11443") },
+    greenvalley: { name: n("Green Valley Arabia Company For Industry", "شركة الوادي الأخضر العربية للصناعة"), vat: "311136484200003", cr: "1010757797", tel: "0112411123", addr: n("P.O. Box 1031, Riyadh", "ص.ب 1031، الرياض") },
     // ভ্যাট নম্বর কাগজের ছবিতে ঝাপসা বা কাটা, তাই দেওয়া হয়নি (arla); সাম্বলার মাথাই ছবিতে নেই
     nbcc: { name: n("National Biscuits & Confectionery Co.", "الشركة الوطنية لصناعة البسكويت والحلويات"), vat: "300195659400003", addr: n("Industrial City, Phase 4, Jeddah", "المنطقة الصناعية، المرحلة الرابعة، جدة") },
     arla: { name: n("Arla Foods", "آرلا فودز"), tel: "011 4981414", addr: n("Head office, Riyadh", "المركز الرئيسي، الرياض") },

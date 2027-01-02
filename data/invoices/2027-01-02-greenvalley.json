@@ -1,0 +1,21 @@
+{
+  "id": "2027-01-02-greenvalley",
+  "supplier": "greenvalley",
+  "number": "N2027/37",
+  "date": "2027-01-02",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 162,
+  "discount": 0,
+  "tax": 24.3,
+  "total": 186.3,
+  "lines": [
+    {"product": "gv-red-dal-900", "units": 6, "total": 43.7},
+    {"product": "gv-pistachio-35", "units": 6, "total": 54.05},
+    {"product": "gv-almond-40", "units": 6, "total": 36.8},
+    {"product": "gv-fenugreek-60", "units": 6, "total": 12.65},
+    {"product": "gv-cinnamon-130", "units": 6, "total": 39.1}
+  ]
+}

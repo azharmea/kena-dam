@@ -38,5 +38,9 @@ import i34 from "./invoices/2026-12-26-abisco.json" with { type: "json" };
 import i35 from "./invoices/2026-12-29-nukhba.json" with { type: "json" };
 import i36 from "./invoices/2027-01-02-masdar.json" with { type: "json" };
 import i37 from "./invoices/2027-01-02-alsafi.json" with { type: "json" };
+import i38 from "./invoices/2026-12-05-greenvalley.json" with { type: "json" };
+import i39 from "./invoices/2026-12-19-greenvalley.json" with { type: "json" };
+import i40 from "./invoices/2026-12-26-greenvalley.json" with { type: "json" };
+import i41 from "./invoices/2027-01-02-greenvalley.json" with { type: "json" };
 
-export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27, i28, i29, i30, i31, i32, i33, i34, i35, i36, i37] };
+export const seed = { suppliers, groups, products, barcodes, invoices: [i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, i17, i18, i19, i20, i21, i22, i23, i24, i25, i26, i27, i28, i29, i30, i31, i32, i33, i34, i35, i36, i37, i38, i39, i40, i41] };

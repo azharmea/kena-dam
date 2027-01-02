@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-19-greenvalley",
+  "supplier": "greenvalley",
+  "number": "N2026/14034",
+  "date": "2026-12-19",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 194.5,
+  "discount": 0,
+  "tax": 29.18,
+  "total": 223.68,
+  "lines": [
+    {"product": "gv-semolina-400", "units": 6, "total": 20.12},
+    {"product": "gv-raisins-50", "units": 6, "total": 13.8},
+    {"product": "gv-paprika-150", "units": 6, "total": 39.1},
+    {"product": "gv-cumin-140", "units": 6, "total": 39.1},
+    {"product": "gv-dry-lemon-115", "units": 6, "total": 20.12},
+    {"product": "gv-mix-nuts-130", "units": 5, "total": 43.12},
+    {"product": "gv-sunflower-25", "cartons": 1, "perCarton": 48, "units": 48, "total": 31.05},
+    {"product": "gv-black-pepper-35", "units": 6, "total": 17.25}
+  ]
+}
