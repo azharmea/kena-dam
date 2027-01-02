@@ -199,4 +199,13 @@ export const barcodes = {
   "albatal-ridges-cheese-155": ["6281016013053"],
   "albatal-ridges-shatta-155": ["6281016012308"],
   "albatal-burning-hot-110": ["6281016948652"],
+  "fonte-toast-white-630": ["6285009000051"],
+  "fonte-toast-bran-630": ["6285009000075"],
+  "fonte-milk-bread-315": ["6285009000105"],
+  "fonte-hot-dog-360": ["6285009000631"],
+  "fonte-potato-bun-400": ["6285009005162"],
+  "fonte-potato-tortilla-250": ["6285009005179"],
+  "fonte-burger-plain-400": ["6285009000280"],
+  "fonte-pancake-choco-37": ["6285009003571"],
+  "fonte-arabic-wheat-350": ["6285009001225"],
 };

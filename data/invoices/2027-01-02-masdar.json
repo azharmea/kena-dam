@@ -1,0 +1,26 @@
+{
+  "id": "2027-01-02-masdar",
+  "supplier": "masdar",
+  "number": "700127063650",
+  "date": "2027-01-02",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 169.35,
+  "discount": 2.29,
+  "tax": 25.06,
+  "total": 192.12,
+  "lines": [
+    {"product": "fonte-arabic-white-510", "units": 12, "total": 12.42},
+    {"product": "fonte-toast-white-630", "units": 3, "total": 14.36},
+    {"product": "fonte-toast-bran-630", "units": 1, "total": 5.64},
+    {"product": "fonte-milk-bread-315", "units": 4, "total": 19.39},
+    {"product": "fonte-hot-dog-360", "units": 4, "total": 19.39},
+    {"product": "fonte-potato-bun-400", "units": 3, "total": 15.72},
+    {"product": "fonte-potato-tortilla-250", "units": 5, "total": 35.78},
+    {"product": "fonte-burger-plain-400", "units": 2, "total": 7.89},
+    {"product": "fonte-pancake-choco-37", "cartons": 2, "perCarton": 12, "units": 24, "total": 51.06},
+    {"product": "fonte-arabic-wheat-350", "units": 6, "total": 10.48}
+  ]
+}

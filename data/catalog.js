@@ -21,6 +21,7 @@ export const suppliers = [
   { id: "nadec", name: n("নাদেক", "Nadec", "نادك") },
   { id: "abisco", name: n("আবিসকো", "Abisco", "أبيسكو") },
   { id: "nukhba", name: n("নুখবা মসলা", "Al Nukhba Spices", "بهارات النخبة") },
+  { id: "masdar", name: n("মাসদার আল হায়াত (ফন্তে)", "Masdar Al Hayat (Fonte)", "مصدر الحياة (فونتي)") },
 ];
 
 export const groups = [
@@ -139,6 +140,9 @@ export const groups = [
   { id: "biscuit", cat: "snacks", name: n("বিস্কুট", "Biscuits", "بسكويت") },
   { id: "spice", cat: "pantry", name: n("মসলা", "Spices", "بهارات") },
   { id: "coffee", cat: "pantry", name: n("কফি", "Coffee", "قهوة") },
+  { id: "arabic-bread", cat: "pantry", name: n("আরবি রুটি", "Arabic bread", "خبز عربي") },
+  { id: "burger-bun", cat: "pantry", name: n("বার্গার বান", "Burger buns", "خبز برغر") },
+  { id: "tortilla", cat: "pantry", name: n("টর্টিয়া", "Tortilla", "تورتيلا") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -512,6 +516,16 @@ export const products = [
   p("nukhba-arabic-coffee-500", "coffee", "Al Nukhba", 500, "g", n("নুখবা আরবি কফি", "Al Nukhba Arabic Coffee", "قهوة عربية النخبة"), "nokhba gahwa kahwa kofi"),
   p("nukhba-sunflower-180", "seeds", "Al Nukhba", 180, "g", n("নুখবা সূর্যমুখী বিচি", "Al Nukhba Sunflower Seeds", "دوار شمس النخبة"), "nokhba shurjomukhi bichi"),
   p("nukhba-mixed-nuts-150", "seeds", "Al Nukhba", 150, "g", n("নুখবা মিক্সড বাদাম", "Al Nukhba Mixed Nuts", "مشكل مكسرات النخبة"), "nokhba badam mix"),
+  p("fonte-arabic-white-510", "arabic-bread", "Fonte", 510, "g", n("ফন্তে আরবি রুটি, সাদা মাঝারি", "Fonte Arabic White Bread Medium", "خبز عربي أبيض متوسط فونتي"), "khubz ruti fonti"),
+  p("fonte-toast-white-630", "toast-bread", "Fonte", 630, "g", n("ফন্তে সাদা পাউরুটি", "Fonte White Sliced Bread", "خبز توست أبيض فونتي"), "toast pauruti fonti"),
+  p("fonte-toast-bran-630", "toast-bread", "Fonte", 630, "g", n("ফন্তে ভুসির পাউরুটি", "Fonte Sliced Bran Bread", "شرائح خبز النخالة فونتي"), "toast pauruti nukhala brown fonti"),
+  p("fonte-milk-bread-315", "sandwich-roll", "Fonte", 315, "g", n("ফন্তে মিল্ক ব্রেড", "Fonte Milk Bread", "خبز بالحليب فونتي"), "dudh ruti fonti"),
+  p("fonte-hot-dog-360", "sandwich-roll", "Fonte", 360, "g", n("ফন্তে হট ডগ রুটি", "Fonte Hot Dog Buns", "خبز هوت دوغ فونتي"), "hotdog ruti samoli fonti"),
+  p("fonte-potato-bun-400", "burger-bun", "Fonte", 400, "g", n("ফন্তে পটেটো বার্গার বান", "Fonte Potato Burger Bun", "برغر بون البطاطس فونتي"), "burger ruti alu fonti"),
+  p("fonte-potato-tortilla-250", "tortilla", "Fonte", 250, "g", n("ফন্তে পটেটো টর্টিয়া, ৮ ইঞ্চি", "Fonte Potato Tortilla 8\"", "تورتيلا بالبطاطس فونتي 8"), "tortilla ruti alu fonti"),
+  p("fonte-burger-plain-400", "burger-bun", "Fonte", 400, "g", n("ফন্তে বার্গার বান, সাদা", "Fonte Plain Burger Bun", "خبز برغر سادة فونتي"), "burger ruti fonti"),
+  p("fonte-pancake-choco-37", "cake", "Fonte", 37, "g", n("ফন্তে প্যানকেক স্যান্ডউইচ, চকলেট", "Fonte Chocolate Pancake Sandwich", "فونتي بان كيك شوكولاتة"), "pan cake kek fonti"),
+  p("fonte-arabic-wheat-350", "arabic-bread", "Fonte", 350, "g", n("ফন্তে আরবি রুটি, আটার", "Fonte Whole Wheat Arabic Bread", "خبز عربي القمح الكامل فونتي"), "khubz ruti ata brown fonti"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)
