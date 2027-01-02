@@ -141,6 +141,7 @@ export const groups = [
   { id: "gum", cat: "snacks", name: n("চুইংগাম", "Chewing gum", "لبان وعلك") },
   { id: "seeds", cat: "snacks", name: n("বিচি ও বাদাম", "Seeds & nuts", "حب ومكسرات") },
   { id: "biscuit", cat: "snacks", name: n("বিস্কুট", "Biscuits", "بسكويت") },
+  { id: "milk-powder", cat: "dairy", name: n("গুঁড়া দুধ", "Milk powder", "حليب بودرة") },
   { id: "canned-beans", cat: "pantry", name: n("টিনের শিম ও ডাল", "Canned beans", "بقوليات معلبة") },
   { id: "grains", cat: "pantry", name: n("ডাল ও শস্যদানা", "Lentils & grains", "بقوليات وحبوب") },
   { id: "spice", cat: "pantry", name: n("মসলা", "Spices", "بهارات") },
@@ -579,6 +580,15 @@ export const products = [
   p("luna-uht-200", "uht-milk", "Luna", 200, "ml", n("লুনা প্যাকেট দুধ, ফুল ক্রিম", "Luna UHT Full Cream Milk", "حليب لونا كامل الدسم"), "dudh doodh haleeb luna"),
   p("luna-cream-cheese-240", "cream-cheese", "Luna", 240, "g", n("লুনা ক্রিম চিজ", "Luna Cream Cheese Analogue", "شبيه جبنة كريم لونا"), "ponir jibna luna"),
   p("luna-pb-creamy-510", "peanut-butter", "Luna", 510, "g", n("লুনা পিনাট বাটার, মসৃণ", "Luna Peanut Butter Creamy", "زبدة الفول السوداني لونا ناعمة"), "badam butter luna"),
+  p("luna-banana-200", "flavoured-milk", "Luna", 200, "ml", n("লুনা কলা দুধ", "Luna Banana Milk", "حليب لونا بالموز"), "dudh kola luna"),
+  p("luna-choco-200", "flavoured-milk", "Luna", 200, "ml", n("লুনা চকলেট দুধ", "Luna Chocolate Milk", "حليب لونا بالشوكولاتة"), "dudh luna"),
+  p("luna-strawberry-200", "flavoured-milk", "Luna", 200, "ml", n("লুনা স্ট্রবেরি দুধ", "Luna Strawberry Milk", "حليب لونا بالفراولة"), "dudh luna"),
+  p("luna-powder-1800", "milk-powder", "Luna", 1800, "g", n("লুনা গুঁড়া দুধ, ফর্টিফায়েড", "Luna Fortified Milk Powder", "حليب لونا مدعم بودرة"), "gura dudh luna"),
+  p("luna-baked-beans-380", "canned-beans", "Luna", 380, "g", n("লুনা টমেটোতে সাদা শিম", "Luna Baked Beans in Tomato Sauce", "فاصوليا لونا بالطماطم"), "shim fasulia luna"),
+  p("luna-milk-170", "milk", "Luna", 170, "g", n("লুনা টিনের দুধ, ছোট", "Luna Evaporated Milk", "حليب لونا مركز"), "dudh doodh haleeb luna"),
+  p("luna-cream-strawberry-155", "kishta", "Luna", 155, "g", n("লুনা কিশতা, স্ট্রবেরি", "Luna Strawberry Cream", "قشطة لونا بالفراولة"), "cream krim kista luna"),
+  p("luna-powder-400", "milk-powder", "Luna", 400, "g", n("লুনা গুঁড়া দুধ, ফুল ক্রিম", "Luna Instant Milk Powder", "حليب لونا مجفف كامل الدسم"), "gura dudh luna"),
+  p("luna-powder-900", "milk-powder", "Luna", 900, "g", n("লুনা গুঁড়া দুধ, ফুল ক্রিম", "Luna Instant Milk Powder", "حليب لونا مجفف كامل الدسم"), "gura dudh luna"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

@@ -1,0 +1,28 @@
+{
+  "id": "2027-01-02-luna",
+  "supplier": "luna",
+  "number": "IN2070542602575",
+  "date": "2027-01-02",
+  "currency": "SAR",
+  "payment": "credit",
+  "due": "2027-01-23",
+  "taxRate": 15,
+  "subtotal": 1479.25,
+  "discount": 142.97,
+  "tax": 200.44,
+  "total": 1536.72,
+  "lines": [
+    {"product": "luna-banana-200", "cartons": 2, "perCarton": 18, "units": 36, "total": 46},
+    {"product": "luna-choco-200", "cartons": 5, "perCarton": 18, "units": 90, "total": 115},
+    {"product": "luna-strawberry-200", "cartons": 2, "perCarton": 18, "units": 36, "total": 46},
+    {"product": "luna-uht-200", "cartons": 4, "perCarton": 18, "units": 72, "total": 92},
+    {"product": "luna-powder-1800", "cartons": 1, "perCarton": 6, "units": 6, "total": 335.28},
+    {"product": "luna-baked-beans-380", "cartons": 1, "perCarton": 24, "units": 24, "total": 87.4},
+    {"product": "luna-milk-170", "units": 48, "total": 135.24},
+    {"product": "luna-cream-strawberry-155", "units": 24, "total": 83.35},
+    {"product": "luna-powder-400", "units": 13, "total": 205.48},
+    {"product": "luna-powder-900", "cartons": 1, "perCarton": 12, "units": 12, "total": 390.97},
+    {"product": "luna-baked-beans-380", "units": 4, "total": 0, "free": true},
+    {"product": "luna-milk-170", "units": 12, "total": 0, "free": true}
+  ]
+}

@@ -257,4 +257,13 @@ export const barcodes = {
   "luna-uht-200": ["6281020320949"],
   "luna-cream-cheese-240": ["6281020301030"],
   "luna-pb-creamy-510": ["6281020280618"],
+  "luna-banana-200": ["6281020307131"],
+  "luna-choco-200": ["6281020307339"],
+  "luna-strawberry-200": ["6281020307230"],
+  "luna-powder-1800": ["6281020052505"],
+  "luna-baked-beans-380": ["6281020010710"],
+  "luna-milk-170": ["6281020050211"],
+  "luna-powder-400": ["6281020012011"],
+  "luna-powder-900": ["6281020106116"],
+  "luna-pb-crunchy-510": ["6281020175006"],
 };
