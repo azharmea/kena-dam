@@ -208,4 +208,9 @@ export const barcodes = {
   "fonte-burger-plain-400": ["6285009000280"],
   "fonte-pancake-choco-37": ["6285009003571"],
   "fonte-arabic-wheat-350": ["6285009001225"],
+  "alsafi-laban-850": ["6281022110616"],
+  "alsafi-milk-850": ["6281022120417"],
+  "alsafi-milk-2900": ["6281022120431"],
+  "alsafi-milk-2000": ["6281022120226"],
+  "alsafi-milk-1200": ["6281022120967"],
 };

@@ -22,6 +22,7 @@ export const suppliers = [
   { id: "abisco", name: n("আবিসকো", "Abisco", "أبيسكو") },
   { id: "nukhba", name: n("নুখবা মসলা", "Al Nukhba Spices", "بهارات النخبة") },
   { id: "masdar", name: n("মাসদার আল হায়াত (ফন্তে)", "Masdar Al Hayat (Fonte)", "مصدر الحياة (فونتي)") },
+  { id: "alsafi", name: n("আল সাফি দানোন", "Al Safi Danone", "الصافي دانون") },
 ];
 
 export const groups = [
@@ -526,6 +527,11 @@ export const products = [
   p("fonte-burger-plain-400", "burger-bun", "Fonte", 400, "g", n("ফন্তে বার্গার বান, সাদা", "Fonte Plain Burger Bun", "خبز برغر سادة فونتي"), "burger ruti fonti"),
   p("fonte-pancake-choco-37", "cake", "Fonte", 37, "g", n("ফন্তে প্যানকেক স্যান্ডউইচ, চকলেট", "Fonte Chocolate Pancake Sandwich", "فونتي بان كيك شوكولاتة"), "pan cake kek fonti"),
   p("fonte-arabic-wheat-350", "arabic-bread", "Fonte", 350, "g", n("ফন্তে আরবি রুটি, আটার", "Fonte Whole Wheat Arabic Bread", "خبز عربي القمح الكامل فونتي"), "khubz ruti ata brown fonti"),
+  p("alsafi-laban-850", "laban", "Al Safi", 850, "ml", n("আল সাফি লাবান, ফুল ফ্যাট", "Al Safi Full Fat Laban", "لبن الصافي كامل الدسم"), "safi labon math danone"),
+  p("alsafi-milk-850", "fresh-milk", "Al Safi", 850, "ml", n("আল সাফি তাজা দুধ, ফুল ফ্যাট", "Al Safi Fresh Milk Full Fat", "حليب الصافي كامل الدسم"), "safi dudh halib danone"),
+  p("alsafi-milk-2900", "fresh-milk", "Al Safi", 2900, "ml", n("আল সাফি তাজা দুধ, ফুল ফ্যাট", "Al Safi Fresh Milk Full Fat", "حليب الصافي كامل الدسم"), "safi dudh halib danone"),
+  p("alsafi-milk-2000", "fresh-milk", "Al Safi", 2000, "ml", n("আল সাফি তাজা দুধ, ফুল ফ্যাট", "Al Safi Fresh Milk Full Fat", "حليب الصافي كامل الدسم"), "safi dudh halib danone"),
+  p("alsafi-milk-1200", "fresh-milk", "Al Safi", 1200, "ml", n("আল সাফি তাজা দুধ, ফুল ফ্যাট", "Al Safi Fresh Milk Full Fat", "حليب الصافي كامل الدسم"), "safi dudh halib danone"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

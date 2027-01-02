@@ -1,0 +1,21 @@
+{
+  "id": "2027-01-02-alsafi",
+  "supplier": "alsafi",
+  "number": "1112330010",
+  "date": "2027-01-02",
+  "currency": "SAR",
+  "payment": "cash",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 225.3,
+  "discount": 0,
+  "tax": 33.81,
+  "total": 259.11,
+  "lines": [
+    {"product": "alsafi-laban-850", "units": 4, "total": 22.77},
+    {"product": "alsafi-milk-850", "units": 4, "total": 22.82},
+    {"product": "alsafi-milk-2900", "cartons": 1, "perCarton": 4, "units": 4, "total": 62.7},
+    {"product": "alsafi-milk-2000", "units": 5, "total": 59.46},
+    {"product": "alsafi-milk-1200", "cartons": 1, "perCarton": 12, "units": 12, "total": 91.36}
+  ]
+}
