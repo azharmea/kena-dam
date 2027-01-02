@@ -20,6 +20,7 @@ export const suppliers = [
   { id: "mukbul", name: n("মুকবুল ভাই", "Mukbul Bhai", "مقبول") },
   { id: "nadec", name: n("নাদেক", "Nadec", "نادك") },
   { id: "abisco", name: n("আবিসকো", "Abisco", "أبيسكو") },
+  { id: "nukhba", name: n("নুখবা মসলা", "Al Nukhba Spices", "بهارات النخبة") },
 ];
 
 export const groups = [
@@ -136,6 +137,8 @@ export const groups = [
   { id: "gum", cat: "snacks", name: n("চুইংগাম", "Chewing gum", "لبان وعلك") },
   { id: "seeds", cat: "snacks", name: n("বিচি ও বাদাম", "Seeds & nuts", "حب ومكسرات") },
   { id: "biscuit", cat: "snacks", name: n("বিস্কুট", "Biscuits", "بسكويت") },
+  { id: "spice", cat: "pantry", name: n("মসলা", "Spices", "بهارات") },
+  { id: "coffee", cat: "pantry", name: n("কফি", "Coffee", "قهوة") },
 ];
 
 const p = (id, group, brand, v, u, name, tags = "") => ({ id, group, brand, size: v == null ? null : { v, u }, name, tags });
@@ -502,6 +505,13 @@ export const products = [
   p("maeda-short-tube-400", "pasta", "Al Maeda", 400, "g", n("আল মায়িদা ম্যাকারনি, ছোট নল (১০৭)", "Al Maeda Macaroni Short Tube (107)", "مكرونة المائدة اسطوانية قصيرة 107"), "abisco makaroni pasta maida"),
   p("maeda-spiral-400", "pasta", "Al Maeda", 400, "g", n("আল মায়িদা ম্যাকারনি, প্যাঁচানো (১০৪)", "Al Maeda Macaroni Spiral (104)", "مكرونة المائدة حلزونية 104"), "abisco makaroni pasta maida"),
   p("queens-cocoa-125", "baking", "Queens", 125, "g", n("কুইন্স কোকো পাউডার", "Queens Cocoa Powder", "كاكاو بودرة كوينز"), "abisco coco choco powder kuins"),
+  p("nukhba-kabsa-200", "spice", "Al Nukhba", 200, "g", n("নুখবা কাবসা মসলা, বড় কৌটা", "Al Nukhba Kabsa Spices, large box", "بهارات كبسة النخبة علبة كبير"), "nokhba mosla biryani kabsa"),
+  p("nukhba-sesame-200", "spice", "Al Nukhba", 200, "g", n("নুখবা তিল, বড় কৌটা", "Al Nukhba Sesame, large box", "سمسم النخبة علبة كبير"), "nokhba til sesame"),
+  p("nukhba-black-seed-200", "spice", "Al Nukhba", 200, "g", n("নুখবা কালোজিরা, বড় কৌটা", "Al Nukhba Black Seed, large box", "حبة البركة النخبة علبة كبير"), "nokhba kalojira kalijira"),
+  p("nukhba-cinnamon-100", "spice", "Al Nukhba", 100, "g", n("নুখবা দারুচিনি গুঁড়া, ছোট", "Al Nukhba Ground Cinnamon, small", "قرفة مطحونة النخبة صغير"), "nokhba daruchini darchini"),
+  p("nukhba-arabic-coffee-500", "coffee", "Al Nukhba", 500, "g", n("নুখবা আরবি কফি", "Al Nukhba Arabic Coffee", "قهوة عربية النخبة"), "nokhba gahwa kahwa kofi"),
+  p("nukhba-sunflower-180", "seeds", "Al Nukhba", 180, "g", n("নুখবা সূর্যমুখী বিচি", "Al Nukhba Sunflower Seeds", "دوار شمس النخبة"), "nokhba shurjomukhi bichi"),
+  p("nukhba-mixed-nuts-150", "seeds", "Al Nukhba", 150, "g", n("নুখবা মিক্সড বাদাম", "Al Nukhba Mixed Nuts", "مشكل مكسرات النخبة"), "nokhba badam mix"),
 ];
 
 // ইনভয়েসে লেখা কার্টনের মাপ: এসব মাল এখনো শুধু খোলা পিসে কেনা, তাই কার্টনের দাম পিস থেকে হিসাব হয় (≈)

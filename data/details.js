@@ -18,6 +18,7 @@ export const details = {
     "economic-hall": { name: n("The Economic Hall", "الصالة الاقتصادية"), vat: "311293916300003", addr: n("Al Jazirah Branch, Riyadh", "فرع الجزيرة، الرياض") },
     nadec: { name: n("The National Agricultural Development Co.", "الشركة الوطنية للتنمية الزراعية نادك"), vat: "300055853500003", addr: n("P.O. Box 2557, Riyadh 11461", "ص.ب 2557، الرياض 11461") },
     abisco: { name: n("Al Babtain Biscuit Manufacturing and Foodstuff Co. Ltd", "شركة البابطين لصناعة البسكويت والمواد الغذائية المحدودة"), vat: "300044187200003" },
+    nukhba: { name: n("Al Nukhba Spices Factory Co.", "شركة مصنع بهارات النخبة لتعبئة وتغليف المواد الغذائية"), vat: "312705886900003", tel: "0555233457", addr: n("Ishaq Al Yazidi St., As Sulay, Riyadh", "شارع إسحاق اليزيدي، حي السلي، الرياض") },
     // ভ্যাট নম্বর কাগজের ছবিতে ঝাপসা বা কাটা, তাই দেওয়া হয়নি (arla); সাম্বলার মাথাই ছবিতে নেই
     nbcc: { name: n("National Biscuits & Confectionery Co.", "الشركة الوطنية لصناعة البسكويت والحلويات"), vat: "300195659400003", addr: n("Industrial City, Phase 4, Jeddah", "المنطقة الصناعية، المرحلة الرابعة، جدة") },
     arla: { name: n("Arla Foods", "آرلا فودز"), tel: "011 4981414", addr: n("Head office, Riyadh", "المركز الرئيسي، الرياض") },

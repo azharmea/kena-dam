@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-29-nukhba",
+  "supplier": "nukhba",
+  "number": "18330",
+  "date": "2026-12-29",
+  "currency": "SAR",
+  "payment": "credit",
+  "due": null,
+  "taxRate": 15,
+  "subtotal": 270.87,
+  "discount": 0,
+  "tax": 40.63,
+  "total": 311.5,
+  "lines": [
+    {"product": "nukhba-kabsa-200", "units": 6, "total": 30},
+    {"product": "nukhba-sesame-200", "units": 6, "total": 36},
+    {"product": "nukhba-black-seed-200", "units": 6, "total": 36},
+    {"product": "nukhba-cinnamon-100", "units": 12, "total": 48},
+    {"product": "nukhba-arabic-coffee-500", "units": 3, "total": 66},
+    {"product": "nukhba-sunflower-180", "units": 10, "total": 38},
+    {"product": "nukhba-mixed-nuts-150", "units": 10, "total": 57.5}
+  ]
+}
